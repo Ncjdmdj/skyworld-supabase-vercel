@@ -8,9 +8,6 @@
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://fonts.googleapis.com/css2?family=Battambang:wght@400;700&family=Kantumruy+Pro:wght@400;600;700&family=Moul&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
-    <!-- Firebase Compat SDK (Realtime Database) -->
-    <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
-    <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-database-compat.js"></script>
     <script>
         tailwind.config = {
             theme: {
@@ -32,238 +29,201 @@
     </style>
 </head>
 <body class="bg-slate-100 text-slate-800 min-h-screen">
-
-    <!-- ==================== PASSWORD LOGIN SCREEN ==================== -->
-    <div id="loginGate" class="fixed inset-0 z-50 bg-royal-navy/95 backdrop-blur-md flex items-center justify-center p-4">
-        <div class="bg-white rounded-2xl max-w-sm w-full overflow-hidden shadow-2xl border-2 border-royal-gold">
-            <div class="bg-royal-navy text-white px-6 py-5 text-center border-b border-royal-gold/30">
-                <img src="Gemini_Generated_Gif_vdurstvdurstvdur.gif" alt="Logo" class="h-14 w-auto mx-auto rounded-xl border border-royal-gold/50 mb-2 object-cover">
-                <h1 class="font-moul text-base text-royal-gold">Admin Panel • ស្កាយវើលដ៏</h1>
-                <p class="text-xs text-slate-300 mt-1">Firebase Cloud (sky-world-recden)</p>
-            </div>
-            <form id="loginForm" class="p-6 space-y-4">
-                <div>
-                    <label for="adminPassword" class="block text-xs font-bold text-royal-navy mb-1.5">លេខសម្ងាត់ (Password)</label>
-                    <input type="password" id="adminPassword" required placeholder="បញ្ចូល Password..."
-                           class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:border-royal-gold focus:ring-2 focus:ring-royal-gold/30 outline-none text-sm">
-                    <p id="loginError" class="hidden text-xs text-rose-600 font-bold mt-1.5">❌ Password មិនត្រឹមត្រូវទេ!</p>
+    <header class="bg-royal-navy text-white border-b border-royal-gold/40 sticky top-0 z-40 shadow-md">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+            <div class="flex items-center gap-3">
+                <div class="h-12 w-auto rounded-xl overflow-hidden border border-royal-gold/50 bg-[#152036]">
+                    <img src="Gemini_Generated_Gif_vdurstvdurstvdur.gif" alt="Skyworld Residence Logo" class="h-full w-auto object-cover block">
                 </div>
-                <button type="submit" class="w-full py-3 rounded-xl bg-gradient-to-r from-royal-gold to-amber-500 text-royal-navy font-bold text-sm shadow hover:brightness-105 transition">
-                    <i class="fa-solid fa-unlock-keyhole mr-1.5"></i>ចូលប្រើ Admin Panel
+                <div>
+                    <span class="font-moul text-base sm:text-lg text-royal-gold block">Admin Panel • ស្កាយវើលដ៏</span>
+                    <span class="text-xs text-slate-300">ផ្ទាំងគ្រប់គ្រងដីឡូត៍ រូបភាព និងការកក់</span>
+                </div>
+            </div>
+            <div class="flex items-center gap-3">
+                <button onclick="adminLogout()" class="px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-white font-bold text-sm border border-white/20 flex items-center gap-2">
+                    <i class="fa-solid fa-right-from-bracket"></i><span>ចេញ</span>
                 </button>
-                <a href="/" class="block text-center text-xs text-slate-500 hover:text-royal-navy pt-1">← ត្រឡប់ទៅគេហទំព័រដើម</a>
-            </form>
+                <a href="/" class="px-4 py-2.5 rounded-xl bg-gradient-to-r from-royal-gold to-amber-500 text-royal-navy font-bold text-sm shadow hover:brightness-105 transition flex items-center gap-2">
+                    <i class="fa-solid fa-globe"></i>
+                    <span>ទៅកាន់គេហទំព័រដើម</span>
+                </a>
+            </div>
         </div>
-    </div>
+    </header>
 
-    <!-- ==================== ADMIN DASHBOARD ==================== -->
-    <div id="adminApp" class="hidden">
-        <header class="bg-royal-navy text-white border-b border-royal-gold/40 sticky top-0 z-40 shadow-md">
-            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-2">
-                <div class="flex items-center gap-3">
-                    <div class="h-12 w-auto rounded-xl overflow-hidden border border-royal-gold/50 bg-[#152036]">
-                        <img src="Gemini_Generated_Gif_vdurstvdurstvdur.gif" alt="Skyworld Residence Logo" class="h-full w-auto object-cover block">
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
+        <!-- Stats Cards -->
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+            <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200">
+                <div class="text-xs text-slate-500 font-semibold">ឡូត៍សរុប</div>
+                <div id="adm-total" class="text-2xl font-extrabold text-royal-navy mt-1">36</div>
+            </div>
+            <div class="bg-white rounded-2xl p-5 shadow-sm border border-emerald-200">
+                <div class="text-xs text-emerald-700 font-semibold">ឡូត៍ទំនេរ</div>
+                <div id="adm-avail" class="text-2xl font-extrabold text-emerald-600 mt-1">0</div>
+            </div>
+            <div class="bg-white rounded-2xl p-5 shadow-sm border border-amber-200">
+                <div class="text-xs text-amber-700 font-semibold">បានកក់</div>
+                <div id="adm-res" class="text-2xl font-extrabold text-amber-600 mt-1">0</div>
+            </div>
+            <div class="bg-white rounded-2xl p-5 shadow-sm border border-rose-200">
+                <div class="text-xs text-rose-700 font-semibold">លក់រួច</div>
+                <div id="adm-sold" class="text-2xl font-extrabold text-rose-600 mt-1">0</div>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+            <!-- Upload Image to Website Gallery -->
+            <div class="lg:col-span-5 bg-white rounded-2xl p-6 shadow-md border border-slate-200 space-y-4">
+                <h2 class="text-lg font-bold text-royal-navy border-b border-slate-100 pb-3 flex items-center gap-2">
+                    <i class="fa-solid fa-image text-royal-goldDark"></i>
+                    <span>ដាក់រូបភាព / វីដេអូថ្មីចូល Website</span>
+                </h2>
+                <form id="uploadPhotoForm" class="space-y-3">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">ជ្រើសរើសរូបភាព (បង្រួមស្វ័យប្រវត្តិបើលើស 5MB) ឬវីដេអូ (MP4/WEBM ≤80MB) *</label>
+                        <input type="file" id="photoFile" accept="image/*,video/mp4,video/webm" required class="w-full text-xs border border-slate-300 rounded-xl p-2 bg-slate-50">
                     </div>
                     <div>
-                        <span class="font-moul text-base sm:text-lg text-royal-gold block">Admin Panel • ស្កាយវើលដ៏</span>
-                        <span id="syncStatus" class="text-xs text-emerald-300">● ភ្ជាប់ Firebase Cloud រួចរាល់</span>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">ចំណងជើងរូបភាព *</label>
+                        <input type="text" id="photoTitle" required placeholder="ឧ. ទិដ្ឋភាពការដ្ឋានថ្មី" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm">
                     </div>
-                </div>
-                <div class="flex items-center gap-2 sm:gap-3">
-                    <button onclick="changePassword()" class="px-3 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-royal-goldLight font-semibold text-xs border border-white/20">
-                        <i class="fa-solid fa-key mr-1"></i>ប្តូរ Password
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">ផ្លាកសម្គាល់ (Badge)</label>
+                        <input type="text" id="photoBadge" value="ការដ្ឋានជាក់ស្តែង" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">ការពិពណ៌នា</label>
+                        <input type="text" id="photoDesc" placeholder="ព័ត៌មានបន្ថែមអំពីរូបភាព" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm">
+                    </div>
+                    <button type="submit" class="w-full py-3 rounded-xl bg-royal-navy hover:bg-royal-blue text-white font-bold text-sm transition">
+                        <i class="fa-solid fa-upload mr-1.5 text-royal-gold"></i>បញ្ចូលទៅ Website
                     </button>
-                    <button onclick="adminLogout()" class="px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-white font-bold text-xs sm:text-sm border border-white/20 flex items-center gap-1.5">
-                        <i class="fa-solid fa-right-from-bracket"></i><span>ចេញ</span>
-                    </button>
-                    <a href="/" class="px-3.5 py-2 rounded-xl bg-gradient-to-r from-royal-gold to-amber-500 text-royal-navy font-bold text-xs sm:text-sm shadow hover:brightness-105 transition flex items-center gap-1.5">
-                        <i class="fa-solid fa-globe"></i>
-                        <span>ទៅកាន់គេហទំព័រដើម</span>
-                    </a>
-                </div>
-            </div>
-        </header>
+                </form>
 
-        <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
-            <!-- Stats Cards -->
-            <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
-                <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200">
-                    <div class="text-xs text-slate-500 font-semibold">ឡូត៍សរុប</div>
-                    <div id="adm-total" class="text-2xl font-extrabold text-royal-navy mt-1">0</div>
-                </div>
-                <div class="bg-white rounded-2xl p-5 shadow-sm border border-emerald-200">
-                    <div class="text-xs text-emerald-700 font-semibold">ឡូត៍ទំនេរ</div>
-                    <div id="adm-avail" class="text-2xl font-extrabold text-emerald-600 mt-1">0</div>
-                </div>
-                <div class="bg-white rounded-2xl p-5 shadow-sm border border-amber-200">
-                    <div class="text-xs text-amber-700 font-semibold">បានកក់</div>
-                    <div id="adm-res" class="text-2xl font-extrabold text-amber-600 mt-1">0</div>
-                </div>
-                <div class="bg-white rounded-2xl p-5 shadow-sm border border-rose-200">
-                    <div class="text-xs text-rose-700 font-semibold">លក់រួច</div>
-                    <div id="adm-sold" class="text-2xl font-extrabold text-rose-600 mt-1">0</div>
+                <div class="pt-3 border-t border-slate-100">
+                    <div class="text-xs font-bold text-slate-600 mb-2">រូបភាពដែលបានបញ្ចូល (<span id="uploaded-count">0</span>)</div>
+                    <div id="uploaded-list" class="space-y-2 max-h-48 overflow-y-auto"></div>
                 </div>
             </div>
 
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
-                <!-- Upload Image to Website Gallery via FileReader -> Firebase -->
-                <div class="lg:col-span-5 bg-white rounded-2xl p-6 shadow-md border border-slate-200 space-y-4">
-                    <h2 class="text-lg font-bold text-royal-navy border-b border-slate-100 pb-3 flex items-center gap-2">
-                        <i class="fa-solid fa-image text-royal-goldDark"></i>
-                        <span>ដាក់រូបភាពថ្មីចូល Website (Cloud)</span>
-                    </h2>
-                    <form id="uploadPhotoForm" class="space-y-3">
-                        <div>
-                            <label class="block text-xs font-bold text-slate-700 mb-1">ជ្រើសរើសរូបភាព (បង្រួមស្វ័យប្រវត្តិបើលើស 4.5MB) *</label>
-                            <input type="file" id="photoFile" accept="image/*" required class="w-full text-xs border border-slate-300 rounded-xl p-2 bg-slate-50">
-                        </div>
-                        <div>
-                            <label class="block text-xs font-bold text-slate-700 mb-1">ចំណងជើងរូបភាព *</label>
-                            <input type="text" id="photoTitle" required placeholder="ឧ. ទិដ្ឋភាពការដ្ឋានថ្មី" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm">
-                        </div>
-                        <div>
-                            <label class="block text-xs font-bold text-slate-700 mb-1">ផ្លាកសម្គាល់ (Badge)</label>
-                            <input type="text" id="photoBadge" value="ការដ្ឋានជាក់ស្តែង" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm">
-                        </div>
-                        <div>
-                            <label class="block text-xs font-bold text-slate-700 mb-1">ការពិពណ៌នា</label>
-                            <input type="text" id="photoDesc" placeholder="ព័ត៌មានបន្ថែមអំពីរូបភាព" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm">
-                        </div>
-                        <button type="submit" class="w-full py-3 rounded-xl bg-royal-navy hover:bg-royal-blue text-white font-bold text-sm transition">
-                            <i class="fa-solid fa-upload mr-1.5 text-royal-gold"></i>បញ្ចូលទៅ Website
-                        </button>
-                    </form>
-
-                    <div class="pt-3 border-t border-slate-100">
-                        <div class="text-xs font-bold text-slate-600 mb-2">រូបភាពដែលបានបញ្ចូល (<span id="uploaded-count">0</span>)</div>
-                        <div id="uploaded-list" class="space-y-2 max-h-48 overflow-y-auto"></div>
-                    </div>
-                </div>
-
-                <!-- Manage Plot Status, Add New Plot & Edit Prices -->
-                <div class="lg:col-span-7 bg-white rounded-2xl p-6 shadow-md border border-slate-200 space-y-5">
-                    <div class="flex items-center justify-between border-b border-slate-100 pb-3">
-                        <h2 class="text-lg font-bold text-royal-navy flex items-center gap-2">
-                            <i class="fa-solid fa-layer-group text-royal-goldDark"></i>
-                            <span>បន្ថែមឡូត៍ដីថ្មី & កែតម្លៃ</span>
-                        </h2>
-                        <button onclick="resetDefaultPlots()" class="text-xs px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold">
-                            Reset ដើម
-                        </button>
-                    </div>
-
-                    <!-- Add New Plot Form -->
-                    <form id="addPlotForm" class="bg-slate-50 p-4 rounded-xl border border-slate-200 space-y-3">
-                        <div class="text-xs font-bold text-royal-navy uppercase flex items-center gap-1.5">
-                            <i class="fa-solid fa-plus-circle text-emerald-600"></i>
-                            <span>បន្ថែមឡូត៍ដីថ្មីចូលប្លង់មេ</span>
-                        </div>
-                        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
-                            <div>
-                                <label class="block text-[11px] font-bold text-slate-600 mb-1">លេខឡូត៍ *</label>
-                                <input type="text" id="newPlotId" required placeholder="ឧ. A13" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-xs font-bold uppercase bg-white">
-                            </div>
-                            <div>
-                                <label class="block text-[11px] font-bold text-slate-600 mb-1">តំបន់ (Zone) *</label>
-                                <select id="newPlotZone" class="w-full px-2.5 py-2 rounded-lg border border-slate-300 text-xs font-semibold bg-white">
-                                    <option value="A">តំបន់ A (មាត់ទន្លេ)</option>
-                                    <option value="B">តំបន់ B (ផ្លូវមេ 15m)</option>
-                                    <option value="C">តំបន់ C (លំនៅឋាន)</option>
-                                </select>
-                            </div>
-                            <div>
-                                <label class="block text-[11px] font-bold text-slate-600 mb-1">ទំហំដី *</label>
-                                <input type="text" id="newPlotSize" required value="5m × 20m (100 m²)" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-xs bg-white">
-                            </div>
-                            <div>
-                                <label class="block text-[11px] font-bold text-slate-600 mb-1">តម្លៃសរុប ($) *</label>
-                                <input type="number" id="newPlotPrice" required min="100" step="50" placeholder="12500" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-xs font-bold bg-white">
-                            </div>
-                        </div>
-                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 items-end">
-                            <div>
-                                <label class="block text-[11px] font-bold text-slate-600 mb-1">បង់រំលស់/ខែ ($)</label>
-                                <input type="number" id="newPlotMonthly" min="10" placeholder="ស្វ័យប្រវត្តិ (តម្លៃ ÷ 60)" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-xs bg-white">
-                            </div>
-                            <div>
-                                <label class="block text-[11px] font-bold text-slate-600 mb-1">ទិស / ទីតាំង</label>
-                                <input type="text" id="newPlotFacing" value="ទិសខាងកើត" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-xs bg-white">
-                            </div>
-                            <button type="submit" class="w-full py-2 px-4 rounded-lg bg-gradient-to-r from-royal-gold to-amber-500 text-royal-navy font-bold text-xs shadow hover:brightness-105 transition">
-                                <i class="fa-solid fa-plus mr-1"></i>បន្ថែមឡូត៍ & តម្លៃ
-                            </button>
-                        </div>
-                    </form>
-
-                    <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500">
-                        <span>💡 ចុចលើឡូត៍ដើម្បីប្តូរស្ថានភាព ឬចុច <strong class="text-royal-navy">✏️</strong> ដើម្បីកែតម្លៃ</span>
-                    </div>
-
-                    <div id="admin-plots-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-2.5 max-h-[380px] overflow-y-auto pr-1"></div>
-                </div>
-            </div>
-
-            <!-- Site Content -->
-            <div id="settingsCard" class="bg-white rounded-2xl p-6 shadow-md border border-slate-200 space-y-4">
+            <!-- Manage Plot Status, Add New Plot & Edit Prices -->
+            <div class="lg:col-span-7 bg-white rounded-2xl p-6 shadow-md border border-slate-200 space-y-5">
                 <div class="flex items-center justify-between border-b border-slate-100 pb-3">
-                    <h2 class="text-lg font-bold text-royal-navy flex items-center gap-2"><i class="fa-solid fa-pen-ruler text-royal-goldDark"></i><span>ព័ត៌មានគេហទំព័រ (ទំនាក់ទំនង ទីតាំង Hero វីដេអូ)</span></h2>
-                    <button type="submit" form="settingsForm" class="px-4 py-2 rounded-xl bg-royal-navy hover:bg-royal-blue text-white font-bold text-xs"><i class="fa-solid fa-floppy-disk mr-1 text-royal-gold"></i>រក្សាទុក</button>
+                    <h2 class="text-lg font-bold text-royal-navy flex items-center gap-2">
+                        <i class="fa-solid fa-layer-group text-royal-goldDark"></i>
+                        <span>បន្ថែមឡូត៍ដីថ្មី & កែតម្លៃ</span>
+                    </h2>
+                    <button onclick="resetDefaultPlots()" class="text-xs px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold">
+                        Reset ដើម
+                    </button>
                 </div>
-                <p class="text-xs text-slate-500">ទុកចន្លោះទទេ = ប្រើអក្សរដើមនៃគេហទំព័រ។ តម្លៃ ចំនួនឡូត៍ និងជួរតម្លៃតំបន់ គណនាស្វ័យប្រវត្តិពីបញ្ជីឡូត៍។</p>
-                <form id="settingsForm" class="grid grid-cols-1 md:grid-cols-2 gap-3"></form>
-            </div>
 
-            <!-- Recent Bookings -->
-            <div class="bg-white rounded-2xl p-6 shadow-md border border-slate-200">
-                <h2 class="text-lg font-bold text-royal-navy border-b border-slate-100 pb-3 mb-4 flex items-center gap-2">
-                    <i class="fa-solid fa-file-signature text-royal-goldDark"></i>
-                    <span>បញ្ជីអតិថិជនស្នើសុំកក់ដី</span>
-                </h2>
-                <div id="admin-bookings-list" class="text-sm text-slate-600">មិនទាន់មានសំណើកក់ដីទេ។</div>
-            </div>
-        </main>
-    </div>
+                <!-- Add New Plot Form -->
+                <form id="addPlotForm" class="bg-slate-50 p-4 rounded-xl border border-slate-200 space-y-3">
+                    <div class="text-xs font-bold text-royal-navy uppercase flex items-center gap-1.5">
+                        <i class="fa-solid fa-plus-circle text-emerald-600"></i>
+                        <span>បន្ថែមឡូត៍ដីថ្មីចូលប្លង់មេ</span>
+                    </div>
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+                        <div>
+                            <label class="block text-[11px] font-bold text-slate-600 mb-1">លេខឡូត៍ *</label>
+                            <input type="text" id="newPlotId" required placeholder="ឧ. A13" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-xs font-bold uppercase bg-white">
+                        </div>
+                        <div>
+                            <label class="block text-[11px] font-bold text-slate-600 mb-1">តំបន់ (Zone) *</label>
+                            <select id="newPlotZone" class="w-full px-2.5 py-2 rounded-lg border border-slate-300 text-xs font-semibold bg-white">
+                                <option value="A">តំបន់ A (មាត់ទន្លេ)</option>
+                                <option value="B">តំបន់ B (ផ្លូវមេ 15m)</option>
+                                <option value="C">តំបន់ C (លំនៅឋាន)</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-[11px] font-bold text-slate-600 mb-1">ទំហំដី *</label>
+                            <input type="text" id="newPlotSize" required value="5m × 20m (100 m²)" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-xs bg-white">
+                        </div>
+                        <div>
+                            <label class="block text-[11px] font-bold text-slate-600 mb-1">តម្លៃសរុប ($) *</label>
+                            <input type="number" id="newPlotPrice" required min="100" step="50" placeholder="12500" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-xs font-bold bg-white">
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 items-end">
+                        <div>
+                            <label class="block text-[11px] font-bold text-slate-600 mb-1">បង់រំលស់/ខែ ($)</label>
+                            <input type="number" id="newPlotMonthly" min="10" placeholder="ស្វ័យប្រវត្តិ (តម្លៃ ÷ 60)" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-xs bg-white">
+                        </div>
+                        <div>
+                            <label class="block text-[11px] font-bold text-slate-600 mb-1">ទិស / ទីតាំង</label>
+                            <input type="text" id="newPlotFacing" value="ទិសខាងកើត" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-xs bg-white">
+                        </div>
+                        <button type="submit" class="w-full py-2 px-4 rounded-lg bg-gradient-to-r from-royal-gold to-amber-500 text-royal-navy font-bold text-xs shadow hover:brightness-105 transition">
+                            <i class="fa-solid fa-plus mr-1"></i>បន្ថែមឡូត៍ & តម្លៃ
+                        </button>
+                    </div>
+                </form>
 
+                <!-- Quick Price Editor Bar -->
+                <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500">
+                    <span>💡 ចុចលើឡូត៍ដើម្បីប្តូរស្ថានភាព ឬចុច <strong class="text-royal-navy">✏️</strong> ដើម្បីកែតម្លៃ</span>
+                </div>
+
+                <div id="admin-plots-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-2.5 max-h-[380px] overflow-y-auto pr-1"></div>
+            </div>
+        </div>
+
+        <!-- Staff accounts (owner only) -->
+        <div id="staffCard" class="hidden bg-white rounded-2xl p-6 shadow-md border border-slate-200 space-y-4">
+            <h2 class="text-lg font-bold text-royal-navy flex items-center gap-2"><i class="fa-solid fa-users text-royal-goldDark"></i><span>គណនីបុគ្គលិក</span></h2>
+            <div id="staffList" class="space-y-2"></div>
+            <form id="staffForm" class="grid grid-cols-1 md:grid-cols-4 gap-3">
+                <input name="username" required placeholder="Username (a-z, 0-9)" class="px-3 py-2 rounded-lg border border-slate-300 text-xs">
+                <input name="password" type="password" required minlength="8" placeholder="Password (យ៉ាងតិច 8 តួ)" class="px-3 py-2 rounded-lg border border-slate-300 text-xs">
+                <select name="role" class="px-3 py-2 rounded-lg border border-slate-300 text-xs bg-white"><option value="staff">បុគ្គលិក (ឡូត៍ រូបភាព ការកក់)</option><option value="owner">ម្ចាស់ (គ្រប់យ៉ាង)</option></select>
+                <button class="px-4 py-2 rounded-xl bg-royal-navy text-white font-bold text-xs">+ បន្ថែម</button>
+            </form>
+        </div>
+
+        <!-- Activity log (owner only) -->
+        <div id="logCard" class="hidden bg-white rounded-2xl p-6 shadow-md border border-slate-200 space-y-3">
+            <div class="flex items-center justify-between">
+                <h2 class="text-lg font-bold text-royal-navy flex items-center gap-2"><i class="fa-solid fa-clock-rotate-left text-royal-goldDark"></i><span>កំណត់ហេតុសកម្មភាព</span></h2>
+                <button type="button" onclick="loadActivity()" class="text-xs px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 font-bold"><i class="fa-solid fa-rotate"></i> Refresh</button>
+            </div>
+            <div class="max-h-96 overflow-auto rounded-lg border border-slate-200">
+                <table class="w-full text-xs"><thead class="bg-slate-50 text-slate-600 sticky top-0"><tr><th class="text-left p-2">ពេលវេលា</th><th class="text-left p-2">អ្នកប្រើ</th><th class="text-left p-2">សកម្មភាព</th><th class="text-left p-2">ព័ត៌មាន</th></tr></thead><tbody id="logBody"></tbody></table>
+            </div>
+        </div>
+
+        <!-- Site Content -->
+        <div id="settingsCard" class="hidden bg-white rounded-2xl p-6 shadow-md border border-slate-200 space-y-4">
+            <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+                <h2 class="text-lg font-bold text-royal-navy flex items-center gap-2"><i class="fa-solid fa-pen-ruler text-royal-goldDark"></i><span>ព័ត៌មានគេហទំព័រ (ទំនាក់ទំនង ទីតាំង Hero វីដេអូ)</span></h2>
+                <button type="submit" form="settingsForm" class="px-4 py-2 rounded-xl bg-royal-navy hover:bg-royal-blue text-white font-bold text-xs"><i class="fa-solid fa-floppy-disk mr-1 text-royal-gold"></i>រក្សាទុក</button>
+            </div>
+            <p class="text-xs text-slate-500">ទុកឆ្នេរទទេ = ប្រើអក្សរដើមនៃគេហទំព័រ។ តម្លៃ ចំនួនឡូត៍ និងជួរតម្លៃតំបន់ គណនាស្វ័យប្រវត្តិពីបញ្ជីឡូត៍។</p>
+            <form id="settingsForm" class="grid grid-cols-1 md:grid-cols-2 gap-3"></form>
+        </div>
+
+        <!-- Recent Bookings -->
+        <div class="bg-white rounded-2xl p-6 shadow-md border border-slate-200">
+            <h2 class="text-lg font-bold text-royal-navy border-b border-slate-100 pb-3 mb-4 flex items-center gap-2">
+                <i class="fa-solid fa-file-signature text-royal-goldDark"></i>
+                <span>បញ្ជីអតិថិជនស្នើសុំកក់ដី</span>
+            </h2>
+            <div id="admin-bookings-list" class="text-sm text-slate-600">មិនទាន់មានសំណើកក់ដីទេ។</div>
+        </div>
+    </main>
     <script>
-        const firebaseConfig = {
-            apiKey: "AIzaSyCikCJ4Z2c8MTxAxPKXJCXhsHEXMsPtd7k",
-            authDomain: "sky-world-recden.firebaseapp.com",
-            databaseURL: "https://sky-world-recden-default-rtdb.asia-southeast1.firebasedatabase.app",
-            projectId: "sky-world-recden",
-            storageBucket: "sky-world-recden.firebasestorage.app",
-            messagingSenderId: "943468590892",
-            appId: "1:943468590892:web:4a7c499772a53d0e6ade89",
-            measurementId: "G-6R2YWBM9MP"
-        };
-
-        firebase.initializeApp(firebaseConfig);
-        const db = firebase.database();
-
-        const PASS_PATH = 'skyworld/adminPass';
-        const PLOTS_PATH = 'skyworld/plots';
-        const GALLERY_PATH = 'skyworld/gallery';
-        const BOOKINGS_PATH = 'skyworld/bookings';
-        const SETTINGS_PATH = 'skyworld/settings';
-        const SESSION_KEY = 'skyworld_admin_unlocked_v1';
-        const DEFAULT_PASS = 'skyworld2026';
-
         const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
         const zoneMeta = {
             A: { label: 'តំបន់ A (មាត់ទន្លេ)', defaultSize: '10m × 20m (200 m²)' },
             B: { label: 'តំបន់ B (ជាប់ផ្លូវមេ 15m)', defaultSize: '5m × 20m (100 m²)' },
             C: { label: 'តំបន់ C (លំនៅឋាន)', defaultSize: '5m × 20m (100 m²)' }
         };
-
-        const defaultPlots = [
-            { id: 'A01', zone: 'A', zoneLabel: 'តំបន់ A (មាត់ទន្លេ)', size: '10m × 20m (200 m²)', price: 19500, monthly: 325, facing: 'ទិសខាងកើត (មាត់ទន្លេ)', status: 'available' },
-            { id: 'A02', zone: 'A', zoneLabel: 'តំបន់ A (មាត់ទន្លេ)', size: '10m × 20m (200 m²)', price: 19500, monthly: 325, facing: 'ទិសខាងកើត (មាត់ទន្លេ)', status: 'available' },
-            { id: 'B01', zone: 'B', zoneLabel: 'តំបន់ B (ជាប់ផ្លូវមេ 15m)', size: '5m × 20m (100 m²)', price: 13800, monthly: 230, facing: 'ទិសខាងជើង (ផ្លូវ 15m)', status: 'available' },
-            { id: 'C01', zone: 'C', zoneLabel: 'តំបន់ C (លំនៅឋាន)', size: '5m × 20m (100 m²)', price: 10800, monthly: 180, facing: 'ឡូត៍កែងផ្លូវ 10m', status: 'available' }
-        ];
-
         let plots = [], gallery = [], bookings = [];
 
-        function toast(msg, ok = true) {
+        function toast(msg, ok) {
             const t = document.createElement('div');
             t.textContent = msg;
             t.className = 'fixed bottom-5 right-5 z-[200] px-4 py-3 rounded-xl ' + (ok ? 'bg-emerald-600' : 'bg-rose-600') + ' text-white text-sm font-bold shadow-xl';
@@ -271,183 +231,83 @@
             setTimeout(() => t.remove(), 3500);
         }
 
-        function setSyncLabel(text, ok = true) {
-            const el = document.getElementById('syncStatus');
-            if (!el) return;
-            el.textContent = text;
-            el.className = ok ? 'text-xs text-emerald-300' : 'text-xs text-rose-300';
+        async function api(path, opts = {}) {
+            const res = await fetch(path, {
+                credentials: 'same-origin',
+                ...opts,
+                headers: { 'X-Requested-With': 'skyworld', ...(opts.headers || {}) }
+            });
+            if (res.status === 401) { location.href = '/login.html'; throw new Error('401'); }
+            const data = await res.json().catch(() => ({}));
+            if (!res.ok) throw new Error(data.error || ('Error ' + res.status));
+            return data;
+        }
+        const send = (method, body) => ({ method, headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body || {}) });
+        const run = async fn => { try { await fn(); } catch (e) { if (e.message !== '401') toast(e.message); } };
+
+        async function adminLogout() {
+            await fetch('/api/logout', { method: 'POST', credentials: 'same-origin', headers: { 'X-Requested-With': 'skyworld' } });
+            location.href = '/';
         }
 
-        function unlockDashboard() {
-            document.getElementById('loginGate').classList.add('hidden');
-            document.getElementById('adminApp').classList.remove('hidden');
-            subscribeCloudData();
+        async function loadAll() {
+            [plots, gallery, bookings] = await Promise.all([
+                api('/api/plots'), api('/api/gallery'), api('/api/admin/bookings')
+            ]);
+            renderAdminPlots(); renderUploadedPhotos(); renderBookings();
         }
+        async function reloadPlots() { plots = await api('/api/plots'); renderAdminPlots(); }
 
-        if (sessionStorage.getItem(SESSION_KEY) === '1') {
-            unlockDashboard();
-        }
-
-        document.getElementById('loginForm').addEventListener('submit', async function (e) {
-            e.preventDefault();
-            const val = document.getElementById('adminPassword').value;
-            try {
-                const snap = await db.ref(PASS_PATH).get();
-                const savedPass = snap.exists() ? String(snap.val()) : DEFAULT_PASS;
-                if (!snap.exists()) {
-                    await db.ref(PASS_PATH).set(DEFAULT_PASS);
-                }
-                if (val === savedPass) {
-                    sessionStorage.setItem(SESSION_KEY, '1');
-                    document.getElementById('loginError').classList.add('hidden');
-                    unlockDashboard();
-                } else {
-                    document.getElementById('loginError').classList.remove('hidden');
-                }
-            } catch (err) {
-                toast('មិនអាចភ្ជាប់ Firebase បានទេ៖ ' + err.message, false);
-            }
+        const cycleStatus = id => run(async () => {
+            const p = plots.find(x => x.id === id); if (!p) return;
+            const order = ['available', 'reserved', 'sold'];
+            await api(`/api/admin/plots/${encodeURIComponent(id)}/status`, send('PATCH', { status: order[(order.indexOf(p.status) + 1) % 3] }));
+            await reloadPlots();
         });
 
-        function adminLogout() {
-            sessionStorage.removeItem(SESSION_KEY);
-            document.getElementById('adminApp').classList.add('hidden');
-            document.getElementById('adminPassword').value = '';
-            document.getElementById('loginGate').classList.remove('hidden');
-        }
-
-        async function changePassword() {
-            const next = prompt('បញ្ចូល Password ថ្មី (យ៉ាងតិច ៤ តួអក្សរ):');
-            if (next && next.trim().length >= 4) {
-                await db.ref(PASS_PATH).set(next.trim());
-                toast('បានប្តូរ Password លើ Cloud រួចរាល់ ✓', true);
-            } else if (next !== null) {
-                toast('Password ត្រូវមានយ៉ាងតិច ៤ តួអក្សរ។', false);
-            }
-        }
-
-        function subscribeCloudData() {
-            db.ref(PLOTS_PATH).on('value', snap => {
-                if (snap.exists()) {
-                    const val = snap.val();
-                    plots = Array.isArray(val) ? val.filter(Boolean) : Object.values(val);
-                } else {
-                    plots = JSON.parse(JSON.stringify(defaultPlots));
-                    db.ref(PLOTS_PATH).set(plots);
-                }
-                renderAdminPlots();
-                setSyncLabel('● ភ្ជាប់ Firebase Cloud រួចរាល់');
-            });
-
-            db.ref(GALLERY_PATH).on('value', snap => {
-                if (snap.exists()) {
-                    const val = snap.val();
-                    gallery = Array.isArray(val)
-                        ? val.map((item, idx) => item ? { ...item, _key: String(idx) } : null).filter(Boolean)
-                        : Object.entries(val).map(([key, item]) => ({ ...item, _key: key }));
-                } else {
-                    gallery = [];
-                }
-                renderUploadedPhotos();
-            });
-
-            db.ref(BOOKINGS_PATH).on('value', snap => {
-                if (snap.exists()) {
-                    const val = snap.val();
-                    bookings = Array.isArray(val)
-                        ? val.map((item, idx) => item ? { ...item, _key: String(idx) } : null).filter(Boolean)
-                        : Object.entries(val).map(([key, item]) => ({ ...item, _key: key }));
-                } else {
-                    bookings = [];
-                }
-                renderBookings();
-            });
-
-            db.ref(SETTINGS_PATH).on('value', snap => {
-                const s = snap.exists() ? snap.val() : {};
-                SETTINGS_FIELDS.forEach(([k]) => {
-                    if (settingsForm.elements[k]) settingsForm.elements[k].value = s[k] || '';
-                });
-            });
-        }
-
-        async function savePlotsCloud() {
-            setSyncLabel('↻ កំពុងរក្សាទុកលើ Cloud...');
-            await db.ref(PLOTS_PATH).set(plots);
-            setSyncLabel('● រក្សាទុកលើ Cloud រួចរាល់');
-        }
-
-        async function cycleStatus(id) {
-            const p = plots.find(x => x.id === id);
-            if (!p) return;
-            const order = ['available', 'reserved', 'sold'];
-            p.status = order[(order.indexOf(p.status) + 1) % 3];
-            await savePlotsCloud();
-        }
-
-        async function resetDefaultPlots() {
+        const resetDefaultPlots = () => run(async () => {
             if (!confirm('Reset ឡូត៍ទាំងអស់ទៅតម្លៃដើម?')) return;
-            plots = JSON.parse(JSON.stringify(defaultPlots));
-            await savePlotsCloud();
-            toast('បាន Reset ឡូត៍លើ Cloud ✓', true);
-        }
+            await api('/api/admin/plots/reset', send('POST'));
+            await reloadPlots();
+        });
 
-        async function editPlotPrice(id) {
-            const p = plots.find(x => x.id === id);
-            if (!p) return;
+        const editPlotPrice = id => run(async () => {
+            const p = plots.find(x => x.id === id); if (!p) return;
             const v = prompt(`កែតម្លៃថ្មីសម្រាប់ឡូត៍ ${p.id} ($):`, p.price);
             if (v === null) return;
-            const num = Number(v);
-            if (isNaN(num) || num <= 0) { toast('តម្លៃមិនត្រឹមត្រូវ', false); return; }
-            p.price = num;
-            p.monthly = Math.max(1, Math.round(num / 60));
-            await savePlotsCloud();
-        }
+            await api(`/api/admin/plots/${encodeURIComponent(id)}/price`, send('PATCH', { price: Number(v) }));
+            await reloadPlots();
+        });
 
-        async function editPlotInfo(id) {
-            const p = plots.find(x => x.id === id);
-            if (!p) return;
-            const size = prompt('ទំហំដី:', p.size); if (size === null) return;
-            const facing = prompt('ទិស / ទីតាំង:', p.facing); if (facing === null) return;
-            const monthly = prompt('បង់រំលស់/ខែ ($):', p.monthly); if (monthly === null) return;
-            p.size = size.trim() || p.size;
-            p.facing = facing.trim() || p.facing;
-            p.monthly = Number(monthly) || p.monthly;
-            await savePlotsCloud();
-        }
-
-        async function deletePlot(id) {
+        const deletePlot = id => run(async () => {
             if (!confirm(`លុបឡូត៍ ${id}?`)) return;
-            plots = plots.filter(x => x.id !== id);
-            await savePlotsCloud();
-        }
+            await api(`/api/admin/plots/${encodeURIComponent(id)}`, { method: 'DELETE' });
+            await reloadPlots();
+        });
 
         document.getElementById('newPlotZone').addEventListener('change', function () {
             const meta = zoneMeta[this.value];
             if (meta) document.getElementById('newPlotSize').value = meta.defaultSize;
         });
 
-        document.getElementById('addPlotForm').addEventListener('submit', async function (e) {
+        document.getElementById('addPlotForm').addEventListener('submit', function (e) {
             e.preventDefault();
             const form = this;
-            const id = document.getElementById('newPlotId').value.trim().toUpperCase();
-            const zone = document.getElementById('newPlotZone').value;
-            const size = document.getElementById('newPlotSize').value.trim();
-            const price = Number(document.getElementById('newPlotPrice').value);
-            const monthlyInput = document.getElementById('newPlotMonthly').value;
-            const facing = document.getElementById('newPlotFacing').value.trim() || 'ទិសខាងកើត';
-            const monthly = monthlyInput ? Number(monthlyInput) : Math.max(1, Math.round(price / 60));
-
-            const existing = plots.find(x => x.id === id);
-            if (existing) {
-                Object.assign(existing, { zone, zoneLabel: zoneMeta[zone]?.label || `តំបន់ ${zone}`, size, price, monthly, facing });
-            } else {
-                plots.push({ id, zone, zoneLabel: zoneMeta[zone]?.label || `តំបន់ ${zone}`, size, price, monthly, facing, status: 'available' });
-            }
-            form.reset();
-            document.getElementById('newPlotSize').value = zoneMeta[document.getElementById('newPlotZone').value].defaultSize;
-            await savePlotsCloud();
-            toast('បានរក្សាទុកឡូត៍លើ Cloud ✓', true);
+            run(async () => {
+                const price = Number(document.getElementById('newPlotPrice').value);
+                const monthlyInput = document.getElementById('newPlotMonthly').value;
+                await api('/api/admin/plots', send('POST', {
+                    id: document.getElementById('newPlotId').value.trim().toUpperCase(),
+                    zone: document.getElementById('newPlotZone').value,
+                    size: document.getElementById('newPlotSize').value.trim(),
+                    price,
+                    monthly: monthlyInput ? Number(monthlyInput) : Math.max(1, Math.round(price / 60)),
+                    facing: document.getElementById('newPlotFacing').value.trim() || 'ទិសខាងកើត'
+                }));
+                form.reset();
+                document.getElementById('newPlotSize').value = zoneMeta[document.getElementById('newPlotZone').value].defaultSize;
+                await reloadPlots();
+            });
         });
 
         function renderAdminPlots() {
@@ -491,57 +351,23 @@
             document.getElementById('uploaded-list').innerHTML = gallery.map(item => `
                 <div class="flex items-center justify-between gap-2 p-2 rounded-xl bg-slate-50 border border-slate-200 text-xs">
                     <div class="flex items-center gap-2 overflow-hidden">
-                        <img src="${esc(item.src)}" class="w-10 h-10 rounded-lg object-cover shrink-0">
+                        ${item.type === 'video'
+                            ? `<video src="${esc(item.src)}#t=0.5" muted preload="metadata" class="w-10 h-10 rounded-lg object-cover shrink-0 bg-black"></video>`
+                            : `<img src="${esc(item.src)}" class="w-10 h-10 rounded-lg object-cover shrink-0">`}
                         <span class="font-bold truncate">${esc(item.title)}</span>
                     </div>
-                    <button onclick="deletePhoto('${esc(item._key || item.id)}')" class="text-rose-600 hover:text-rose-800 px-2 py-1"><i class="fa-solid fa-trash"></i></button>
+                    <button onclick="deletePhoto('${esc(item.id)}')" class="text-rose-600 hover:text-rose-800 px-2 py-1"><i class="fa-solid fa-trash"></i></button>
                 </div>`).join('');
         }
 
-        async function deletePhoto(keyOrId) {
+        const deletePhoto = id => run(async () => {
             if (!confirm('លុបរូបភាពនេះ?')) return;
-            const found = gallery.find(x => x._key === keyOrId || x.id === keyOrId);
-            if (found && found._key) {
-                await db.ref(`${GALLERY_PATH}/${found._key}`).remove();
-            }
-        }
+            await api(`/api/admin/gallery/${encodeURIComponent(id)}`, { method: 'DELETE' });
+            gallery = await api('/api/gallery');
+            renderUploadedPhotos();
+        });
 
-        const MAX_IMG = 5 * 1024 * 1024;
-        async function prepareImageDataUrl(file) {
-            if (!file.type.startsWith('image/')) throw new Error('សូមជ្រើសរើសឯកសាររូបភាព');
-            if (file.type === 'image/gif' || file.type === 'image/svg+xml') {
-                if (file.size > MAX_IMG) throw new Error('រូបភាពធំពេក (អតិបរមា 5MB)');
-                return new Promise((resolve, reject) => {
-                    const r = new FileReader();
-                    r.onload = () => resolve(r.result);
-                    r.onerror = () => reject(new Error('មិនអាចអានរូបភាពបានទេ'));
-                    r.readAsDataURL(file);
-                });
-            }
-            if (file.size <= 1.2 * 1024 * 1024) {
-                return new Promise((resolve, reject) => {
-                    const r = new FileReader();
-                    r.onload = () => resolve(r.result);
-                    r.onerror = () => reject(new Error('មិនអាចអានរូបភាពបានទេ'));
-                    r.readAsDataURL(file);
-                });
-            }
-            const bmp = await createImageBitmap(file);
-            let scale = Math.min(1, 1600 / Math.max(bmp.width, bmp.height)), q = 0.82;
-            for (let i = 0; i < 8; i++) {
-                const c = document.createElement('canvas');
-                c.width = Math.round(bmp.width * scale);
-                c.height = Math.round(bmp.height * scale);
-                c.getContext('2d').drawImage(bmp, 0, 0, c.width, c.height);
-                const dataUrl = c.toDataURL('image/jpeg', q);
-                if (dataUrl.length <= 1.6 * 1024 * 1024) return dataUrl;
-                q = Math.max(0.5, q - 0.1);
-                scale *= 0.82;
-            }
-            throw new Error('រូបភាពធំពេក សូមជ្រើសរើសរូបភាពតូចជាងនេះ');
-        }
-
-        document.getElementById('uploadPhotoForm').addEventListener('submit', async function (e) {
+        document.getElementById('uploadPhotoForm').addEventListener('submit', function (e) {
             e.preventDefault();
             const form = this;
             const file = document.getElementById('photoFile').files[0];
@@ -549,26 +375,23 @@
             const btn = form.querySelector('button[type="submit"]');
             const oldHtml = btn.innerHTML;
             btn.disabled = true;
-            btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin mr-1.5"></i>កំពុង upload ទៅ Cloud...';
-            try {
-                const src = await prepareImageDataUrl(file);
-                await db.ref(GALLERY_PATH).push({
-                    id: 'IMG-' + Date.now(),
-                    title: document.getElementById('photoTitle').value.trim(),
-                    badge: document.getElementById('photoBadge').value.trim() || 'ការដ្ឋានជាក់ស្តែង',
-                    desc: document.getElementById('photoDesc').value.trim(),
-                    category: 'site',
-                    type: 'image',
-                    src
-                });
-                form.reset();
-                toast('បានបញ្ចូលរូបភាពទៅ Firebase Cloud ✓', true);
-            } catch (err) {
-                toast(err.message, false);
-            } finally {
-                btn.disabled = false;
-                btn.innerHTML = oldHtml;
-            }
+            btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin mr-1.5"></i>កំពុង upload... សូមរង់ចាំ';
+            run(async () => {
+                try {
+                    const fd = new FormData();
+                    fd.append('title', document.getElementById('photoTitle').value.trim());
+                    fd.append('badge', document.getElementById('photoBadge').value.trim());
+                    fd.append('desc', document.getElementById('photoDesc').value.trim());
+                    fd.append('photo', await prepareImage(file), file.name.replace(/\.\w+$/, '') + (file.type.startsWith('image/') && file.type !== 'image/gif' && file.type !== 'image/svg+xml' ? '.jpg' : file.name.match(/\.\w+$/)?.[0] || ''));
+                    await api('/api/admin/gallery', { method: 'POST', body: fd });
+                    form.reset();
+                    gallery = await api('/api/gallery');
+                    renderUploadedPhotos();
+                } finally {
+                    btn.disabled = false;
+                    btn.innerHTML = oldHtml;
+                }
+            });
         });
 
         function renderBookings() {
@@ -580,20 +403,8 @@
                         <strong class="text-royal-navy">${esc(b.name)}</strong> (${esc(b.phone)}) — ឡូត៍ <strong class="text-royal-goldDark">${esc(b.plotId)}</strong>
                         <div class="text-xs text-slate-500">${esc(b.payment)} • ថ្ងៃណាត់៖ ${esc(b.date || 'មិនបានកំណត់')}${b.notes ? ' • ' + esc(b.notes) : ''}</div>
                     </div>
-                    <div class="flex items-center gap-2">
-                        <span class="text-xs px-2.5 py-1 rounded-full bg-amber-100 text-amber-800 font-bold">${esc(b.id)}</span>
-                        <button onclick="deleteBooking('${esc(b._key || b.id)}')" class="text-rose-600 hover:text-rose-800 px-2 py-1"><i class="fa-solid fa-trash"></i></button>
-                    </div>
+                    <div class="flex items-center gap-2"><span class="text-xs px-2.5 py-1 rounded-full bg-amber-100 text-amber-800 font-bold">${esc(b.id)}</span><button onclick="deleteBooking('${esc(b.id)}')" class="text-rose-600 hover:text-rose-800 px-2 py-1"><i class="fa-solid fa-trash"></i></button></div>
                 </div>`).join('');
-        }
-
-        async function deleteBooking(keyOrId) {
-            if (!confirm('លុបសំណើនេះ?')) return;
-            const found = bookings.find(x => x._key === keyOrId || x.id === keyOrId);
-            if (found && found._key) {
-                await db.ref(`${BOOKINGS_PATH}/${found._key}`).remove();
-                toast('បានលុបសំណើកក់ដី ✓', true);
-            }
         }
 
         const SETTINGS_FIELDS = [
@@ -607,14 +418,114 @@
         settingsForm.innerHTML = SETTINGS_FIELDS.map(([k, label, area]) => `
             <div class="${area ? 'md:col-span-2' : ''}"><label class="block text-[11px] font-bold text-slate-600 mb-1">${esc(label)}</label>
             ${area ? `<textarea name="${k}" rows="2"` : `<input type="text" name="${k}"`} class="w-full px-3 py-2 rounded-lg border border-slate-300 text-xs bg-white">${area ? '</textarea>' : ''}</div>`).join('');
-
-        settingsForm.addEventListener('submit', async function (e) {
-            e.preventDefault();
-            const body = {};
-            SETTINGS_FIELDS.forEach(([k]) => { body[k] = settingsForm.elements[k].value.trim(); });
-            await db.ref(SETTINGS_PATH).set(body);
-            toast('បានរក្សាទុកព័ត៌មានគេហទំព័រលើ Cloud ✓', true);
+        const loadSettings = () => run(async () => {
+            const s = await api('/api/settings');
+            SETTINGS_FIELDS.forEach(([k]) => { settingsForm.elements[k].value = s[k] || ''; });
         });
+        settingsForm.addEventListener('submit', e => {
+            e.preventDefault();
+            run(async () => {
+                const body = {};
+                SETTINGS_FIELDS.forEach(([k]) => { body[k] = settingsForm.elements[k].value.trim(); });
+                await api('/api/admin/settings', send('PUT', body));
+                toast('បានរក្សាទុក ✓', true);
+            });
+        });
+
+        const editPlotInfo = id => run(async () => {
+            const p = plots.find(x => x.id === id); if (!p) return;
+            const size = prompt('ទំហំដី:', p.size); if (size === null) return;
+            const facing = prompt('ទិស / ទីតាំង:', p.facing); if (facing === null) return;
+            const monthly = prompt('បង់រំលស់/ខែ ($):', p.monthly); if (monthly === null) return;
+            await api(`/api/admin/plots/${encodeURIComponent(id)}`, send('PATCH', { size: size.trim(), facing: facing.trim(), monthly: Number(monthly) }));
+            await reloadPlots();
+        });
+
+        const deleteBooking = id => run(async () => {
+            if (!confirm('លុបសំណើនេះ?')) return;
+            await api(`/api/admin/bookings/${encodeURIComponent(id)}`, { method: 'DELETE' });
+            bookings = await api('/api/admin/bookings'); renderBookings();
+        });
+
+        const MAX_IMG = 5 * 1024 * 1024;
+        // បង្រួមរូបភាពស្វ័យប្រវត្តិ ឱ្យតូចជាង 5MB មុន upload
+        async function prepareImage(file) {
+            if (!file.type.startsWith('image/') || file.size <= 4.5 * 1024 * 1024) {
+                if (file.type.startsWith('image/') && file.size > MAX_IMG) throw new Error('រូបភាពធំពេក (អតិបរមា 5MB)');
+                return file;
+            }
+            if (file.type === 'image/gif' || file.type === 'image/svg+xml') throw new Error('រូបភាព ' + file.type.split('/')[1].toUpperCase() + ' ធំពេក (អតិបរមា 5MB)');
+            const bmp = await createImageBitmap(file);
+            let scale = Math.min(1, 2400 / Math.max(bmp.width, bmp.height)), q = 0.88, blob;
+            for (let i = 0; i < 8; i++) {
+                const c = document.createElement('canvas');
+                c.width = Math.round(bmp.width * scale); c.height = Math.round(bmp.height * scale);
+                c.getContext('2d').drawImage(bmp, 0, 0, c.width, c.height);
+                blob = await new Promise(r => c.toBlob(r, 'image/jpeg', q));
+                if (blob && blob.size <= 4.5 * 1024 * 1024) return blob;
+                q = Math.max(0.6, q - 0.08); scale *= 0.85;
+            }
+            throw new Error('រូបភាពធំពេក (អតិបរមា 5MB) សូមជ្រើសរូបតូចជាងនេះ');
+        }
+
+        const staffForm = document.getElementById('staffForm');
+        const loadStaff = () => run(async () => {
+            const list = await api('/api/admin/users');
+            document.getElementById('staffList').innerHTML = list.map(u => `
+                <div class="flex items-center justify-between gap-2 p-2.5 rounded-lg bg-slate-50 border border-slate-200 text-sm">
+                    <span><b>${esc(u.username)}</b> <span class="text-xs text-slate-500">• ${u.role === 'owner' ? 'ម្ចាស់' : 'បុគ្គលិក'}</span></span>
+                    <span class="flex gap-2">
+                        <button onclick="resetStaffPw('${esc(u.username)}')" class="text-xs px-2 py-1 rounded bg-white border border-slate-300">ប្តូរ password</button>
+                        <button onclick="deleteStaff('${esc(u.username)}')" class="text-rose-600 px-2 py-1"><i class="fa-solid fa-trash"></i></button>
+                    </span>
+                </div>`).join('');
+        });
+        const resetStaffPw = u => run(async () => {
+            const p = prompt('Password ថ្មីសម្រាប់ ' + u + ' (យ៉ាងតិច 8 តួ):'); if (!p) return;
+            await api(`/api/admin/users/${encodeURIComponent(u)}/password`, send('PATCH', { password: p }));
+            toast('បានប្តូរ password ✓', true);
+        });
+        const deleteStaff = u => run(async () => {
+            if (!confirm('លុបគណនី ' + u + '?')) return;
+            await api(`/api/admin/users/${encodeURIComponent(u)}`, { method: 'DELETE' });
+            await loadStaff();
+        });
+        staffForm.addEventListener('submit', e => {
+            e.preventDefault();
+            run(async () => {
+                const f = staffForm.elements;
+                await api('/api/admin/users', send('POST', { username: f.username.value.trim().toLowerCase(), password: f.password.value, role: f.role.value }));
+                staffForm.reset(); toast('បានបន្ថែមគណនី ✓', true); await loadStaff();
+            });
+        });
+        (async () => {
+            try {
+                const me = await api('/api/me');
+                if (me.role !== 'owner') return;
+                document.getElementById('settingsCard').classList.remove('hidden');
+                document.getElementById('staffCard').classList.remove('hidden');
+                document.getElementById('logCard').classList.remove('hidden');
+                loadStaff();
+                loadActivity();
+            } catch (_) {}
+        })();
+
+        const ACT_LABELS = { login: '🔑 ចូលប្រព័ន្ធ', login_failed: '⚠️ ចូលមិនជោគជ័យ', booking: '📝 អតិថិជនកក់', booking_delete: '🗑 លុបការកក់',
+            plot_save: '➕ បន្ថែម/កែឡូត៍', plot_edit: '✏️ កែព័ត៌មានឡូត៍', plot_status: '🔄 ប្តូរស្ថានភាព', plot_price: '💲 ប្តូរតម្លៃ', plot_delete: '🗑 លុបឡូត៍', plots_reset: '♻️ Reset ឡូត៍',
+            gallery_add: '🖼 Upload', gallery_delete: '🗑 លុបរូប/វីដេអូ', settings_edit: '⚙️ កែព័ត៌មានគេហទំព័រ', user_add: '👤 បន្ថែមគណនី', user_delete: '👤 លុបគណនី', user_password: '🔒 ប្តូរ password' };
+        const loadActivity = () => run(async () => {
+            const rows = await api('/api/admin/activity');
+            document.getElementById('logBody').innerHTML = rows.map(r => `
+                <tr class="border-t border-slate-100 ${r.a === 'login_failed' ? 'bg-rose-50' : ''}">
+                    <td class="p-2 whitespace-nowrap text-slate-500">${esc(new Date(r.t).toLocaleString('en-GB', { hour12: false }))}</td>
+                    <td class="p-2 font-bold">${esc(r.u)}</td>
+                    <td class="p-2 whitespace-nowrap">${esc(ACT_LABELS[r.a] || r.a)}</td>
+                    <td class="p-2 text-slate-600">${esc(r.d)}${r.ip ? ' <span class="text-slate-400">[' + esc(r.ip) + ']</span>' : ''}</td>
+                </tr>`).join('') || '<tr><td class="p-3 text-slate-400" colspan="4">មិនទាន់មានកំណត់ហេតុ</td></tr>';
+        });
+
+        run(loadAll);
+        loadSettings();
     </script>
 </body>
 </html>
