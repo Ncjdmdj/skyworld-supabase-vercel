@@ -4,8 +4,9 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Admin Panel | ស្កាយវើលដ៏ រេសុីដេន</title>
-    <link rel="icon" type="image/gif" href="Gemini_Generated_Gif_vdurstvdurstvdur.gif">
+    <link rel="icon" type="image/gif" href="/Gemini_Generated_Gif_vdurstvdurstvdur.gif">
     <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <link href="https://fonts.googleapis.com/css2?family=Battambang:wght@400;700&family=Kantumruy+Pro:wght@400;600;700&family=Moul&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
     <script>
@@ -33,7 +34,7 @@
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
             <div class="flex items-center gap-3">
                 <div class="h-12 w-auto rounded-xl overflow-hidden border border-royal-gold/50 bg-[#152036]">
-                    <img src="Gemini_Generated_Gif_vdurstvdurstvdur.gif" alt="Skyworld Residence Logo" class="h-full w-auto object-cover block">
+                    <img src="/Gemini_Generated_Gif_vdurstvdurstvdur.gif" alt="Skyworld Residence Logo" class="h-full w-auto object-cover block">
                 </div>
                 <div>
                     <span class="font-moul text-base sm:text-lg text-royal-gold block">Admin Panel • ស្កាយវើលដ៏</span>
@@ -82,7 +83,7 @@
                 </h2>
                 <form id="uploadPhotoForm" class="space-y-3">
                     <div>
-                        <label class="block text-xs font-bold text-slate-700 mb-1">ជ្រើសរើសរូបភាព (បង្រួមស្វ័យប្រវត្តិបើលើស 5MB) ឬវីដេអូ (MP4/WEBM ≤80MB) *</label>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">ជ្រើសរើសរូបភាព (បង្រួមស្វ័យប្រវត្តិបើលើស 5MB) ឬវីដេអូ (MP4/WEBM ≤50MB) *</label>
                         <input type="file" id="photoFile" accept="image/*,video/mp4,video/webm" required class="w-full text-xs border border-slate-300 rounded-xl p-2 bg-slate-50">
                     </div>
                     <div>
@@ -133,11 +134,7 @@
                         </div>
                         <div>
                             <label class="block text-[11px] font-bold text-slate-600 mb-1">តំបន់ (Zone) *</label>
-                            <select id="newPlotZone" class="w-full px-2.5 py-2 rounded-lg border border-slate-300 text-xs font-semibold bg-white">
-                                <option value="A">តំបន់ A (មាត់ទន្លេ)</option>
-                                <option value="B">តំបន់ B (ផ្លូវមេ 15m)</option>
-                                <option value="C">តំបន់ C (លំនៅឋាន)</option>
-                            </select>
+                            <input type="text" id="newPlotZone" required maxlength="20" value="A" placeholder="ឧ. A, B, C ឬឈ្មោះតំបន់" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-xs font-semibold bg-white">
                         </div>
                         <div>
                             <label class="block text-[11px] font-bold text-slate-600 mb-1">ទំហំដី *</label>
@@ -216,11 +213,7 @@
     </main>
     <script>
         const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-        const zoneMeta = {
-            A: { label: 'តំបន់ A (មាត់ទន្លេ)', defaultSize: '10m × 20m (200 m²)' },
-            B: { label: 'តំបន់ B (ជាប់ផ្លូវមេ 15m)', defaultSize: '5m × 20m (100 m²)' },
-            C: { label: 'តំបន់ C (លំនៅឋាន)', defaultSize: '5m × 20m (100 m²)' }
-        };
+        const DEFAULT_SIZE = '5m × 20m (100 m²)';
         let plots = [], gallery = [], bookings = [];
 
         function toast(msg, ok) {
@@ -285,11 +278,6 @@
             await reloadPlots();
         });
 
-        document.getElementById('newPlotZone').addEventListener('change', function () {
-            const meta = zoneMeta[this.value];
-            if (meta) document.getElementById('newPlotSize').value = meta.defaultSize;
-        });
-
         document.getElementById('addPlotForm').addEventListener('submit', function (e) {
             e.preventDefault();
             const form = this;
@@ -298,14 +286,14 @@
                 const monthlyInput = document.getElementById('newPlotMonthly').value;
                 await api('/api/admin/plots', send('POST', {
                     id: document.getElementById('newPlotId').value.trim().toUpperCase(),
-                    zone: document.getElementById('newPlotZone').value,
+                    zone: document.getElementById('newPlotZone').value.trim(),
                     size: document.getElementById('newPlotSize').value.trim(),
                     price,
                     monthly: monthlyInput ? Number(monthlyInput) : Math.max(1, Math.round(price / 60)),
                     facing: document.getElementById('newPlotFacing').value.trim() || 'ទិសខាងកើត'
                 }));
                 form.reset();
-                document.getElementById('newPlotSize').value = zoneMeta[document.getElementById('newPlotZone').value].defaultSize;
+                document.getElementById('newPlotSize').value = DEFAULT_SIZE;
                 await reloadPlots();
             });
         });
@@ -378,12 +366,18 @@
             btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin mr-1.5"></i>កំពុង upload... សូមរង់ចាំ';
             run(async () => {
                 try {
-                    const fd = new FormData();
-                    fd.append('title', document.getElementById('photoTitle').value.trim());
-                    fd.append('badge', document.getElementById('photoBadge').value.trim());
-                    fd.append('desc', document.getElementById('photoDesc').value.trim());
-                    fd.append('photo', await prepareImage(file), file.name.replace(/\.\w+$/, '') + (file.type.startsWith('image/') && file.type !== 'image/gif' && file.type !== 'image/svg+xml' ? '.jpg' : file.name.match(/\.\w+$/)?.[0] || ''));
-                    await api('/api/admin/gallery', { method: 'POST', body: fd });
+                    const blob = await prepareImage(file);
+                    const ct = blob.type || file.type;
+                    const up = await api('/api/admin/gallery/upload-url', send('POST', { contentType: ct }));
+                    const client = supabase.createClient(up.url, up.anonKey);
+                    const r = await client.storage.from('gallery').uploadToSignedUrl(up.path, up.token, blob, { contentType: ct });
+                    if (r.error) throw new Error(r.error.message);
+                    await api('/api/admin/gallery', send('POST', {
+                        path: up.path,
+                        title: document.getElementById('photoTitle').value.trim(),
+                        badge: document.getElementById('photoBadge').value.trim(),
+                        desc: document.getElementById('photoDesc').value.trim()
+                    }));
                     form.reset();
                     gallery = await api('/api/gallery');
                     renderUploadedPhotos();

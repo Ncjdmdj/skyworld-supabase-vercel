@@ -94,13 +94,15 @@ const galleryOut = (r) => ({ id: r.id, title: r.title, badge: r.badge, desc: r.d
 function validatePlot(b) {
   const id = str(b.id, 10).toUpperCase();
   if (!ID_RE.test(id)) return { error: 'លេខឡូត៍មិនត្រឹមត្រូវ (A-Z, 0-9, -)' };
-  if (!ZONES[b.zone]) return { error: 'តំបន់មិនត្រឹមត្រូវ' };
+  let zone = str(b.zone, 20);
+  if (!zone) return { error: 'តំបន់មិនត្រឹមត្រូវ' };
+  if (ZONES[zone.toUpperCase()]) zone = zone.toUpperCase();
   const price = Number(b.price), monthly = Number(b.monthly);
   if (!Number.isFinite(price) || price < 100 || price > 100000000) return { error: 'តម្លៃមិនត្រឹមត្រូវ' };
   if (!Number.isFinite(monthly) || monthly < 1 || monthly > 100000000) return { error: 'ប្រាក់រំលស់មិនត្រឹមត្រូវ' };
   const size = str(b.size, 40);
   if (!size) return { error: 'ទំហំដីមិនត្រឹមត្រូវ' };
-  return { plot: { id, zone: b.zone, zone_label: ZONES[b.zone], size, price: Math.round(price), monthly: Math.round(monthly), facing: str(b.facing, 80) || 'ទិសខាងកើត' } };
+  return { plot: { id, zone, zone_label: ZONES[zone] || ('តំបន់ ' + zone), size, price: Math.round(price), monthly: Math.round(monthly), facing: str(b.facing, 80) || 'ទិសខាងកើត' } };
 }
 
 const TYPES = {
