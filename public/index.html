@@ -3,14 +3,14 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>គម្រោងដីឡូត៍ ស្កាយវើលដ៏ រេស៊ីដេន | ទេសភាពមាត់ទន្លេ & ប្លង់រឹងស្របច្បាប់</title>
+    <title>គម្រោងដីឡូត៍ ស្កាយវើលដ៏ រេស៊ីដេន | ទេសភាពមាត់ទន្លេ &amp; ប្លង់រឹងស្របច្បាប់</title>
     <link rel="icon" type="image/gif" href="Gemini_Generated_Gif_vdurstvdurstvdur.gif">
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Google Fonts for Khmer Typography -->
+    <!-- Google Fonts for Khmer, English & Chinese Typography -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Battambang:wght@400;700&family=Kantumruy+Pro:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Moul&family=Koulen&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Battambang:wght@400;700&family=Kantumruy+Pro:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Moul&family=Koulen&family=Noto+Sans+SC:wght@400;500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <!-- Font Awesome Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
 
@@ -19,8 +19,8 @@
             theme: {
                 extend: {
                     fontFamily: {
-                        sans: ['"Kantumruy Pro"', '"Battambang"', 'sans-serif'],
-                        moul: ['"Moul"', 'serif'],
+                        sans: ['"Kantumruy Pro"', '"Plus Jakarta Sans"', '"Battambang"', '"Noto Sans SC"', 'sans-serif'],
+                        moul: ['"Moul"', '"Plus Jakarta Sans"', '"Noto Sans SC"', 'serif'],
                         battambang: ['"Battambang"', 'sans-serif'],
                     },
                     colors: {
@@ -40,14 +40,31 @@
 
     <style>
         body {
-            font-family: 'Kantumruy Pro', 'Battambang', sans-serif;
+            font-family: 'Kantumruy Pro', 'Plus Jakarta Sans', 'Battambang', 'Noto Sans SC', sans-serif;
             background-color: #F8FAFC;
             color: #1E293B;
+            letter-spacing: 0.01em;
         }
-        .font-koulen { font-family: 'Koulen', 'Moul', serif; line-height: 1.5; }
+        .font-koulen {
+            font-family: 'Koulen', 'Plus Jakarta Sans', 'Noto Sans SC', serif;
+            line-height: 1.45;
+        }
         .font-moul {
-            font-family: 'Moul', serif;
-            line-height: 1.6;
+            font-family: 'Moul', 'Plus Jakarta Sans', 'Noto Sans SC', serif;
+            line-height: 1.55;
+        }
+        html[lang="en"] .font-moul,
+        html[lang="zh"] .font-moul {
+            font-family: 'Plus Jakarta Sans', 'Noto Sans SC', sans-serif;
+            font-weight: 800;
+            line-height: 1.25;
+            letter-spacing: -0.02em;
+        }
+        html[lang="en"] .font-koulen,
+        html[lang="zh"] .font-koulen {
+            font-family: 'Plus Jakarta Sans', 'Noto Sans SC', sans-serif;
+            font-weight: 800;
+            line-height: 1.3;
         }
         /* Custom subtle Khmer pattern overlay */
         .khmer-pattern {
@@ -55,31 +72,47 @@
             background-size: 24px 24px;
         }
         /* Custom scrollbar */
-        ::-webkit-scrollbar {
-            width: 8px;
-            height: 8px;
-        }
-        ::-webkit-scrollbar-track {
-            background: #0B192C;
-        }
-        ::-webkit-scrollbar-thumb {
-            background: #D4AF37;
-            border-radius: 4px;
-        }
+        ::-webkit-scrollbar { width: 8px; height: 8px; }
+        ::-webkit-scrollbar-track { background: #0B192C; }
+        ::-webkit-scrollbar-thumb { background: #D4AF37; border-radius: 4px; }
+
         /* Plot pulse effect for available lots */
         @keyframes softGlow {
-            0%, 100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.4); }
+            0%, 100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.45); }
             50% { box-shadow: 0 0 0 6px rgba(16, 185, 129, 0); }
         }
-        .plot-available:hover {
-            animation: softGlow 1.5s infinite;
+        .plot-available:hover { animation: softGlow 1.5s infinite; }
+
+        /* Premium Gold Shimmer Button */
+        .btn-gold {
+            background: linear-gradient(135deg, #F3E5AB 0%, #D4AF37 45%, #B8860B 100%);
+            color: #0B192C;
+            font-weight: 700;
+            box-shadow: 0 6px 20px -4px rgba(212, 175, 55, 0.45);
+            transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
         }
-        /* Mobile: no rubber-band bounce / sideways drag; only vertical scrolling */
-        html, body { overscroll-behavior: none; }
+        .btn-gold:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 10px 25px -4px rgba(212, 175, 55, 0.65);
+            filter: brightness(1.05);
+        }
+        .btn-gold:active { transform: translateY(0); }
+
+        /* Language Switcher Pill */
+        .lang-pill {
+            transition: all 0.2s ease;
+        }
+        .lang-pill.active {
+            background: linear-gradient(135deg, #F3E5AB 0%, #D4AF37 60%, #B8860B 100%);
+            color: #0B192C;
+            font-weight: 700;
+            box-shadow: 0 2px 8px rgba(212, 175, 55, 0.45);
+        }
+
+        /* Mobile safeguards */
+        html, body { overscroll-behavior: none; max-width: 100%; overflow-x: hidden; overflow-x: clip; }
         body { touch-action: pan-y pinch-zoom; -webkit-text-size-adjust: 100%; }
         input, select, textarea, button, a { touch-action: manipulation; }
-        /* Mobile: stop sideways scrolling & fix iOS date input overflow */
-        html, body { max-width: 100%; overflow-x: hidden; overflow-x: clip; }
         img, video, iframe { max-width: 100%; }
         input[type="date"] {
             -webkit-appearance: none; appearance: none;
@@ -94,118 +127,134 @@
 <body class="antialiased selection:bg-royal-gold selection:text-royal-navy">
 
     <!-- ==================== TOP NAVIGATION BAR ==================== -->
-    <header class="relative z-50 bg-royal-navy/95 backdrop-blur-md border-b border-royal-gold/30 text-white shadow-lg">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex justify-between items-center h-20">
+    <header class="sticky top-0 z-50 bg-royal-navy/95 backdrop-blur-md border-b border-royal-gold/30 text-white shadow-xl">
+        <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20 gap-2">
                 <!-- Brand Logo -->
-                <a href="#home" class="flex items-center space-x-3 group">
-                    <div class="h-12 sm:h-14 w-auto rounded-xl overflow-hidden border border-royal-gold/40 shadow-md group-hover:scale-105 transition bg-[#152036] shrink-0">
-                        <img src="Gemini_Generated_Gif_vdurstvdurstvdur.gif" alt="Skyworld Residence Logo" class="h-full w-auto object-cover block">
+                <a href="#home" class="flex items-center space-x-2.5 sm:space-x-3 group min-w-0">
+                    <div class="h-11 sm:h-13 w-auto rounded-xl overflow-hidden border border-royal-gold/50 shadow-md group-hover:scale-105 transition bg-[#152036] shrink-0">
+                        <img src="Gemini_Generated_Gif_vdurstvdurstvdur.gif" alt="Skyworld Residence Logo" class="h-11 sm:h-12 w-auto object-cover block">
                     </div>
-                    <div>
-                        <span class="font-koulen text-base sm:text-lg text-royal-gold block tracking-wide">ស្កាយវើលដ៏​ រេស៊ីដេន</span>
-                        <span class="text-xs text-slate-300 block -mt-1">គម្រោងអភិវឌ្ឍន៍ដីឡូត៍តំបន់ សេដ្ឋកិច្ច ពិសេស</span>
+                    <div class="min-w-0">
+                        <span data-i18n="brandTitle" class="font-koulen text-sm sm:text-lg text-royal-gold block tracking-wide truncate">ស្កាយវើលដ៏ រេស៊ីដេន</span>
+                        <span data-i18n="brandSubtitle" class="text-[11px] sm:text-xs text-slate-300 block -mt-0.5 truncate">គម្រោងអភិវឌ្ឍន៍ដីឡូត៍តំបន់សេដ្ឋកិច្ចពិសេស</span>
                     </div>
                 </a>
 
                 <!-- Desktop Navigation Links -->
-                <nav class="hidden lg:flex items-center space-x-6 text-sm font-medium">
-                    <a href="#home" class="text-royal-gold hover:text-white transition py-2">ទំព័រដើម</a>
-                    <a href="#projects" class="text-slate-200 hover:text-royal-gold transition py-2">គម្រោងដីឡូត៍</a>
-                    <a href="#masterplan" class="text-slate-200 hover:text-royal-gold transition py-2">ប្លង់ដី &amp; តម្លៃ</a>
-                    <a href="#gallery" class="text-slate-200 hover:text-royal-gold transition py-2">រូបភាព &amp; វីដេអូ</a>
-                    <a href="#location" class="text-slate-200 hover:text-royal-gold transition py-2">ទីតាំងគម្រោង</a>
-                    <a href="#contact" class="text-slate-200 hover:text-royal-gold transition py-2">ទំនាក់ទំនង</a>
+                <nav class="hidden xl:flex items-center space-x-5 text-sm font-medium">
+                    <a href="#home" data-i18n="navHome" class="text-royal-gold hover:text-white transition py-2">ទំព័រដើម</a>
+                    <a href="#projects" data-i18n="navProjects" class="text-slate-200 hover:text-royal-gold transition py-2">គម្រោងដីឡូត៍</a>
+                    <a href="#masterplan" data-i18n="navPlan" class="text-slate-200 hover:text-royal-gold transition py-2">ប្លង់ដី &amp; តម្លៃ</a>
+                    <a href="#gallery" data-i18n="navGallery" class="text-slate-200 hover:text-royal-gold transition py-2">រូបភាព &amp; វីដេអូ</a>
+                    <a href="#location" data-i18n="navLocation" class="text-slate-200 hover:text-royal-gold transition py-2">ទីតាំងគម្រោង</a>
+                    <a href="#contact" data-i18n="navContact" class="text-slate-200 hover:text-royal-gold transition py-2">ទំនាក់ទំនង</a>
                 </nav>
 
-                <!-- Action Buttons (No Login Required) -->
-                <div class="hidden sm:flex items-center space-x-3">
-                    <a href="tel:012888999" data-cms-tel="" class="px-3.5 py-2 rounded-xl border border-royal-gold/50 text-royal-gold hover:bg-royal-gold/10 text-sm font-semibold transition flex items-center gap-2">
+                <!-- Language Switcher + Action Buttons -->
+                <div class="flex items-center gap-2 sm:gap-2.5 shrink-0">
+                    <!-- Polished 3-Language Switcher (Visible on Mobile & Desktop) -->
+                    <div class="inline-flex items-center bg-white/10 border border-royal-gold/40 rounded-full p-1 backdrop-blur-md shadow-inner" role="group" aria-label="Language Switcher">
+                        <button type="button" onclick="setLanguage('km')" data-lang="km" class="lang-pill active px-2 sm:px-2.5 py-1 rounded-full text-[11px] sm:text-xs text-slate-200 hover:text-white flex items-center gap-1 cursor-pointer">
+                            <span>🇰🇭</span><span class="hidden sm:inline">ខ្មែរ</span><span class="sm:hidden">KM</span>
+                        </button>
+                        <button type="button" onclick="setLanguage('en')" data-lang="en" class="lang-pill px-2 sm:px-2.5 py-1 rounded-full text-[11px] sm:text-xs text-slate-200 hover:text-white flex items-center gap-1 cursor-pointer">
+                            <span>🇬🇧</span><span>EN</span>
+                        </button>
+                        <button type="button" onclick="setLanguage('zh')" data-lang="zh" class="lang-pill px-2 sm:px-2.5 py-1 rounded-full text-[11px] sm:text-xs text-slate-200 hover:text-white flex items-center gap-1 cursor-pointer">
+                            <span>🇨🇳</span><span>中文</span>
+                        </button>
+                    </div>
+
+                    <a href="tel:012888999" data-cms-tel="" class="hidden md:flex px-3.5 py-2 rounded-full border border-royal-gold/50 text-royal-gold hover:bg-royal-gold/15 text-xs lg:text-sm font-semibold transition items-center gap-2">
                         <i class="fa-solid fa-phone-volume animate-pulse"></i>
                         <span data-cms="phoneDisplay">012 888 999</span>
                     </a>
-                    <a href="#booking" class="px-4 py-2.5 rounded-xl bg-gradient-to-r from-royal-gold to-amber-500 text-royal-navy font-bold text-sm shadow-md hover:shadow-royal-gold/30 hover:brightness-105 transition flex items-center gap-2">
-                        <i class="fa-solid fa-file-signature"></i>
-                        <span>កក់ដីឥឡូវនេះ</span>
-                    </a>
-                </div>
 
-                <!-- Mobile Menu Button -->
-                <button id="mobile-menu-btn" class="lg:hidden p-2.5 rounded-xl text-royal-gold hover:bg-white/10 focus:outline-none" aria-label="បើកម៉ឺនុយ">
-                    <i class="fa-solid fa-bars text-2xl"></i>
-                </button>
+                    <a href="#booking" class="hidden sm:flex btn-gold px-4 py-2 rounded-full text-xs lg:text-sm items-center gap-2">
+                        <i class="fa-solid fa-file-signature"></i>
+                        <span data-i18n="navBookBtn">កក់ដីឥឡូវនេះ</span>
+                    </a>
+
+                    <!-- Mobile Menu Button -->
+                    <button id="mobile-menu-btn" type="button" class="xl:hidden p-2 rounded-xl text-royal-gold hover:bg-white/10 border border-royal-gold/30 focus:outline-none" aria-label="បើកម៉ឺនុយ">
+                        <i class="fa-solid fa-bars text-xl"></i>
+                    </button>
+                </div>
             </div>
         </div>
 
         <!-- Mobile Dropdown Menu -->
-        <div id="mobile-menu" class="hidden lg:hidden bg-royal-navy border-t border-royal-gold/20 px-4 pt-3 pb-5 space-y-2">
-            <a href="#home" class="block px-3 py-2.5 rounded-lg text-royal-gold font-semibold bg-white/5">🏠 ទំព័រដើម</a>
-            <a href="#projects" class="block px-3 py-2.5 rounded-lg text-slate-200 hover:bg-white/5">🏘️ គម្រោងដីឡូត៍</a>
-            <a href="#masterplan" class="block px-3 py-2.5 rounded-lg text-slate-200 hover:bg-white/5">📐 ប្លង់ដីឡូត៍ តម្លៃ និងទំហំ</a>
-            <a href="#gallery" class="block px-3 py-2.5 rounded-lg text-slate-200 hover:bg-white/5">📸 រូបភាព និងវីដេអូគម្រោង</a>
-            <a href="#location" class="block px-3 py-2.5 rounded-lg text-slate-200 hover:bg-white/5">📍 ទីតាំង Google Maps</a>
-            <a href="#contact" class="block px-3 py-2.5 rounded-lg text-slate-200 hover:bg-white/5">📞 ព័ត៌មានទំនាក់ទំនង</a>
+        <div id="mobile-menu" class="hidden xl:hidden bg-royal-navy border-t border-royal-gold/25 px-4 pt-3 pb-5 space-y-2 shadow-2xl">
+            <a href="#home" data-i18n="mobHome" class="block px-3.5 py-2.5 rounded-xl text-royal-gold font-semibold bg-white/5">🏠 ទំព័រដើម</a>
+            <a href="#projects" data-i18n="mobProjects" class="block px-3.5 py-2.5 rounded-xl text-slate-200 hover:bg-white/5">🏘️ គម្រោងដីឡូត៍</a>
+            <a href="#masterplan" data-i18n="mobPlan" class="block px-3.5 py-2.5 rounded-xl text-slate-200 hover:bg-white/5">📐 ប្លង់ដីឡូត៍ តម្លៃ និងទំហំ</a>
+            <a href="#gallery" data-i18n="mobGallery" class="block px-3.5 py-2.5 rounded-xl text-slate-200 hover:bg-white/5">📸 រូបភាព និងវីដេអូគម្រោង</a>
+            <a href="#location" data-i18n="mobLocation" class="block px-3.5 py-2.5 rounded-xl text-slate-200 hover:bg-white/5">📍 ទីតាំង Google Maps</a>
+            <a href="#contact" data-i18n="mobContact" class="block px-3.5 py-2.5 rounded-xl text-slate-200 hover:bg-white/5">📞 ព័ត៌មានទំនាក់ទំនង</a>
             <div class="pt-2 flex gap-2">
-                <a href="#booking" class="flex-1 text-center py-3 rounded-xl bg-royal-gold text-royal-navy font-bold text-sm">
+                <a href="tel:012888999" data-cms-tel="" class="flex-1 text-center py-3 rounded-xl border border-royal-gold/50 text-royal-gold font-bold text-sm">
+                    📞 012 888 999
+                </a>
+                <a href="#booking" data-i18n="mobBookBtn" class="flex-1 text-center py-3 rounded-xl btn-gold text-sm">
                     📝 ស្នើសុំកក់ដីភ្លាមៗ
                 </a>
             </div>
         </div>
     </header>
 
-    <!-- ==================== HERO SECTION WITH KHMER BOAT RACING ANIMATION ==================== -->
+    <!-- ==================== HERO SECTION ==================== -->
     <section id="home" class="relative w-full overflow-hidden bg-royal-navy">
-        <!-- Interactive HTML5 Canvas for Khmer Boat Racing (ប្រណាំងទូកងមុខព្រះបរមរាជវាំង) -->
-        <div class="relative w-full h-[540px] sm:h-[600px] lg:h-[650px]">
+        <div class="relative w-full h-[560px] sm:h-[620px] lg:h-[660px]">
             <video id="heroVideo" src="video_1.mp4" autoplay loop muted playsinline class="w-full h-full object-cover block"></video>
 
             <!-- Top-Right Video Controls Badge -->
-            <div class="absolute top-4 right-4 z-20 flex items-center gap-2 bg-royal-navy/80 backdrop-blur-md border border-royal-gold/40 px-3 py-1.5 rounded-full text-xs text-white shadow-lg">
+            <div class="absolute top-4 right-4 z-20 flex items-center gap-2 bg-royal-navy/85 backdrop-blur-md border border-royal-gold/40 px-3.5 py-1.5 rounded-full text-xs text-white shadow-lg">
                 <span class="inline-block w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
-                <span>វីដេអូទេសភាពវាលស្រែពីលើអាកាស 🌾</span>
-                <button id="toggleVideoMute" type="button" class="ml-1 px-2 py-0.5 rounded-full bg-royal-gold text-royal-navy font-bold hover:bg-amber-400 transition" title="បិទ/បើកសំឡេងវីដេអូ">
-                    <i class="fa-solid fa-volume-xmark"></i> សំឡេង
+                <span data-i18n="videoBadge">វីដេអូទេសភាពគម្រោងពីលើអាកាស 🌾</span>
+                <button id="toggleVideoMute" type="button" class="ml-1 px-2.5 py-1 rounded-full bg-royal-gold text-royal-navy font-bold hover:bg-amber-300 transition flex items-center gap-1 cursor-pointer" title="បិទ/បើកសំឡេងវីដេអូ">
+                    <i class="fa-solid fa-volume-xmark"></i> <span data-i18n="soundLabel">សំឡេង</span>
                 </button>
             </div>
 
-            <!-- Hero Overlay Content (Positioned cleanly so Royal Palace & Boats remain clearly visible) -->
-            <div class="absolute inset-0 bg-gradient-to-r from-royal-navy/85 via-royal-navy/45 to-transparent pointer-events-none flex items-center">
+            <!-- Hero Overlay Content -->
+            <div class="absolute inset-0 bg-gradient-to-r from-royal-navy/90 via-royal-navy/55 to-royal-navy/15 pointer-events-none flex items-center">
                 <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full pointer-events-auto">
                     <div class="max-w-2xl space-y-4 sm:space-y-5">
-                        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-royal-gold/20 border border-royal-gold/50 text-royal-goldLight text-xs sm:text-sm font-medium backdrop-blur-sm">
-                            <span data-cms="heroBadge">🇰🇭 បើកលក់គម្រោងថ្មី • មិនចាំបាច់ Login ចូលមើលបានភ្លាម</span>
+                        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-royal-gold/20 border border-royal-gold/60 text-royal-goldLight text-xs sm:text-sm font-medium backdrop-blur-md shadow-sm">
+                            <span data-i18n="heroBadge" data-cms="heroBadge">🇰🇭 បើកលក់គម្រោងថ្មី • មិនចាំបាច់ Login ចូលមើលបានភ្លាម</span>
                         </div>
 
-                        <h1 class="font-moul text-2xl sm:text-4xl lg:text-[40px] text-white drop-shadow-md leading-relaxed">
-                            គម្រោងដីឡូត៍ <span class="text-royal-gold">ស្កាយវើលដ៏​</span>
+                        <h1 class="font-moul text-2xl sm:text-4xl lg:text-[42px] text-white drop-shadow-md leading-relaxed">
+                            <span data-i18n="heroTitleMain">គម្រោងដីឡូត៍</span> <span data-i18n="heroTitleGold" class="text-royal-gold">ស្កាយវើលដ៏ រេស៊ីដេន</span>
                         </h1>
 
-                        <p data-cms="heroDesc" class="text-slate-100 text-sm sm:text-lg leading-relaxed drop-shadow">
+                        <p data-i18n="heroDesc" data-cms="heroDesc" class="text-slate-100 text-sm sm:text-lg leading-relaxed drop-shadow font-normal">
                             ទីតាំងមាសជាប់មាត់ទន្លេ និងផ្លូវរដ្ឋ ៣០ម៉ែត្រ ទេសភាពស្រស់ត្រកាល ហ៊ុមព័ទ្ធដោយហេដ្ឋារចនាសម្ព័ន្ធទំនើប ផ្លូវបេតុង ប្រព័ន្ធទឹកភ្លើងរដ្ឋ ១០០% និងកាត់ប្លង់រឹងជូនស្របច្បាប់។
                         </p>
 
                         <!-- Key Highlights Pills -->
                         <div class="flex flex-wrap gap-2 sm:gap-3 pt-1">
-                            <span class="px-3 py-1.5 rounded-lg bg-white/10 backdrop-blur-md border border-white/20 text-white text-xs sm:text-sm">
-                                💰 តម្លៃចាប់ពី <strong class="text-royal-gold" id="auto-minprice">$9,800</strong>
+                            <span class="px-3.5 py-1.5 rounded-xl bg-white/10 backdrop-blur-md border border-white/25 text-white text-xs sm:text-sm">
+                                💰 <span data-i18n="pillPrice">តម្លៃចាប់ពី</span> <strong class="text-royal-gold" id="auto-minprice">$9,800</strong>
                             </span>
-                            <span class="px-3 py-1.5 rounded-lg bg-white/10 backdrop-blur-md border border-white/20 text-white text-xs sm:text-sm">
-                                📏 ទំហំ <strong>5m×20m</strong> & <strong>10m×20m</strong>
+                            <span class="px-3.5 py-1.5 rounded-xl bg-white/10 backdrop-blur-md border border-white/25 text-white text-xs sm:text-sm">
+                                📏 <span data-i18n="pillSize">ទំហំ</span> <strong>5m×20m</strong> &amp; <strong>10m×20m</strong>
                             </span>
-                            <span class="px-3 py-1.5 rounded-lg bg-white/10 backdrop-blur-md border border-white/20 text-white text-xs sm:text-sm">
-                                🏦 បង់រំលស់ <strong class="text-emerald-300">0% ការប្រាក់</strong>
+                            <span class="px-3.5 py-1.5 rounded-xl bg-white/10 backdrop-blur-md border border-white/25 text-white text-xs sm:text-sm">
+                                🏦 <span data-i18n="pillInstallment">បង់រំលស់</span> <strong data-i18n="pillZero" class="text-emerald-300">0% ការប្រាក់</strong>
                             </span>
                         </div>
 
                         <!-- Primary Call-to-Action Buttons -->
-                        <div class="flex flex-wrap items-center gap-3 pt-2">
-                            <a href="#masterplan" class="px-6 py-3.5 rounded-xl bg-gradient-to-r from-royal-gold to-amber-500 text-royal-navy font-bold text-sm sm:text-base shadow-xl hover:scale-[1.02] transition flex items-center gap-2">
-                                <i class="fa-solid fa-map-location-dot"></i>
-                                <span>មើលប្លង់ដីឡូត៍ & តម្លៃ</span>
+                        <div class="flex flex-wrap items-center gap-3.5 pt-2">
+                            <a href="#masterplan" class="btn-gold px-6 py-3.5 rounded-full text-sm sm:text-base flex items-center gap-2.5">
+                                <i class="fa-solid fa-map-location-dot text-lg"></i>
+                                <span data-i18n="heroBtnPlan">មើលប្លង់ដីឡូត៍ &amp; តម្លៃ</span>
                             </a>
-                            <a href="#booking" class="px-6 py-3.5 rounded-xl bg-royal-navy/80 hover:bg-royal-navy text-white border-2 border-royal-gold font-bold text-sm sm:text-base backdrop-blur-md transition flex items-center gap-2">
+                            <a href="#booking" class="px-6 py-3.5 rounded-full bg-royal-navy/85 hover:bg-royal-navy text-white border-2 border-royal-gold/80 hover:border-royal-gold font-bold text-sm sm:text-base backdrop-blur-md shadow-lg transition flex items-center gap-2.5">
                                 <i class="fa-solid fa-pen-to-square text-royal-gold"></i>
-                                <span>ស្នើសុំកក់ដីឥឡូវនេះ</span>
+                                <span data-i18n="heroBtnBook">ស្នើសុំកក់ដីឥឡូវនេះ</span>
                             </a>
                         </div>
                     </div>
@@ -218,31 +267,31 @@
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-2 md:grid-cols-4 gap-4 text-center">
                 <div class="p-2">
                     <div class="text-royal-gold font-bold text-xl sm:text-2xl" id="stat-total-count">៣៦ ឡូត៍</div>
-                    <div class="text-xs sm:text-sm text-slate-300">ប្លង់មេស្តង់ដារអភិវឌ្ឍន៍</div>
+                    <div data-i18n="statTotalSub" class="text-xs sm:text-sm text-slate-300">ប្លង់មេស្តង់ដារអភិវឌ្ឍន៍</div>
                 </div>
                 <div class="p-2 border-l border-white/10">
                     <div class="text-emerald-400 font-bold text-xl sm:text-2xl" id="stat-available-count">២៤ ឡូត៍ទំនេរ</div>
-                    <div class="text-xs sm:text-sm text-slate-300">អាចជ្រើសរើសកក់បានភ្លាម</div>
+                    <div data-i18n="statAvailSub" class="text-xs sm:text-sm text-slate-300">អាចជ្រើសរើសកក់បានភ្លាម</div>
                 </div>
                 <div class="p-2 md:border-l border-white/10">
-                    <div class="text-royal-gold font-bold text-xl sm:text-2xl">១៥ ម៉ែត្រ</div>
-                    <div class="text-xs sm:text-sm text-slate-300">ផ្លូវបេតុងមេក្នុងគម្រោង</div>
+                    <div data-i18n="statRoad" class="text-royal-gold font-bold text-xl sm:text-2xl">១៥ ម៉ែត្រ</div>
+                    <div data-i18n="statRoadSub" class="text-xs sm:text-sm text-slate-300">ផ្លូវបេតុងមេក្នុងគម្រោង</div>
                 </div>
                 <div class="p-2 border-l border-white/10">
-                    <div class="text-amber-300 font-bold text-xl sm:text-2xl">ប្លង់រឹង ១០០%</div>
-                    <div class="text-xs sm:text-sm text-slate-300">ធានាសុវត្ថិភាពផ្លូវច្បាប់</div>
+                    <div data-i18n="statTitle" class="text-amber-300 font-bold text-xl sm:text-2xl">ប្លង់រឹង ១០០%</div>
+                    <div data-i18n="statTitleSub" class="text-xs sm:text-sm text-slate-300">ធានាសុវត្ថិភាពផ្លូវច្បាប់</div>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- ==================== SECTION 1: LAND DEVELOPMENT PROJECTS (គម្រោងដីឡូត៍) ==================== -->
+    <!-- ==================== SECTION 1: LAND DEVELOPMENT PROJECTS ==================== -->
     <section id="projects" class="py-16 bg-white relative">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="text-center max-w-3xl mx-auto mb-12">
-                <span class="text-royal-goldDark font-bold text-sm uppercase tracking-wider">🏠 គម្រោងអភិវឌ្ឍន៍របស់យើង</span>
-                <h2 class="font-moul text-2xl sm:text-3xl text-royal-navy mt-2">ជម្រើសគម្រោងដីឡូត៍សក្តានុពលខ្ពស់</h2>
-                <p class="text-slate-600 mt-3 text-sm sm:text-base">
+                <span data-i18n="projTag" class="text-royal-goldDark font-bold text-sm uppercase tracking-wider">🏠 គម្រោងអភិវឌ្ឍន៍របស់យើង</span>
+                <h2 data-i18n="projTitle" class="font-moul text-2xl sm:text-3xl text-royal-navy mt-2">ជម្រើសគម្រោងដីឡូត៍សក្តានុពលខ្ពស់</h2>
+                <p data-i18n="projDesc" class="text-slate-600 mt-3 text-sm sm:text-base leading-relaxed">
                     យើងផ្តល់ជូនដីឡូត៍ដែលមានការរៀបចំហេដ្ឋារចនាសម្ព័ន្ធរួចរាល់ ងាយស្រួលសម្រាប់សាងសង់លំនៅឋាន អាជីវកម្ម ឬទិញទុកវិនិយោគយកប្រាក់ចំណេញខ្ពស់។
                 </p>
             </div>
@@ -252,27 +301,25 @@
                 <!-- Zone A Card -->
                 <div class="rounded-2xl border border-slate-200 bg-slate-50/60 overflow-hidden shadow-sm hover:shadow-xl transition group flex flex-col">
                     <div class="relative h-52 bg-gradient-to-br from-royal-navy to-royal-blue p-6 flex flex-col justify-between text-white overflow-hidden">
-                        <div class="absolute -right-6 -bottom-6 text-white/10 text-8xl">
-                            <i class="fa-solid fa-water"></i>
-                        </div>
+                        <div class="absolute -right-6 -bottom-6 text-white/10 text-8xl"><i class="fa-solid fa-water"></i></div>
                         <div class="flex justify-between items-start z-10">
-                            <span class="px-3 py-1 rounded-full bg-royal-gold text-royal-navy font-bold text-xs">គម្រោង A • ទេសភាពមាត់ទន្លេ</span>
-                            <span class="px-2.5 py-1 rounded-lg bg-emerald-500/20 border border-emerald-400 text-emerald-300 text-xs font-semibold">ពេញនិយម</span>
+                            <span data-i18n="zoneABadge" class="px-3 py-1 rounded-full bg-royal-gold text-royal-navy font-bold text-xs">គម្រោង A • ទេសភាពមាត់ទន្លេ</span>
+                            <span data-i18n="zoneAPop" class="px-2.5 py-1 rounded-lg bg-emerald-500/20 border border-emerald-400 text-emerald-300 text-xs font-semibold">ពេញនិយម</span>
                         </div>
                         <div class="z-10">
-                            <h3 class="text-xl font-bold text-white">ដីឡូត៍តំបន & សេដ្ឋកិច្ច​ ពិសេស</h3>
-                            <p class="text-royal-goldLight text-sm mt-1">ទំហំ 10m × 20m (200 m²)</p>
+                            <h3 data-i18n="zoneAName" class="text-xl font-bold text-white">ដីឡូត៍មាត់ទន្លេ &amp; តំបន់សេដ្ឋកិច្ច</h3>
+                            <p class="text-royal-goldLight text-sm mt-1">10m × 20m (200 m²)</p>
                         </div>
                     </div>
                     <div class="p-6 flex-1 flex flex-col justify-between space-y-5">
                         <ul class="space-y-2.5 text-sm text-slate-700">
-                            <li class="flex items-center gap-2.5"><i class="fa-solid fa-circle-check text-emerald-600"></i> ជាប់សួនច្បារមាត់ទន្លេ ខ្យល់អាកាសបរិសុទ្ធ</li>
-                            <li class="flex items-center gap-2.5"><i class="fa-solid fa-circle-check text-emerald-600"></i> ផ្លូវបេតុងមុខដីទំហំ ១៥ម៉ែត្រ</li>
-                            <li class="flex items-center gap-2.5"><i class="fa-solid fa-circle-check text-emerald-600"></i> ស័ក្តិសមសម្រាប់វីឡាទោល ឬផ្ទះលំហែ</li>
-                            <li class="flex items-center gap-2.5"><i class="fa-solid fa-tag text-royal-goldDark"></i> តម្លៃពិសេស៖ <strong data-range="A" class="text-royal-navy text-base">$18,500 - $22,000</strong></li>
+                            <li class="flex items-center gap-2.5"><i class="fa-solid fa-circle-check text-emerald-600"></i> <span data-i18n="zoneAF1">ជាប់សួនច្បារមាត់ទន្លេ ខ្យល់អាកាសបរិសុទ្ធ</span></li>
+                            <li class="flex items-center gap-2.5"><i class="fa-solid fa-circle-check text-emerald-600"></i> <span data-i18n="zoneAF2">ផ្លូវបេតុងមុខដីទំហំ ១៥ម៉ែត្រ</span></li>
+                            <li class="flex items-center gap-2.5"><i class="fa-solid fa-circle-check text-emerald-600"></i> <span data-i18n="zoneAF3">ស័ក្តិសមសម្រាប់វីឡាទោល ឬផ្ទះលំហែ</span></li>
+                            <li class="flex items-center gap-2.5"><i class="fa-solid fa-tag text-royal-goldDark"></i> <span data-i18n="specialPrice">តម្លៃពិសេស៖</span> <strong data-range="A" class="text-royal-navy text-base">$18,500 - $22,000</strong></li>
                         </ul>
-                        <a href="#masterplan" onclick="filterPlotsByZone('A')" class="w-full py-3 rounded-xl bg-royal-navy hover:bg-royal-blue text-white font-semibold text-sm text-center transition">
-                            មើលឡូត៍ក្នុងតំបន់ A <i class="fa-solid fa-arrow-right ml-1"></i>
+                        <a href="#masterplan" onclick="filterPlotsByZone('A')" class="w-full py-3 rounded-xl bg-royal-navy hover:bg-royal-blue text-white font-semibold text-sm text-center shadow transition flex items-center justify-center gap-2">
+                            <span data-i18n="viewZoneA">មើលឡូត៍ក្នុងតំបន់ A</span> <i class="fa-solid fa-arrow-right"></i>
                         </a>
                     </div>
                 </div>
@@ -280,27 +327,25 @@
                 <!-- Zone B Card -->
                 <div class="rounded-2xl border-2 border-royal-gold bg-white overflow-hidden shadow-md hover:shadow-xl transition group flex flex-col relative">
                     <div class="relative h-52 bg-gradient-to-br from-amber-700 via-royal-goldDark to-royal-navy p-6 flex flex-col justify-between text-white overflow-hidden">
-                        <div class="absolute -right-6 -bottom-6 text-white/10 text-8xl">
-                            <i class="fa-solid fa-shop"></i>
-                        </div>
+                        <div class="absolute -right-6 -bottom-6 text-white/10 text-8xl"><i class="fa-solid fa-shop"></i></div>
                         <div class="flex justify-between items-start z-10">
-                            <span class="px-3 py-1 rounded-full bg-white text-royal-navy font-bold text-xs">គម្រោង B • ជាប់ផ្លូវមេ 15m</span>
-                            <span class="px-2.5 py-1 rounded-lg bg-amber-300 text-royal-navy text-xs font-bold">សម្រាប់អាជីវកម្ម</span>
+                            <span data-i18n="zoneBBadge" class="px-3 py-1 rounded-full bg-white text-royal-navy font-bold text-xs">គម្រោង B • ជាប់ផ្លូវមេ 15m</span>
+                            <span data-i18n="zoneBPop" class="px-2.5 py-1 rounded-lg bg-amber-300 text-royal-navy text-xs font-bold">សម្រាប់អាជីវកម្ម</span>
                         </div>
                         <div class="z-10">
-                            <h3 class="text-xl font-bold text-white">ដីឡូត៍អាជីវកម្ម & ផ្ទះល្វែង</h3>
-                            <p class="text-amber-100 text-sm mt-1">ទំហំ 5m × 20m (100 m²)</p>
+                            <h3 data-i18n="zoneBName" class="text-xl font-bold text-white">ដីឡូត៍អាជីវកម្ម &amp; ផ្ទះល្វែង</h3>
+                            <p class="text-amber-100 text-sm mt-1">5m × 20m (100 m²)</p>
                         </div>
                     </div>
                     <div class="p-6 flex-1 flex flex-col justify-between space-y-5">
                         <ul class="space-y-2.5 text-sm text-slate-700">
-                            <li class="flex items-center gap-2.5"><i class="fa-solid fa-circle-check text-emerald-600"></i> ជាប់ផ្លូវបេតុងធំ ១៥ម៉ែត្រ តភ្ជាប់ផ្លូវជាតិ</li>
-                            <li class="flex items-center gap-2.5"><i class="fa-solid fa-circle-check text-emerald-600"></i> ងាយស្រួលបើកហាង ផ្សារម៉ាត ឬសង់ផ្ទះជួល</li>
-                            <li class="flex items-center gap-2.5"><i class="fa-solid fa-circle-check text-emerald-600"></i> បង្គោលភ្លើងបំភ្លឺផ្លូវ និងប្រព័ន្ធលូរួចរាល់</li>
-                            <li class="flex items-center gap-2.5"><i class="fa-solid fa-tag text-royal-goldDark"></i> តម្លៃពិសេស៖ <strong data-range="B" class="text-royal-navy text-base">$12,500 - $14,000</strong></li>
+                            <li class="flex items-center gap-2.5"><i class="fa-solid fa-circle-check text-emerald-600"></i> <span data-i18n="zoneBF1">ជាប់ផ្លូវបេតុងធំ ១៥ម៉ែត្រ តភ្ជាប់ផ្លូវជាតិ</span></li>
+                            <li class="flex items-center gap-2.5"><i class="fa-solid fa-circle-check text-emerald-600"></i> <span data-i18n="zoneBF2">ងាយស្រួលបើកហាង ផ្សារម៉ាត ឬសង់ផ្ទះជួល</span></li>
+                            <li class="flex items-center gap-2.5"><i class="fa-solid fa-circle-check text-emerald-600"></i> <span data-i18n="zoneBF3">បង្គោលភ្លើងបំភ្លឺផ្លូវ និងប្រព័ន្ធលូរួចរាល់</span></li>
+                            <li class="flex items-center gap-2.5"><i class="fa-solid fa-tag text-royal-goldDark"></i> <span data-i18n="specialPrice">តម្លៃពិសេស៖</span> <strong data-range="B" class="text-royal-navy text-base">$12,500 - $14,000</strong></li>
                         </ul>
-                        <a href="#masterplan" onclick="filterPlotsByZone('B')" class="w-full py-3 rounded-xl bg-gradient-to-r from-royal-gold to-amber-500 text-royal-navy font-bold text-sm text-center shadow hover:brightness-105 transition">
-                            មើលឡូត៍ក្នុងតំបន់ B <i class="fa-solid fa-arrow-right ml-1"></i>
+                        <a href="#masterplan" onclick="filterPlotsByZone('B')" class="w-full py-3 rounded-xl btn-gold text-sm text-center flex items-center justify-center gap-2">
+                            <span data-i18n="viewZoneB">មើលឡូត៍ក្នុងតំបន់ B</span> <i class="fa-solid fa-arrow-right"></i>
                         </a>
                     </div>
                 </div>
@@ -308,27 +353,25 @@
                 <!-- Zone C Card -->
                 <div class="rounded-2xl border border-slate-200 bg-slate-50/60 overflow-hidden shadow-sm hover:shadow-xl transition group flex flex-col">
                     <div class="relative h-52 bg-gradient-to-br from-emerald-900 to-royal-navy p-6 flex flex-col justify-between text-white overflow-hidden">
-                        <div class="absolute -right-6 -bottom-6 text-white/10 text-8xl">
-                            <i class="fa-solid fa-house-chimney"></i>
-                        </div>
+                        <div class="absolute -right-6 -bottom-6 text-white/10 text-8xl"><i class="fa-solid fa-house-chimney"></i></div>
                         <div class="flex justify-between items-start z-10">
-                            <span class="px-3 py-1 rounded-full bg-emerald-400 text-royal-navy font-bold text-xs">គម្រោង C • លំនៅឋានស្តង់ដារ</span>
-                            <span class="px-2.5 py-1 rounded-lg bg-white/15 text-white text-xs font-semibold">តម្លៃសមរម្យ</span>
+                            <span data-i18n="zoneCBadge" class="px-3 py-1 rounded-full bg-emerald-400 text-royal-navy font-bold text-xs">គម្រោង C • លំនៅឋានស្តង់ដារ</span>
+                            <span data-i18n="zoneCPop" class="px-2.5 py-1 rounded-lg bg-white/15 text-white text-xs font-semibold">តម្លៃសមរម្យ</span>
                         </div>
                         <div class="z-10">
-                            <h3 class="text-xl font-bold text-white">ដីឡូត៍លំនៅឋានបង់រំលស់</h3>
-                            <p class="text-emerald-200 text-sm mt-1">ទំហំ 5m × 20m (100 m²)</p>
+                            <h3 data-i18n="zoneCName" class="text-xl font-bold text-white">ដីឡូត៍លំនៅឋានបង់រំលស់</h3>
+                            <p class="text-emerald-200 text-sm mt-1">5m × 20m (100 m²)</p>
                         </div>
                     </div>
                     <div class="p-6 flex-1 flex flex-col justify-between space-y-5">
                         <ul class="space-y-2.5 text-sm text-slate-700">
-                            <li class="flex items-center gap-2.5"><i class="fa-solid fa-circle-check text-emerald-600"></i> ផ្លូវបេតុងក្នុងគម្រោងទំហំ ១០ម៉ែត្រ</li>
-                            <li class="flex items-center gap-2.5"><i class="fa-solid fa-circle-check text-emerald-600"></i> បង់មុនត្រឹម $1,500 រំលស់ $180/ខែ</li>
-                            <li class="flex items-center gap-2.5"><i class="fa-solid fa-circle-check text-emerald-600"></i> មានប្រជាជនរស់នៅកុះករជុំវិញគម្រោង</li>
-                            <li class="flex items-center gap-2.5"><i class="fa-solid fa-tag text-royal-goldDark"></i> តម្លៃពិសេស៖ <strong data-range="C" class="text-royal-navy text-base">$9,800 - $11,200</strong></li>
+                            <li class="flex items-center gap-2.5"><i class="fa-solid fa-circle-check text-emerald-600"></i> <span data-i18n="zoneCF1">ផ្លូវបេតុងក្នុងគម្រោងទំហំ ១០ម៉ែត្រ</span></li>
+                            <li class="flex items-center gap-2.5"><i class="fa-solid fa-circle-check text-emerald-600"></i> <span data-i18n="zoneCF2">បង់មុនត្រឹម $1,500 រំលស់ $180/ខែ</span></li>
+                            <li class="flex items-center gap-2.5"><i class="fa-solid fa-circle-check text-emerald-600"></i> <span data-i18n="zoneCF3">មានប្រជាជនរស់នៅកុះករជុំវិញគម្រោង</span></li>
+                            <li class="flex items-center gap-2.5"><i class="fa-solid fa-tag text-royal-goldDark"></i> <span data-i18n="specialPrice">តម្លៃពិសេស៖</span> <strong data-range="C" class="text-royal-navy text-base">$9,800 - $11,200</strong></li>
                         </ul>
-                        <a href="#masterplan" onclick="filterPlotsByZone('C')" class="w-full py-3 rounded-xl bg-royal-navy hover:bg-royal-blue text-white font-semibold text-sm text-center transition">
-                            មើលឡូត៍ក្នុងតំបន់ C <i class="fa-solid fa-arrow-right ml-1"></i>
+                        <a href="#masterplan" onclick="filterPlotsByZone('C')" class="w-full py-3 rounded-xl bg-royal-navy hover:bg-royal-blue text-white font-semibold text-sm text-center shadow transition flex items-center justify-center gap-2">
+                            <span data-i18n="viewZoneC">មើលឡូត៍ក្នុងតំបន់ C</span> <i class="fa-solid fa-arrow-right"></i>
                         </a>
                     </div>
                 </div>
@@ -336,14 +379,13 @@
         </div>
     </section>
 
-    <!-- ==================== SECTION 2: INTERACTIVE MASTER PLAN (ប្លង់ដីឡូត៍ តម្លៃ ទំហំ & ស្ថានភាព) ==================== -->
+    <!-- ==================== SECTION 2: INTERACTIVE MASTER PLAN ==================== -->
     <section id="masterplan" class="py-16 bg-slate-100 khmer-pattern border-y border-slate-200">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <!-- Section Header -->
             <div class="text-center max-w-3xl mx-auto mb-10">
-                <span class="text-royal-goldDark font-bold text-sm uppercase tracking-wider">📐 ផែនទីប្លង់មេគម្រោង & តារាងតម្លៃ</span>
-                <h2 class="font-moul text-2xl sm:text-3xl text-royal-navy mt-2">ប្លង់ដីឡូត៍ តម្លៃ និងស្ថានភាពជាក់ស្តែង</h2>
-                <p class="text-slate-600 mt-3 text-sm sm:text-base">
+                <span data-i18n="planTag" class="text-royal-goldDark font-bold text-sm uppercase tracking-wider">📐 ផែនទីប្លង់មេគម្រោង &amp; តារាងតម្លៃ</span>
+                <h2 data-i18n="planTitle" class="font-moul text-2xl sm:text-3xl text-royal-navy mt-2">ប្លង់ដីឡូត៍ តម្លៃ និងស្ថានភាពជាក់ស្តែង</h2>
+                <p data-i18n="planDesc" class="text-slate-600 mt-3 text-sm sm:text-base">
                     សូមចុចលើ <strong>លេខឡូត៍នីមួយៗ</strong> នៅលើប្លង់ខាងក្រោម ដើម្បីពិនិត្យមើល <strong>ទំហំដី តម្លៃលម្អិត ជម្រើសបង់ប្រាក់</strong> និងចុចកក់ដីភ្លាមៗ។
                 </p>
             </div>
@@ -351,36 +393,34 @@
             <!-- Filter Controls & Status Legend -->
             <div class="bg-white rounded-2xl p-4 sm:p-6 shadow-sm border border-slate-200 mb-8">
                 <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
-                    <!-- Filter Buttons -->
                     <div class="flex flex-wrap items-center gap-2">
-                        <span class="text-sm font-bold text-royal-navy mr-1"><i class="fa-solid fa-filter text-royal-goldDark"></i> តម្រង៖</span>
-                        <button onclick="setPlotFilter('all')" id="filter-all" class="filter-btn active px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-royal-navy text-white transition">
-                            ទាំងអស់ (<span id="auto-total">36</span>)
+                        <span class="text-sm font-bold text-royal-navy mr-1"><i class="fa-solid fa-filter text-royal-goldDark"></i> <span data-i18n="filterLabel">តម្រង៖</span></span>
+                        <button type="button" onclick="setPlotFilter('all')" id="filter-all" class="filter-btn active px-4 py-2 rounded-full text-xs sm:text-sm font-bold bg-royal-navy text-white shadow-sm transition cursor-pointer">
+                            <span data-i18n="filterAll">ទាំងអស់</span> (<span id="auto-total">36</span>)
                         </button>
-                        <button onclick="setPlotFilter('available')" id="filter-available" class="filter-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200 hover:bg-emerald-100 transition">
-                            🟢 ទំនេរ (Available)
+                        <button type="button" onclick="setPlotFilter('available')" id="filter-available" class="filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200 hover:bg-emerald-100 transition cursor-pointer">
+                            🟢 <span data-i18n="filterAvail">ទំនេរ (Available)</span>
                         </button>
-                        <button onclick="setPlotFilter('reserved')" id="filter-reserved" class="filter-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-amber-50 text-amber-700 border border-amber-200 hover:bg-amber-100 transition">
-                            🟡 បានកក់ (Reserved)
+                        <button type="button" onclick="setPlotFilter('reserved')" id="filter-reserved" class="filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-amber-50 text-amber-700 border border-amber-200 hover:bg-amber-100 transition cursor-pointer">
+                            🟡 <span data-i18n="filterRes">បានកក់ (Reserved)</span>
                         </button>
-                        <button onclick="setPlotFilter('sold')" id="filter-sold" class="filter-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-rose-50 text-rose-700 border border-rose-200 hover:bg-rose-100 transition">
-                            🔴 លក់រួច (Sold)
+                        <button type="button" onclick="setPlotFilter('sold')" id="filter-sold" class="filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-rose-50 text-rose-700 border border-rose-200 hover:bg-rose-100 transition cursor-pointer">
+                            🔴 <span data-i18n="filterSold">លក់រួច (Sold)</span>
                         </button>
                     </div>
 
-                    <!-- Status Color Legend -->
                     <div class="flex flex-wrap items-center gap-4 text-xs sm:text-sm bg-slate-50 px-4 py-2.5 rounded-xl border border-slate-200">
                         <div class="flex items-center gap-2">
-                            <span class="w-4 h-4 rounded bg-emerald-500 inline-block shadow-sm"></span>
-                            <span class="font-semibold text-slate-700">ទំនេរ (អាចកក់បាន)</span>
+                            <span class="w-3.5 h-3.5 rounded-full bg-emerald-500 inline-block shadow-sm"></span>
+                            <span data-i18n="legAvail" class="font-semibold text-slate-700">ទំនេរ (អាចកក់បាន)</span>
                         </div>
                         <div class="flex items-center gap-2">
-                            <span class="w-4 h-4 rounded bg-amber-400 inline-block shadow-sm"></span>
-                            <span class="font-semibold text-slate-700">បានកក់ប្រាក់</span>
+                            <span class="w-3.5 h-3.5 rounded-full bg-amber-400 inline-block shadow-sm"></span>
+                            <span data-i18n="legRes" class="font-semibold text-slate-700">បានកក់ប្រាក់</span>
                         </div>
                         <div class="flex items-center gap-2">
-                            <span class="w-4 h-4 rounded bg-rose-500 inline-block shadow-sm"></span>
-                            <span class="font-semibold text-slate-700">លក់រួចរាល់</span>
+                            <span class="w-3.5 h-3.5 rounded-full bg-rose-500 inline-block shadow-sm"></span>
+                            <span data-i18n="legSold" class="font-semibold text-slate-700">លក់រួចរាល់</span>
                         </div>
                     </div>
                 </div>
@@ -388,56 +428,43 @@
 
             <!-- Interactive Master Plan Layout Grid + Selected Plot Inspector -->
             <div class="grid grid-cols-1 xl:grid-cols-12 gap-8 items-start">
-                <!-- Left 8 Columns: Visual Master Plan Map -->
                 <div class="xl:col-span-8 bg-white rounded-2xl p-4 sm:p-6 shadow-md border border-slate-200 overflow-x-auto">
                     <div class="min-w-[620px]">
-                        <!-- Top Riverfront Banner in Master Plan -->
                         <div class="rounded-xl bg-gradient-to-r from-sky-700 via-blue-600 to-sky-700 text-white p-3 mb-4 flex items-center justify-between shadow-inner">
                             <div class="flex items-center gap-2 text-sm font-bold">
                                 <i class="fa-solid fa-water text-sky-200"></i>
-                                <span>មាត់ទន្លេធម្មជាតិ & សួនច្បារលំហែកាយមាត់ទន្លេ (Riverfront Park)</span>
+                                <span data-i18n="riverBanner">មាត់ទន្លេធម្មជាតិ &amp; សួនច្បារលំហែកាយមាត់ទន្លេ (Riverfront Park)</span>
                             </div>
-                            <span class="text-xs bg-white/20 px-2.5 py-1 rounded-full">ទិសខាងកើត 🧭</span>
+                            <span data-i18n="eastLabel" class="text-xs bg-white/20 px-2.5 py-1 rounded-full">ទិសខាងកើត 🧭</span>
                         </div>
 
-                        <!-- ZONE A: Riverfront Premium Plots (10m x 20m) -->
                         <div class="mb-2 flex justify-between items-center text-xs font-bold text-royal-navy">
-                            <span>តំបន់ A៖ ដីឡូត៍មាត់ទន្លេ (ទំហំ 10m × 20m = 200m²)</span>
+                            <span data-i18n="gridZoneATitle">តំបន់ A៖ ដីឡូត៍មាត់ទន្លេ (ទំហំ 10m × 20m = 200m²)</span>
                             <span data-idrange="A" class="text-royal-goldDark">A01 - A12</span>
                         </div>
-                        <div id="grid-zone-A" class="grid grid-cols-6 gap-2.5 mb-4">
-                            <!-- Populated by JS -->
-                        </div>
+                        <div id="grid-zone-A" class="grid grid-cols-6 gap-2.5 mb-4"></div>
 
-                        <!-- Main Concrete Road 15m -->
                         <div class="my-4 py-2.5 px-4 rounded-xl bg-slate-700 text-white flex items-center justify-between border-y-2 border-dashed border-amber-300/70">
-                            <span class="text-xs font-bold tracking-wide"><i class="fa-solid fa-road text-amber-300 mr-1.5"></i> ផ្លូវបេតុងមេទំហំ ១៥ ម៉ែត្រ (តភ្ជាប់ទៅផ្លូវជាតិ)</span>
-                            <span class="text-xs text-slate-300">ប្រព័ន្ធលូ & បង្គោលភ្លើងរដ្ឋ</span>
+                            <span class="text-xs font-bold tracking-wide"><i class="fa-solid fa-road text-amber-300 mr-1.5"></i> <span data-i18n="road15Label">ផ្លូវបេតុងមេទំហំ ១៥ ម៉ែត្រ (តភ្ជាប់ទៅផ្លូវជាតិ)</span></span>
+                            <span data-i18n="road15Sub" class="text-xs text-slate-300">ប្រព័ន្ធលូ &amp; បង្គោលភ្លើងរដ្ឋ</span>
                         </div>
 
-                        <!-- ZONE B: Commercial Plots (5m x 20m) -->
                         <div class="mb-2 flex justify-between items-center text-xs font-bold text-royal-navy">
-                            <span>តំបន់ B៖ ដីឡូត៍អាជីវកម្មជាប់ផ្លូវមេ (ទំហំ 5m × 20m = 100m²)</span>
+                            <span data-i18n="gridZoneBTitle">តំបន់ B៖ ដីឡូត៍អាជីវកម្មជាប់ផ្លូវមេ (ទំហំ 5m × 20m = 100m²)</span>
                             <span data-idrange="B" class="text-royal-goldDark">B01 - B12</span>
                         </div>
-                        <div id="grid-zone-B" class="grid grid-cols-6 gap-2.5 mb-4">
-                            <!-- Populated by JS -->
-                        </div>
+                        <div id="grid-zone-B" class="grid grid-cols-6 gap-2.5 mb-4"></div>
 
-                        <!-- Secondary Concrete Road 10m -->
                         <div class="my-4 py-2 px-4 rounded-xl bg-slate-600 text-white flex items-center justify-between border-y border-dashed border-white/40">
-                            <span class="text-xs font-semibold"><i class="fa-solid fa-road text-slate-200 mr-1.5"></i> ផ្លូវបេតុងក្នុងគម្រោងទំហំ ១០ ម៉ែត្រ</span>
-                            <span class="text-xs text-slate-300">ផ្លូវភ្លោះងាយស្រួលចេញចូល</span>
+                            <span class="text-xs font-semibold"><i class="fa-solid fa-road text-slate-200 mr-1.5"></i> <span data-i18n="road10Label">ផ្លូវបេតុងក្នុងគម្រោងទំហំ ១០ ម៉ែត្រ</span></span>
+                            <span data-i18n="road10Sub" class="text-xs text-slate-300">ផ្លូវភ្លោះងាយស្រួលចេញចូល</span>
                         </div>
 
-                        <!-- ZONE C: Residential Plots (5m x 20m) -->
                         <div class="mb-2 flex justify-between items-center text-xs font-bold text-royal-navy">
-                            <span>តំបន់ C៖ ដីឡូត៍លំនៅឋាន (ទំហំ 5m × 20m = 100m²)</span>
+                            <span data-i18n="gridZoneCTitle">តំបន់ C៖ ដីឡូត៍លំនៅឋាន (ទំហំ 5m × 20m = 100m²)</span>
                             <span data-idrange="C" class="text-royal-goldDark">C01 - C12</span>
                         </div>
-                        <div id="grid-zone-C" class="grid grid-cols-6 gap-2.5">
-                            <!-- Populated by JS -->
-                        </div>
+                        <div id="grid-zone-C" class="grid grid-cols-6 gap-2.5"></div>
                     </div>
                 </div>
 
@@ -445,7 +472,7 @@
                 <div class="xl:col-span-4 bg-white rounded-2xl p-6 shadow-lg border-2 border-royal-gold/50 sticky top-24">
                     <div class="flex items-center justify-between border-b border-slate-100 pb-4 mb-4">
                         <div>
-                            <span class="text-xs font-bold text-royal-goldDark uppercase">ព័ត៌មានលម្អិតឡូត៍ដី</span>
+                            <span data-i18n="detailHeader" class="text-xs font-bold text-royal-goldDark uppercase">ព័ត៌មានលម្អិតឡូត៍ដី</span>
                             <h3 id="detail-plot-title" class="text-2xl font-bold text-royal-navy mt-0.5">ឡូត៍លេខ A01</h3>
                         </div>
                         <span id="detail-plot-badge" class="px-3.5 py-1.5 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800">
@@ -453,45 +480,43 @@
                         </span>
                     </div>
 
-                    <!-- Plot Specifications Table -->
                     <div class="space-y-3 text-sm">
                         <div class="flex justify-between py-2 border-b border-slate-100">
-                            <span class="text-slate-500"><i class="fa-solid fa-layer-group w-5 text-royal-goldDark"></i> ប្រភេទតំបន់៖</span>
+                            <span class="text-slate-500"><i class="fa-solid fa-layer-group w-5 text-royal-goldDark"></i> <span data-i18n="lblZone">ប្រភេទតំបន់៖</span></span>
                             <span id="detail-plot-zone" class="font-bold text-royal-navy">តំបន់ A (មាត់ទន្លេ)</span>
                         </div>
                         <div class="flex justify-between py-2 border-b border-slate-100">
-                            <span class="text-slate-500"><i class="fa-solid fa-ruler-combined w-5 text-royal-goldDark"></i> ទំហំដី (ក្បាល×បណ្តោយ)៖</span>
+                            <span class="text-slate-500"><i class="fa-solid fa-ruler-combined w-5 text-royal-goldDark"></i> <span data-i18n="lblSize">ទំហំដី (ក្បាល×បណ្តោយ)៖</span></span>
                             <span id="detail-plot-size" class="font-bold text-royal-navy">10m × 20m (200 m²)</span>
                         </div>
                         <div class="flex justify-between py-2 border-b border-slate-100">
-                            <span class="text-slate-500"><i class="fa-solid fa-compass w-5 text-royal-goldDark"></i> បែរមុខទៅទិស៖</span>
+                            <span class="text-slate-500"><i class="fa-solid fa-compass w-5 text-royal-goldDark"></i> <span data-i18n="lblFacing">បែរមុខទៅទិស៖</span></span>
                             <span id="detail-plot-facing" class="font-semibold text-slate-800">ទិសខាងកើត (មាត់ទន្លេ)</span>
                         </div>
                         <div class="flex justify-between py-2 border-b border-slate-100">
-                            <span class="text-slate-500"><i class="fa-solid fa-file-contract w-5 text-royal-goldDark"></i> ប្រភេទប្លង់៖</span>
-                            <span class="font-semibold text-emerald-700">ប្លង់រឹងស្របច្បាប់ ១០០%</span>
+                            <span class="text-slate-500"><i class="fa-solid fa-file-contract w-5 text-royal-goldDark"></i> <span data-i18n="lblTitleType">ប្រភេទប្លង់៖</span></span>
+                            <span data-i18n="valTitleType" class="font-semibold text-emerald-700">ប្លង់រឹងស្របច្បាប់ ១០០%</span>
                         </div>
                         <div class="bg-slate-50 p-4 rounded-xl border border-slate-200 mt-3">
                             <div class="flex justify-between items-center">
-                                <span class="text-slate-600 font-medium">💰 តម្លៃសរុប៖</span>
+                                <span data-i18n="lblTotalPrice" class="text-slate-600 font-medium">💰 តម្លៃសរុប៖</span>
                                 <span id="detail-plot-price" class="text-2xl font-extrabold text-royal-navy">$19,500</span>
                             </div>
                             <div class="flex justify-between items-center mt-2 pt-2 border-t border-slate-200 text-xs">
-                                <span class="text-slate-500">បង់រំលស់ប្រចាំខែ (0% ការប្រាក់)៖</span>
+                                <span data-i18n="lblMonthly" class="text-slate-500">បង់រំលស់ប្រចាំខែ (0% ការប្រាក់)៖</span>
                                 <span id="detail-plot-installment" class="font-bold text-royal-goldDark">$325 / ខែ</span>
                             </div>
                         </div>
                     </div>
 
-                    <!-- Action Buttons for Selected Plot -->
                     <div class="mt-6 space-y-2.5">
-                        <button id="detail-book-btn" onclick="selectPlotForBooking()" class="w-full py-3.5 rounded-xl bg-gradient-to-r from-royal-gold to-amber-500 text-royal-navy font-bold text-sm sm:text-base shadow-md hover:brightness-105 transition flex items-center justify-center gap-2">
+                        <button id="detail-book-btn" type="button" onclick="selectPlotForBooking()" class="w-full py-3.5 rounded-full btn-gold text-sm sm:text-base flex items-center justify-center gap-2 cursor-pointer">
                             <i class="fa-solid fa-file-signature"></i>
                             <span>ស្នើសុំកក់ឡូត៍នេះឥឡូវនេះ</span>
                         </button>
-                        <a href="https://t.me/" data-cms-href="telegramUrl" target="_blank" rel="noopener" class="w-full py-3 rounded-xl bg-sky-50 hover:bg-sky-100 text-sky-700 border border-sky-200 font-semibold text-sm flex items-center justify-center gap-2 transition">
+                        <a href="https://t.me/" data-cms-href="telegramUrl" target="_blank" rel="noopener" class="w-full py-3 rounded-full bg-sky-50 hover:bg-sky-100 text-sky-700 border border-sky-200 font-semibold text-sm flex items-center justify-center gap-2 transition">
                             <i class="fa-brands fa-telegram text-lg"></i>
-                            <span>សួរព័ត៌មានបន្ថែមតាម Telegram</span>
+                            <span data-i18n="askTelegramBtn">សួរព័ត៌មានបន្ថែមតាម Telegram</span>
                         </a>
                     </div>
                 </div>
@@ -499,131 +524,125 @@
         </div>
     </section>
 
-    <!-- ==================== SECTION 3: PROJECT GALLERY & VIDEO SHOWCASE (រូបភាព និងវីដេអូគម្រោង) ==================== -->
+    <!-- ==================== SECTION 3: PROJECT GALLERY & VIDEO SHOWCASE ==================== -->
     <section id="gallery" class="py-16 bg-white">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-4">
                 <div>
-                    <span class="text-royal-goldDark font-bold text-sm uppercase tracking-wider">📸 ទិដ្ឋភាពជាក់ស្តែង & វីដេអូ</span>
-                    <h2 class="font-moul text-2xl sm:text-3xl text-royal-navy mt-2">រូបភាព និងវីដេអូគម្រោង</h2>
+                    <span data-i18n="galTag" class="text-royal-goldDark font-bold text-sm uppercase tracking-wider">📸 ទិដ្ឋភាពជាក់ស្តែង &amp; វីដេអូ</span>
+                    <h2 data-i18n="galTitle" class="font-moul text-2xl sm:text-3xl text-royal-navy mt-2">រូបភាព និងវីដេអូគម្រោង</h2>
                 </div>
-                <!-- Gallery Filter Tabs -->
                 <div class="flex flex-wrap gap-2">
-                    <button onclick="switchGalleryTab('all')" class="gal-tab px-4 py-2 rounded-xl text-sm font-bold bg-royal-navy text-white transition" data-tab="all">ទាំងអស់</button>
-                    <button onclick="switchGalleryTab('site')" class="gal-tab px-4 py-2 rounded-xl text-sm font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition" data-tab="site">ការដ្ឋានជាក់ស្តែង</button>
-                    <button onclick="switchGalleryTab('video')" class="gal-tab px-4 py-2 rounded-xl text-sm font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition" data-tab="video">វីដេអូគម្រោង</button>
+                    <button type="button" onclick="switchGalleryTab('all')" data-i18n="galTabAll" class="gal-tab px-4 py-2 rounded-full text-sm font-bold bg-royal-navy text-white shadow-sm transition cursor-pointer" data-tab="all">ទាំងអស់</button>
+                    <button type="button" onclick="switchGalleryTab('site')" data-i18n="galTabSite" class="gal-tab px-4 py-2 rounded-full text-sm font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition cursor-pointer" data-tab="site">ការដ្ឋានជាក់ស្តែង</button>
+                    <button type="button" onclick="switchGalleryTab('video')" data-i18n="galTabVideo" class="gal-tab px-4 py-2 rounded-full text-sm font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition cursor-pointer" data-tab="video">វីដេអូគម្រោង</button>
                 </div>
             </div>
 
-            <!-- Gallery Grid -->
             <div id="gallery-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                <!-- Featured Video Card (Spans 2 columns on large screens) -->
                 <div id="featured-video" class="gallery-item lg:col-span-2 rounded-2xl overflow-hidden bg-royal-navy shadow-lg border border-slate-200 group relative" data-category="video">
                     <div class="relative aspect-video bg-slate-900 flex items-center justify-center overflow-hidden">
-                        <!-- Custom Interactive Video Preview / Simulated Drone Flyover Canvas -->
                         <img src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=1200&q=80"
-                             onerror="this.src='https://placehold.co/1200x675/0B192C/D4AF37?text=វីដេអូបង្ហាញគម្រោងដីឡូត៍+មរតកខ្មែរ'"
+                             onerror="this.src='https://placehold.co/1200x675/0B192C/D4AF37?text=Skyworld+Residence+Aerial+Tour'"
                              alt="វីដេអូបង្ហាញគម្រោងដីឡូត៍"
                              class="w-full h-full object-cover opacity-75 group-hover:scale-105 transition duration-500">
                         <div class="absolute inset-0 bg-gradient-to-t from-royal-navy via-royal-navy/30 to-transparent"></div>
 
-                        <!-- Play Button Overlay -->
-                        <button onclick="openVideoModal()" class="absolute z-10 w-20 h-20 rounded-full bg-royal-gold text-royal-navy flex items-center justify-center shadow-2xl hover:scale-110 transition group-hover:bg-amber-400" aria-label="ចាក់វីដេអូគម្រោង">
+                        <button type="button" onclick="openVideoModal()" class="absolute z-10 w-20 h-20 rounded-full btn-gold flex items-center justify-center shadow-2xl hover:scale-110 transition cursor-pointer" aria-label="ចាក់វីដេអូគម្រោង">
                             <i class="fa-solid fa-play text-2xl ml-1"></i>
                         </button>
 
                         <div class="absolute bottom-4 left-4 right-4 text-white flex flex-wrap justify-between items-end gap-2">
                             <div>
-                                <span class="px-2.5 py-1 rounded-md bg-rose-600 text-white text-xs font-bold uppercase">🎬 វីដេអូ Drone 4K</span>
-                                <h3 class="text-lg sm:text-xl font-bold mt-1.5">ទិដ្ឋភាពពីលើអាកាសនៃគម្រោងដីឡូត៍ ស្កាយវើលដ៏</h3>
-                                <p class="text-xs sm:text-sm text-slate-300">បង្ហាញផ្លូវបេតុង ១៥ម៉ែត្រ ប្រព័ន្ធទឹកភ្លើង </p>
+                                <span data-i18n="droneBadge" class="px-2.5 py-1 rounded-md bg-rose-600 text-white text-xs font-bold uppercase">🎬 វីដេអូ Drone 4K</span>
+                                <h3 data-i18n="droneTitle" class="text-lg sm:text-xl font-bold mt-1.5">ទិដ្ឋភាពពីលើអាកាសនៃគម្រោងដីឡូត៍ ស្កាយវើលដ៏</h3>
+                                <p data-i18n="droneDesc" class="text-xs sm:text-sm text-slate-300">បង្ហាញផ្លូវបេតុង ១៥ម៉ែត្រ ប្រព័ន្ធទឹកភ្លើង និងបរិយាកាសជុំវិញ</p>
                             </div>
-                            <span class="text-xs bg-black/50 px-3 py-1 rounded-full border border-white/20">រយៈពេល 02:45</span>
+                            <span data-i18n="droneDuration" class="text-xs bg-black/50 px-3 py-1 rounded-full border border-white/20">រយៈពេល 02:45</span>
                         </div>
                     </div>
                 </div>
 
-                <!-- Photo 1: Concrete Road Infrastructure -->
+                <!-- Photo 1 -->
                 <div class="gallery-item rounded-2xl overflow-hidden bg-white shadow-md border border-slate-200 group cursor-pointer" data-category="site" onclick="openImageModal(this)">
                     <div class="relative h-56 overflow-hidden">
                         <img src="https://images.unsplash.com/photo-1513828583688-c52646db42da?auto=format&fit=crop&w=800&q=80"
-                             onerror="this.src='https://placehold.co/800x600/1E3E62/FFFFFF?text=ផ្លូវបេតុង+១៥ម៉ែត្រ'"
+                             onerror="this.src='https://placehold.co/800x600/1E3E62/FFFFFF?text=15m+Concrete+Road'"
                              alt="ផ្លូវបេតុងក្នុងគម្រោង"
                              class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
-                        <span class="absolute top-3 left-3 px-2.5 py-1 rounded-lg bg-royal-navy/80 text-royal-gold text-xs font-semibold backdrop-blur-sm">ការដ្ឋានជាក់ស្តែង</span>
+                        <span data-i18n="galCatSite" class="absolute top-3 left-3 px-2.5 py-1 rounded-lg bg-royal-navy/80 text-royal-gold text-xs font-semibold backdrop-blur-sm">ការដ្ឋានជាក់ស្តែង</span>
                     </div>
                     <div class="p-4">
-                        <h4 class="font-bold text-royal-navy">ការចាក់ផ្លូវបេតុងមេទំហំ ១៥ម៉ែត្រ</h4>
-                        <p class="text-xs text-slate-500 mt-1">សម្រេចបាន ១០០% ព្រមទាំងដាក់ប្រព័ន្ធលូរំដោះទឹករួចរាល់</p>
+                        <h4 data-i18n="galP1Title" class="font-bold text-royal-navy">ការចាក់ផ្លូវបេតុងមេទំហំ ១៥ម៉ែត្រ</h4>
+                        <p data-i18n="galP1Desc" class="text-xs text-slate-500 mt-1">សម្រេចបាន ១០០% ព្រមទាំងដាក់ប្រព័ន្ធលូរំដោះទឹករួចរាល់</p>
                     </div>
                 </div>
 
-                <!-- Photo 2: Riverside Park -->
+                <!-- Photo 2 -->
                 <div class="gallery-item rounded-2xl overflow-hidden bg-white shadow-md border border-slate-200 group cursor-pointer" data-category="site" onclick="openImageModal(this)">
                     <div class="relative h-56 overflow-hidden">
                         <img src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=800&q=80"
-                             onerror="this.src='https://placehold.co/800x600/0B192C/D4AF37?text=ទេសភាពមាត់ទន្លេ'"
+                             onerror="this.src='https://placehold.co/800x600/0B192C/D4AF37?text=Riverside+Park'"
                              alt="ទេសភាពមាត់ទន្លេ"
                              class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
-                        <span class="absolute top-3 left-3 px-2.5 py-1 rounded-lg bg-emerald-700/90 text-white text-xs font-semibold">ទេសភាពមាត់ទន្លេ</span>
+                        <span data-i18n="galCatRiver" class="absolute top-3 left-3 px-2.5 py-1 rounded-lg bg-emerald-700/90 text-white text-xs font-semibold">ទេសភាពមាត់ទន្លេ</span>
                     </div>
                     <div class="p-4">
-                        <h4 class="font-bold text-royal-navy">សួនច្បារ និងទេសភាពម្មជាតិ</h4>
-                        <p class="text-xs text-slate-500 mt-1">បរិយាកាសស្រស់ស្រាយ ល្អបំផុតសម្រាប់ការរស់នៅបែបធម្មជាតិ</p>
+                        <h4 data-i18n="galP2Title" class="font-bold text-royal-navy">សួនច្បារ និងទេសភាពធម្មជាតិ</h4>
+                        <p data-i18n="galP2Desc" class="text-xs text-slate-500 mt-1">បរិយាកាសស្រស់ស្រាយ ល្អបំផុតសម្រាប់ការរស់នៅបែបធម្មជាតិ</p>
                     </div>
                 </div>
 
-                <!-- Photo 3: Boundary Markers & Electricity -->
+                <!-- Photo 3 -->
                 <div class="gallery-item rounded-2xl overflow-hidden bg-white shadow-md border border-slate-200 group cursor-pointer" data-category="site" onclick="openImageModal(this)">
                     <div class="relative h-56 overflow-hidden">
                         <img src="https://images.unsplash.com/photo-1590496793929-36417d3117de?auto=format&fit=crop&w=800&q=80"
-                             onerror="this.src='https://placehold.co/800x600/1E3E62/F3E5AB?text=បោះបង្គោលព្រំដី+និងភ្លើងរដ្ឋ'"
-                             alt="ការបោះបង្គោលព្រំដី និងតបណ្តាញអគ្គិសនី"
+                             onerror="this.src='https://placehold.co/800x600/1E3E62/F3E5AB?text=Boundary+Markers'"
+                             alt="ការបោះបង្គោលព្រំដី"
                              class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
-                        <span class="absolute top-3 left-3 px-2.5 py-1 rounded-lg bg-royal-navy/80 text-royal-gold text-xs font-semibold">ហេដ្ឋារចនាសម្ព័ន្ធ</span>
+                        <span data-i18n="galCatInfra" class="absolute top-3 left-3 px-2.5 py-1 rounded-lg bg-royal-navy/80 text-royal-gold text-xs font-semibold">ហេដ្ឋារចនាសម្ព័ន្ធ</span>
                     </div>
                     <div class="p-4">
-                        <h4 class="font-bold text-royal-navy">បោះបង្គោលព្រំដី និងបណ្តាញទឹកភ្លើងរដ្ឋ</h4>
-                        <p class="text-xs text-slate-500 mt-1">ឡូត៍នីមួយៗមានបោះបង្គោលព្រំច្បាស់លាស់ និងអាចសាងសង់បានភ្លាម</p>
+                        <h4 data-i18n="galP3Title" class="font-bold text-royal-navy">បោះបង្គោលព្រំដី និងបណ្តាញទឹកភ្លើងរដ្ឋ</h4>
+                        <p data-i18n="galP3Desc" class="text-xs text-slate-500 mt-1">ឡូត៍នីមួយៗមានបោះបង្គោលព្រំច្បាស់លាស់ និងអាចសាងសង់បានភ្លាម</p>
                     </div>
                 </div>
 
-                <!-- Photo 4: Residential Community -->
+                <!-- Photo 4 -->
                 <div class="gallery-item rounded-2xl overflow-hidden bg-white shadow-md border border-slate-200 group cursor-pointer" data-category="site" onclick="openImageModal(this)">
                     <div class="relative h-56 overflow-hidden">
                         <img src="https://images.unsplash.com/photo-1564013799919-ab600027ffc6?auto=format&fit=crop&w=800&q=80"
-                             onerror="this.src='https://placehold.co/800x600/0B192C/FFFFFF?text=គំរូផ្ទះវីឡាទោល'"
+                             onerror="this.src='https://placehold.co/800x600/0B192C/FFFFFF?text=Model+Villa'"
                              alt="គំរូលំនៅឋានក្នុងគម្រោង"
                              class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
-                        <span class="absolute top-3 left-3 px-2.5 py-1 rounded-lg bg-amber-600/90 text-white text-xs font-semibold">គំរូលំនៅឋាន</span>
+                        <span data-i18n="galCatModel" class="absolute top-3 left-3 px-2.5 py-1 rounded-lg bg-amber-600/90 text-white text-xs font-semibold">គំរូលំនៅឋាន</span>
                     </div>
                     <div class="p-4">
-                        <h4 class="font-bold text-royal-navy">គំរូវីឡាទោល និងផ្ទះអាជីវកម្ម</h4>
-                        <p class="text-xs text-slate-500 mt-1">អតិថិជនអាចសាងសង់តាមម៉ូតដែលពេញចិត្តដោយសេរី</p>
+                        <h4 data-i18n="galP4Title" class="font-bold text-royal-navy">គំរូវីឡាទោល និងផ្ទះអាជីវកម្ម</h4>
+                        <p data-i18n="galP4Desc" class="text-xs text-slate-500 mt-1">អតិថិជនអាចសាងសង់តាមម៉ូតដែលពេញចិត្តដោយសេរី</p>
                     </div>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- ==================== SECTION 4: PROJECT LOCATION & GOOGLE MAPS (ផែនទីទីតាំងគម្រោង) ==================== -->
+    <!-- ==================== SECTION 4: PROJECT LOCATION & GOOGLE MAPS ==================== -->
     <section id="location" class="py-16 bg-slate-100 border-t border-slate-200">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="text-center max-w-3xl mx-auto mb-12">
-                <span class="text-royal-goldDark font-bold text-sm uppercase tracking-wider">🗺️ ផែនទីទីតាំងគម្រោង & Google Maps</span>
-                <h2 class="font-moul text-2xl sm:text-3xl text-royal-navy mt-2">ទីតាំងភូមិសាស្ត្រអំណោយផលខ្លាំង</h2>
-                <p class="text-slate-600 mt-3 text-sm sm:text-base">
+                <span data-i18n="locTag" class="text-royal-goldDark font-bold text-sm uppercase tracking-wider">🗺️ ផែនទីទីតាំងគម្រោង &amp; Google Maps</span>
+                <h2 data-i18n="locTitle" class="font-moul text-2xl sm:text-3xl text-royal-navy mt-2">ទីតាំងភូមិសាស្ត្រអំណោយផលខ្លាំង</h2>
+                <p data-i18n="locDesc" class="text-slate-600 mt-3 text-sm sm:text-base">
                     ស្ថិតនៅតំបន់កំពុងអភិវឌ្ឍន៍ខ្លាំង ត្រឹមតែ ១៥នាទី ពីរាជធានីភ្នំពេញ ជិតស្ពានឆ្លងទន្លេ ផ្សារទំនើប សាលារៀន និងមន្ទីរពេទ្យ។
                 </p>
             </div>
 
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
-                <!-- Left 5 Columns: Surrounding Landmarks & Location Schematic -->
                 <div class="lg:col-span-5 bg-white rounded-2xl p-6 shadow-md border border-slate-200 flex flex-col justify-between">
                     <div>
                         <h3 class="text-lg font-bold text-royal-navy border-b border-slate-100 pb-3 mb-4 flex items-center gap-2">
                             <i class="fa-solid fa-map-signs text-royal-goldDark"></i>
-                            <span>ចម្ងាយពីទីតាំងសំខាន់ៗជុំវិញគម្រោង</span>
+                            <span data-i18n="locSubTitle">ចម្ងាយពីទីតាំងសំខាន់ៗជុំវិញគម្រោង</span>
                         </h3>
 
                         <div class="space-y-4">
@@ -632,8 +651,8 @@
                                     <i class="fa-solid fa-bridge-water"></i>
                                 </div>
                                 <div>
-                                    <h4 class="font-bold text-sm text-royal-navy">ស្ពានមិត្តភាព & ផ្លូវជាតិលេខ ៦A</h4>
-                                    <p class="text-xs text-slate-500">ចម្ងាយត្រឹមតែ ៣.៥ គីឡូម៉ែត្រ (៥ នាទី)</p>
+                                    <h4 data-i18n="lm1Title" class="font-bold text-sm text-royal-navy">ស្ពានមិត្តភាព &amp; ផ្លូវជាតិលេខ ៦A</h4>
+                                    <p data-i18n="lm1Desc" class="text-xs text-slate-500">ចម្ងាយត្រឹមតែ ៣.៥ គីឡូម៉ែត្រ (៥ នាទី)</p>
                                 </div>
                             </div>
 
@@ -642,8 +661,8 @@
                                     <i class="fa-solid fa-basket-shopping"></i>
                                 </div>
                                 <div>
-                                    <h4 class="font-bold text-sm text-royal-navy">ផ្សារទំនើប និងមជ្ឈមណ្ឌលពាណិជ្ជកម្ម</h4>
-                                    <p class="text-xs text-slate-500">ចម្ងាយ ២ គីឡូម៉ែត្រ (៣ នាទី)</p>
+                                    <h4 data-i18n="lm2Title" class="font-bold text-sm text-royal-navy">ផ្សារទំនើប និងមជ្ឈមណ្ឌលពាណិជ្ជកម្ម</h4>
+                                    <p data-i18n="lm2Desc" class="text-xs text-slate-500">ចម្ងាយ ២ គីឡូម៉ែត្រ (៣ នាទី)</p>
                                 </div>
                             </div>
 
@@ -652,8 +671,8 @@
                                     <i class="fa-solid fa-school"></i>
                                 </div>
                                 <div>
-                                    <h4 class="font-bold text-sm text-royal-navy">សាលារៀនអន្តរជាតិ និងមន្ទីរពេទ្យបង្អែក</h4>
-                                    <p class="text-xs text-slate-500">ចម្ងាយ ១.៨ គីឡូម៉ែត្រ (៣ នាទី)</p>
+                                    <h4 data-i18n="lm3Title" class="font-bold text-sm text-royal-navy">សាលារៀនអន្តរជាតិ និងមន្ទីរពេទ្យបង្អែក</h4>
+                                    <p data-i18n="lm3Desc" class="text-xs text-slate-500">ចម្ងាយ ១.៨ គីឡូម៉ែត្រ (៣ នាទី)</p>
                                 </div>
                             </div>
 
@@ -662,36 +681,34 @@
                                     <i class="fa-solid fa-gopuram"></i>
                                 </div>
                                 <div>
-                                    <h4 class="font-bold text-sm text-royal-navy">មាត់ទន្លេចតុមុខ & ព្រះបរមរាជវាំង</h4>
-                                    <p class="text-xs text-slate-500">ធ្វើដំណើរតាមផ្លូវមាត់ទន្លេត្រឹម ១៥ នាទី</p>
+                                    <h4 data-i18n="lm4Title" class="font-bold text-sm text-royal-navy">មាត់ទន្លេចតុមុខ &amp; ព្រះបរមរាជវាំង</h4>
+                                    <p data-i18n="lm4Desc" class="text-xs text-slate-500">ធ្វើដំណើរតាមផ្លូវមាត់ទន្លេត្រឹម ១៥ នាទី</p>
                                 </div>
                             </div>
                         </div>
                     </div>
 
                     <div class="mt-6 pt-4 border-t border-slate-100">
-                        <a data-cms-href="mapsUrl" href="https://maps.app.goo.gl/xyukqr6VRi8BNYRW6" target="_blank" rel="noopener" class="w-full py-3.5 rounded-xl bg-royal-navy hover:bg-royal-blue text-white font-bold text-sm flex items-center justify-center gap-2 shadow transition">
+                        <a data-cms-href="mapsUrl" href="https://maps.app.goo.gl/xyukqr6VRi8BNYRW6" target="_blank" rel="noopener" class="w-full py-3.5 rounded-full bg-royal-navy hover:bg-royal-blue text-white font-bold text-sm flex items-center justify-center gap-2 shadow-md transition">
                             <i class="fa-solid fa-diamond-turn-right text-royal-gold"></i>
-                            <span>បើកនាំផ្លូវក្នុង Google Maps</span>
+                            <span data-i18n="openMapsBtn">បើកនាំផ្លូវក្នុង Google Maps</span>
                         </a>
                     </div>
                 </div>
 
-                <!-- Right 7 Columns: Embedded Interactive Google Maps -->
                 <div class="lg:col-span-7 bg-white rounded-2xl p-3 shadow-md border border-slate-200 flex flex-col">
                     <div class="relative w-full h-[380px] sm:h-full min-h-[380px] rounded-xl overflow-hidden bg-slate-200">
                         <iframe
-                            id="mapFrame" title="ផែនទីទីតាំងគម្រោងដីឡូត៍ ស្កាយវើលដ៏​ រេស៊ីដេន"
-                            src="https://www.google.com/maps/embed?pb=!1m14!1m12!1m3!1d6770.47101465116!2d104.68472871111365!3d11.574134096605599!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!5e1!3m2!1skm!2skh!4v1795591775523!5m2!1skm!2skh" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>"
+                            id="mapFrame" title="ផែនទីទីតាំងគម្រោងដីឡូត៍ ស្កាយវើលដ៏ រេស៊ីដេន"
+                            src="https://www.google.com/maps/embed?pb=!1m14!1m12!1m3!1d6770.47101465116!2d104.68472871111365!3d11.574134096605599!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!5e1!3m2!1skm!2skh!4v1795591775523!5m2!1skm!2skh"
                             class="w-full h-full border-0"
                             allowfullscreen=""
                             loading="lazy"
-                            referrerpolicy="no-referrer-when-downgrade">
+                            referrerpolicy="strict-origin-when-cross-origin">
                         </iframe>
-                        <!-- Floating Pin Info Badge -->
                         <div class="absolute bottom-3 left-3 right-3 sm:right-auto bg-royal-navy/95 text-white px-4 py-2.5 rounded-xl border border-royal-gold/40 shadow-lg backdrop-blur-md text-xs">
-                            <div class="font-bold text-royal-gold">📍 គម្រោងដីឡូត៍ ស្កាយវើលដ៏​ រេស៊ីដេន (Phnom Penh Riverside Zone)</div>
-                            <div data-cms="mapNote" class="text-slate-300 mt-0.5">មានរថយន្តក្រុមហ៊ុនជូនភ្ញៀវទៅមើលដីផ្ទាល់ដោយឥតគិតថ្លៃរៀងរាល់ថ្ងៃ!</div>
+                            <div data-i18n="mapPinTitle" class="font-bold text-royal-gold">📍 គម្រោងដីឡូត៍ ស្កាយវើលដ៏ រេស៊ីដេន (Phnom Penh Riverside Zone)</div>
+                            <div data-i18n="mapPinDesc" data-cms="mapNote" class="text-slate-300 mt-0.5">មានរថយន្តក្រុមហ៊ុនជូនភ្ញៀវទៅមើលដីផ្ទាល់ដោយឥតគិតថ្លៃរៀងរាល់ថ្ងៃ!</div>
                         </div>
                     </div>
                 </div>
@@ -699,21 +716,20 @@
         </div>
     </section>
 
-    <!-- ==================== SECTION 5: LAND BOOKING FORM & COMPANY CONTACT (បែបបទកក់ដី & ទំនាក់ទំនង) ==================== -->
+    <!-- ==================== SECTION 5: LAND BOOKING FORM & COMPANY CONTACT ==================== -->
     <section id="booking" class="py-16 bg-royal-navy text-white relative overflow-hidden">
-        <!-- Decorative Gold Glow -->
         <div class="absolute top-0 right-0 w-96 h-96 bg-royal-gold/10 rounded-full blur-3xl pointer-events-none"></div>
         <div class="absolute bottom-0 left-0 w-96 h-96 bg-blue-500/10 rounded-full blur-3xl pointer-events-none"></div>
 
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
 
-                <!-- Left 7 Columns: Land Booking Request Form (No Login Required) -->
+                <!-- Left 7 Columns: Land Booking Request Form -->
                 <div class="lg:col-span-7 bg-white text-slate-800 rounded-2xl p-6 sm:p-8 shadow-2xl border-t-4 border-royal-gold">
                     <div class="mb-6">
-                        <span class="px-3 py-1 rounded-full bg-amber-100 text-royal-goldDark font-bold text-xs">📝 មិនចាំបាច់ Login • កក់ទុកមុនបានភ្លាម</span>
-                        <h2 class="font-moul text-xl sm:text-2xl text-royal-navy mt-2">បែបបទស្នើសុំកក់ដីឡូត៍ ឬណាត់មើលដីផ្ទាល់</h2>
-                        <p class="text-slate-500 text-sm mt-1">
+                        <span data-i18n="formBadge" class="px-3 py-1 rounded-full bg-amber-100 text-royal-goldDark font-bold text-xs">📝 មិនចាំបាច់ Login • កក់ទុកមុនបានភ្លាម</span>
+                        <h2 data-i18n="formTitle" class="font-moul text-xl sm:text-2xl text-royal-navy mt-2">បែបបទស្នើសុំកក់ដីឡូត៍ ឬណាត់មើលដីផ្ទាល់</h2>
+                        <p data-i18n="formDesc" class="text-slate-500 text-sm mt-1">
                             សូមបំពេញព័ត៌មានខាងក្រោម ក្រុមការងារផ្នែកលក់របស់យើងនឹងទាក់ទងបញ្ជាក់ជូនលោកអ្នកភ្លាមៗ។
                         </p>
                     </div>
@@ -721,12 +737,12 @@
                     <form id="landBookingForm" class="space-y-4">
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                             <div>
-                                <label for="guestName" class="block text-sm font-bold text-royal-navy mb-1.5">ឈ្មោះពេញរបស់លោកអ្នក <span class="text-rose-600">*</span></label>
+                                <label for="guestName" class="block text-sm font-bold text-royal-navy mb-1.5"><span data-i18n="lblFullName">ឈ្មោះពេញរបស់លោកអ្នក</span> <span class="text-rose-600">*</span></label>
                                 <input type="text" id="guestName" required placeholder="ឧ. សុខ ចាន់ដារ៉ា"
                                        class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-royal-gold focus:ring-2 focus:ring-royal-gold/30 outline-none text-sm">
                             </div>
                             <div>
-                                <label for="guestPhone" class="block text-sm font-bold text-royal-navy mb-1.5">លេខទូរស័ព្ទ / Telegram <span class="text-rose-600">*</span></label>
+                                <label for="guestPhone" class="block text-sm font-bold text-royal-navy mb-1.5"><span data-i18n="lblPhone">លេខទូរស័ព្ទ / Telegram</span> <span class="text-rose-600">*</span></label>
                                 <input type="tel" id="guestPhone" required placeholder="ឧ. 012 345 678"
                                        class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-royal-gold focus:ring-2 focus:ring-royal-gold/30 outline-none text-sm">
                             </div>
@@ -734,73 +750,71 @@
 
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                             <div>
-                                <label for="selectedPlotInput" class="block text-sm font-bold text-royal-navy mb-1.5">ជ្រើសរើសលេខឡូត៍ដី <span class="text-rose-600">*</span></label>
+                                <label for="selectedPlotInput" class="block text-sm font-bold text-royal-navy mb-1.5"><span data-i18n="lblSelectPlot">ជ្រើសរើសលេខឡូត៍ដី</span> <span class="text-rose-600">*</span></label>
                                 <select id="selectedPlotInput" required
                                         class="w-full px-4 py-3 rounded-xl border border-slate-300 bg-white focus:border-royal-gold focus:ring-2 focus:ring-royal-gold/30 outline-none text-sm font-semibold text-royal-navy">
-                                    <!-- Populated dynamically with available plots -->
                                 </select>
                             </div>
                             <div>
-                                <label for="paymentMethod" class="block text-sm font-bold text-royal-navy mb-1.5">ជម្រើសការទូទាត់ប្រាក់</label>
+                                <label for="paymentMethod" data-i18n="lblPayMethod" class="block text-sm font-bold text-royal-navy mb-1.5">ជម្រើសការទូទាត់ប្រាក់</label>
                                 <select id="paymentMethod"
                                         class="w-full px-4 py-3 rounded-xl border border-slate-300 bg-white focus:border-royal-gold focus:ring-2 focus:ring-royal-gold/30 outline-none text-sm">
-                                    <option value="បង់រំលស់គ្មានការប្រាក់ 0%">បង់រំលស់គ្មានការប្រាក់ 0% (រយៈពេល 36 ខែ)</option>
-                                    <option value="បង់ផ្តាច់បញ្ចុះតម្លៃពិសេស $1,000">បង់ផ្តាច់ 100% (បញ្ចុះតម្លៃពិសេស $1,000)</option>
-                                    <option value="កក់ប្រាក់បិទឡូត៍ទុកមុន $500">កក់ប្រាក់បិទឡូត៍ទុកមុន ($500)</option>
+                                    <option value="បង់រំលស់គ្មានការប្រាក់ 0%" data-i18n="payOpt1">បង់រំលស់គ្មានការប្រាក់ 0% (រយៈពេល 36 ខែ)</option>
+                                    <option value="បង់ផ្តាច់បញ្ចុះតម្លៃពិសេស $1,000" data-i18n="payOpt2">បង់ផ្តាច់ 100% (បញ្ចុះតម្លៃពិសេស $1,000)</option>
+                                    <option value="កក់ប្រាក់បិទឡូត៍ទុកមុន $500" data-i18n="payOpt3">កក់ប្រាក់បិទឡូត៍ទុកមុន ($500)</option>
                                 </select>
                             </div>
                         </div>
 
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                             <div>
-                                <label for="visitDate" class="block text-sm font-bold text-royal-navy mb-1.5">ថ្ងៃណាត់ជួបមើលដីផ្ទាល់</label>
+                                <label for="visitDate" data-i18n="lblVisitDate" class="block text-sm font-bold text-royal-navy mb-1.5">ថ្ងៃណាត់ជួបមើលដីផ្ទាល់</label>
                                 <input type="date" id="visitDate"
                                        class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-royal-gold focus:ring-2 focus:ring-royal-gold/30 outline-none text-sm">
                             </div>
                             <div>
-                                <label for="bookingType" class="block text-sm font-bold text-royal-navy mb-1.5">គោលបំណងស្នើសុំ</label>
+                                <label for="bookingType" data-i18n="lblPurpose" class="block text-sm font-bold text-royal-navy mb-1.5">គោលបំណងស្នើសុំ</label>
                                 <select id="bookingType"
                                         class="w-full px-4 py-3 rounded-xl border border-slate-300 bg-white focus:border-royal-gold focus:ring-2 focus:ring-royal-gold/30 outline-none text-sm">
-                                    <option value="កក់ឡូត៍ដីទុកមុន">ស្នើសុំកក់ឡូត៍ដីទុកមុន</option>
-                                    <option value="ណាត់មើលទីតាំងដីផ្ទាល់">ណាត់ជួបទៅមើលទីតាំងដីផ្ទាល់</option>
-                                    <option value="ស្នើសុំតារាងបង់រំលស់លម្អិត">ស្នើសុំតារាងបង់រំលស់លម្អិត</option>
+                                    <option value="កក់ឡូត៍ដីទុកមុន" data-i18n="purpOpt1">ស្នើសុំកក់ឡូត៍ដីទុកមុន</option>
+                                    <option value="ណាត់មើលទីតាំងដីផ្ទាល់" data-i18n="purpOpt2">ណាត់ជួបទៅមើលទីតាំងដីផ្ទាល់</option>
+                                    <option value="ស្នើសុំតារាងបង់រំលស់លម្អិត" data-i18n="purpOpt3">ស្នើសុំតារាងបង់រំលស់លម្អិត</option>
                                 </select>
                             </div>
                         </div>
 
                         <div>
-                            <label for="guestNotes" class="block text-sm font-bold text-royal-navy mb-1.5">សំណូមពរ ឬកំណត់ចំណាំបន្ថែម</label>
+                            <label for="guestNotes" data-i18n="lblNotes" class="block text-sm font-bold text-royal-navy mb-1.5">សំណូមពរ ឬកំណត់ចំណាំបន្ថែម</label>
                             <textarea id="guestNotes" rows="2" placeholder="ឧ. ចង់ទិញ ២ឡូត៍ជាប់គ្នា ឬត្រូវការរថយន្តទទួលទៅមើលដី..."
                                       class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:border-royal-gold focus:ring-2 focus:ring-royal-gold/30 outline-none text-sm"></textarea>
                         </div>
 
-                        <button type="submit" class="w-full py-4 rounded-xl bg-gradient-to-r from-royal-gold to-amber-500 text-royal-navy font-bold text-base shadow-lg hover:brightness-105 transition flex items-center justify-center gap-2">
+                        <button type="submit" class="w-full py-4 rounded-full btn-gold text-base flex items-center justify-center gap-2 cursor-pointer">
                             <i class="fa-solid fa-paper-plane"></i>
-                            <span>បញ្ជូនសំណើកក់ដីឥឡូវនេះ</span>
+                            <span data-i18n="submitBtn">បញ្ជូនសំណើកក់ដីឥឡូវនេះ</span>
                         </button>
                     </form>
                 </div>
 
-                <!-- Right 5 Columns: Company Contact Information (ព័ត៌មានទំនាក់ទំនងក្រុមហ៊ុន) -->
+                <!-- Right 5 Columns: Company Contact Information -->
                 <div id="contact" class="lg:col-span-5 space-y-6">
                     <div>
-                        <span class="text-royal-gold font-bold text-sm uppercase tracking-wider">📞 ព័ត៌មានទំនាក់ទំនងក្រុមហ៊ុន</span>
-                        <h2 data-cms="companyName" class="font-moul text-xl sm:text-2xl text-white mt-2">ក្រុមហ៊ុន អភិវឌ្ឍន៍ដីឡូត៍ ស្កាយវើលដ៏</h2>
-                        <p data-cms="contactIntro" class="text-slate-300 text-sm mt-2 leading-relaxed">
+                        <span data-i18n="contactTag" class="text-royal-gold font-bold text-sm uppercase tracking-wider">📞 ព័ត៌មានទំនាក់ទំនងក្រុមហ៊ុន</span>
+                        <h2 data-i18n="companyTitle" data-cms="companyName" class="font-moul text-xl sm:text-2xl text-white mt-2">ក្រុមហ៊ុន អភិវឌ្ឍន៍ដីឡូត៍ ស្កាយវើលដ៏</h2>
+                        <p data-i18n="contactIntro" data-cms="contactIntro" class="text-slate-300 text-sm mt-2 leading-relaxed">
                             យើងខ្ញុំរីករាយស្វាគមន៍ និងផ្តល់ប្រឹក្សាយោបល់ជូនអតិថិជនដោយឥតគិតថ្លៃ រៀងរាល់ថ្ងៃច័ន្ទ ដល់ថ្ងៃអាទិត្យ។
                         </p>
                     </div>
 
-                    <!-- Contact Cards -->
                     <div class="space-y-4">
                         <div class="p-4 rounded-2xl bg-white/10 border border-white/15 backdrop-blur-sm flex items-start gap-4">
                             <div class="w-11 h-11 rounded-xl bg-royal-gold text-royal-navy flex items-center justify-center shrink-0 text-lg">
                                 <i class="fa-solid fa-phone-volume"></i>
                             </div>
                             <div>
-                                <div class="text-xs text-royal-goldLight font-semibold">លេខទូរស័ព្ទប្រឹក្សាផ្នែកលក់ (24/7)</div>
+                                <div data-i18n="hotlineLabel" class="text-xs text-royal-goldLight font-semibold">លេខទូរស័ព្ទប្រឹក្សាផ្នែកលក់ (24/7)</div>
                                 <div data-cms="phoneList" class="text-lg font-bold text-white mt-0.5">012 888 999 / 096 888 9999</div>
-                                <div class="text-xs text-slate-300 mt-0.5">មានប្រើប្រាស់ Telegram & WhatsApp គ្រប់ខ្សែ</div>
+                                <div data-i18n="hotlineSub" class="text-xs text-slate-300 mt-0.5">មានប្រើប្រាស់ Telegram &amp; WhatsApp គ្រប់ខ្សែ</div>
                             </div>
                         </div>
 
@@ -809,10 +823,10 @@
                                 <i class="fa-brands fa-telegram"></i>
                             </div>
                             <div>
-                                <div class="text-xs text-sky-300 font-semibold">ឆាតសួរព័ត៌មានរហ័សតាម Telegram</div>
+                                <div data-i18n="tgLabel" class="text-xs text-sky-300 font-semibold">ឆាតសួរព័ត៌មានរហ័សតាម Telegram</div>
                                 <div data-cms="telegramHandle" class="text-base font-bold text-white mt-0.5">@Suppor_server</div>
-                                <a href="https://t.me/" data-cms-href="telegramUrl" target="_blank" rel="noopener" class="inline-block mt-1.5 text-xs px-3 py-1 rounded-lg bg-sky-500 hover:bg-sky-400 text-white font-semibold transition">
-                                    ចុចផ្ញើសារ Telegram ភ្លាម <i class="fa-solid fa-arrow-up-right-from-square ml-1"></i>
+                                <a href="https://t.me/" data-cms-href="telegramUrl" target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 mt-2 text-xs px-3.5 py-1.5 rounded-full bg-sky-500 hover:bg-sky-400 text-white font-semibold shadow transition">
+                                    <span data-i18n="tgChatBtn">ចុចផ្ញើសារ Telegram ភ្លាម</span> <i class="fa-solid fa-arrow-up-right-from-square"></i>
                                 </a>
                             </div>
                         </div>
@@ -822,8 +836,8 @@
                                 <i class="fa-solid fa-building"></i>
                             </div>
                             <div>
-                                <div class="text-xs text-royal-goldLight font-semibold">អាសយដ្ឋានការិយាល័យកណ្តាល</div>
-                                <div data-cms="address" class="text-sm text-white mt-0.5 leading-relaxed">
+                                <div data-i18n="addrLabel" class="text-xs text-royal-goldLight font-semibold">អាសយដ្ឋានការិយាល័យកណ្តាល</div>
+                                <div data-i18n="addrVal" data-cms="address" class="text-sm text-white mt-0.5 leading-relaxed">
                                     អគារលេខ ១៦៨ មហាវិថីព្រះនរោត្តម សង្កាត់ទន្លេបាសាក់ ខណ្ឌចំការមន រាជធានីភ្នំពេញ។
                                 </div>
                             </div>
@@ -834,8 +848,8 @@
                                 <i class="fa-solid fa-clock"></i>
                             </div>
                             <div>
-                                <div class="text-xs text-emerald-300 font-semibold">ម៉ោងធ្វើការ</div>
-                                <div data-cms="hours" class="text-sm text-white mt-0.5">ថ្ងៃច័ន្ទ - ថ្ងៃអាទិត្យ៖ ម៉ោង ៧:៣០ ព្រឹក ដល់ 5:០០ ល្ងាច</div>
+                                <div data-i18n="hoursLabel" class="text-xs text-emerald-300 font-semibold">ម៉ោងធ្វើការ</div>
+                                <div data-i18n="hoursVal" data-cms="hours" class="text-sm text-white mt-0.5">ថ្ងៃច័ន្ទ - ថ្ងៃអាទិត្យ៖ ម៉ោង ៧:៣០ ព្រឹក ដល់ ៥:០០ ល្ងាច</div>
                             </div>
                         </div>
                     </div>
@@ -849,53 +863,388 @@
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row justify-between items-center gap-4">
             <div class="flex items-center gap-3">
                 <img src="Gemini_Generated_Gif_vdurstvdurstvdur.gif" alt="Skyworld Residence Logo" class="h-9 w-auto rounded-lg border border-royal-gold/30 object-cover">
-                <span>© 2026 <strong>គម្រោងដីឡូត៍ ស្កាយវើលដ៏ រេស៊ីដេន</strong>. រក្សាសិទ្ធិគ្រប់យ៉ាង។</span>
+                <span data-i18n="footerCopy">© 2026 <strong>គម្រោងដីឡូត៍ ស្កាយវើលដ៏ រេស៊ីដេន</strong>. រក្សាសិទ្ធិគ្រប់យ៉ាង។</span>
             </div>
             <div class="flex items-center gap-5">
-                <a href="#home" class="hover:text-royal-gold transition">ទំព័រដើម</a>
-                <a href="#masterplan" class="hover:text-royal-gold transition">ប្លង់ដីឡូត៍</a>
-                <a href="#location" class="hover:text-royal-gold transition">ទីតាំង</a>
-                <a href="#booking" class="hover:text-royal-gold transition">កក់ដី</a>
+                <a href="#home" data-i18n="navHome" class="hover:text-royal-gold transition">ទំព័រដើម</a>
+                <a href="#masterplan" data-i18n="footerPlan" class="hover:text-royal-gold transition">ប្លង់ដីឡូត៍</a>
+                <a href="#location" data-i18n="footerLoc" class="hover:text-royal-gold transition">ទីតាំង</a>
+                <a href="#booking" data-i18n="footerBook" class="hover:text-royal-gold transition">កក់ដី</a>
             </div>
         </div>
     </footer>
 
-    <!-- ==================== FLOATING QUICK CONTACT & BOOKING BAR (MOBILE & DESKTOP) ==================== -->
+    <!-- ==================== FLOATING QUICK CONTACT & BOOKING BAR ==================== -->
     <div class="fixed bottom-4 right-4 z-40 flex flex-col sm:flex-row items-end sm:items-center gap-2.5">
         <a href="tel:012888999" data-cms-tel class="px-4 py-3 rounded-full bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs sm:text-sm shadow-xl flex items-center gap-2 transition">
             <i class="fa-solid fa-phone"></i>
-            <span>តេសួរព័ត៌មាន</span>
+            <span data-i18n="floatCall">តេសួរព័ត៌មាន</span>
         </a>
-        <a href="#booking" class="px-4 py-3 rounded-full bg-royal-gold hover:bg-amber-400 text-royal-navy font-bold text-xs sm:text-sm shadow-xl flex items-center gap-2 transition">
+        <a href="#booking" class="btn-gold px-4 py-3 rounded-full text-xs sm:text-sm flex items-center gap-2">
             <i class="fa-solid fa-file-signature"></i>
-            <span>កក់ដីឥឡូវនេះ</span>
+            <span data-i18n="floatBook">កក់ដីឥឡូវនេះ</span>
         </a>
     </div>
 
-    <!-- ==================== CUSTOM MODAL FOR BOOKING CONFIRMATION / MEDIA PREVIEW ==================== -->
+    <!-- ==================== CUSTOM MODAL ==================== -->
     <div id="customModal" class="fixed inset-0 z-50 hidden bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
-        <div class="bg-white rounded-2xl max-w-lg w-full overflow-hidden shadow-2xl border-2 border-royal-gold animate-[fadeIn_0.2s_ease-out]">
+        <div class="bg-white rounded-2xl max-w-lg w-full overflow-hidden shadow-2xl border-2 border-royal-gold">
             <div class="bg-royal-navy text-white px-6 py-4 flex justify-between items-center">
                 <h3 id="modalTitle" class="font-bold text-lg text-royal-gold">ការបញ្ជាក់ការកក់ដីឡូត៍</h3>
-                <button onclick="closeCustomModal()" class="text-slate-300 hover:text-white text-xl">
+                <button type="button" onclick="closeCustomModal()" class="text-slate-300 hover:text-white text-xl cursor-pointer">
                     <i class="fa-solid fa-xmark"></i>
                 </button>
             </div>
-            <div id="modalBody" class="p-6 text-slate-700 text-sm space-y-4">
-                <!-- Dynamic content -->
-            </div>
+            <div id="modalBody" class="p-6 text-slate-700 text-sm space-y-4"></div>
             <div class="bg-slate-50 px-6 py-3.5 flex justify-end border-t border-slate-200">
-                <button onclick="closeCustomModal()" class="px-5 py-2.5 rounded-xl bg-royal-navy text-white font-bold text-sm hover:bg-royal-blue transition">
+                <button type="button" onclick="closeCustomModal()" data-i18n="modalCloseBtn" class="px-5 py-2.5 rounded-full bg-royal-navy text-white font-bold text-sm hover:bg-royal-blue transition cursor-pointer">
                     យល់ព្រម / បិទ
                 </button>
             </div>
         </div>
     </div>
 
-    <!-- ==================== JAVASCRIPT: BOAT RACING ANIMATION & INTERACTIVE LAND PLOTS ==================== -->
+    <!-- ==================== JAVASCRIPT: TRANSLATIONS + INTERACTIVE MASTER PLAN + BACKEND SYNC ==================== -->
     <script>
+        let currentLang = localStorage.getItem('skyworld_lang') || 'km';
+
+        const translations = {
+            km: {
+                pageTitle: 'គម្រោងដីឡូត៍ ស្កាយវើលដ៏ រេស៊ីដេន | ទេសភាពមាត់ទន្លេ & ប្លង់រឹងស្របច្បាប់',
+                brandTitle: 'ស្កាយវើលដ៏ រេស៊ីដេន',
+                brandSubtitle: 'គម្រោងអភិវឌ្ឍន៍ដីឡូត៍តំបន់សេដ្ឋកិច្ចពិសេស',
+                navHome: 'ទំព័រដើម', navProjects: 'គម្រោងដីឡូត៍', navPlan: 'ប្លង់ដី & តម្លៃ',
+                navGallery: 'រូបភាព & វីដេអូ', navLocation: 'ទីតាំងគម្រោង', navContact: 'ទំនាក់ទំនង',
+                navBookBtn: 'កក់ដីឥឡូវនេះ',
+                mobHome: '🏠 ទំព័រដើម', mobProjects: '🏘️ គម្រោងដីឡូត៍', mobPlan: '📐 ប្លង់ដីឡូត៍ តម្លៃ និងទំហំ',
+                mobGallery: '📸 រូបភាព និងវីដេអូគម្រោង', mobLocation: '📍 ទីតាំង Google Maps', mobContact: '📞 ព័ត៌មានទំនាក់ទំនង',
+                mobBookBtn: '📝 ស្នើសុំកក់ដីភ្លាមៗ',
+                videoBadge: 'វីដេអូទេសភាពគម្រោងពីលើអាកាស 🌾',
+                soundOn: 'មានសំឡេង', soundOff: 'សំឡេង',
+                heroBadge: '🇰🇭 បើកលក់គម្រោងថ្មី • មិនចាំបាច់ Login ចូលមើលបានភ្លាម',
+                heroTitleMain: 'គម្រោងដីឡូត៍', heroTitleGold: 'ស្កាយវើលដ៏ រេស៊ីដេន',
+                heroDesc: 'ទីតាំងមាសជាប់មាត់ទន្លេ និងផ្លូវរដ្ឋ ៣០ម៉ែត្រ ទេសភាពស្រស់ត្រកាល ហ៊ុមព័ទ្ធដោយហេដ្ឋារចនាសម្ព័ន្ធទំនើប ផ្លូវបេតុង ប្រព័ន្ធទឹកភ្លើងរដ្ឋ ១០០% និងកាត់ប្លង់រឹងជូនស្របច្បាប់។',
+                pillPrice: 'តម្លៃចាប់ពី', pillSize: 'ទំហំ', pillInstallment: 'បង់រំលស់', pillZero: '0% ការប្រាក់',
+                heroBtnPlan: 'មើលប្លង់ដីឡូត៍ & តម្លៃ', heroBtnBook: 'ស្នើសុំកក់ដីឥឡូវនេះ',
+                statTotalUnit: 'ឡូត៍', statTotalSub: 'ប្លង់មេស្តង់ដារអភិវឌ្ឍន៍',
+                statAvailUnit: 'ឡូត៍ទំនេរ', statAvailSub: 'អាចជ្រើសរើសកក់បានភ្លាម',
+                statRoad: '១៥ ម៉ែត្រ', statRoadSub: 'ផ្លូវបេតុងមេក្នុងគម្រោង',
+                statTitle: 'ប្លង់រឹង ១០០%', statTitleSub: 'ធានាសុវត្ថិភាពផ្លូវច្បាប់',
+                projTag: '🏠 គម្រោងអភិវឌ្ឍន៍របស់យើង', projTitle: 'ជម្រើសគម្រោងដីឡូត៍សក្តានុពលខ្ពស់',
+                projDesc: 'យើងផ្តល់ជូនដីឡូត៍ដែលមានការរៀបចំហេដ្ឋារចនាសម្ព័ន្ធរួចរាល់ ងាយស្រួលសម្រាប់សាងសង់លំនៅឋាន អាជីវកម្ម ឬទិញទុកវិនិយោគយកប្រាក់ចំណេញខ្ពស់។',
+                zoneABadge: 'គម្រោង A • ទេសភាពមាត់ទន្លេ', zoneAPop: 'ពេញនិយម',
+                zoneAName: 'ដីឡូត៍មាត់ទន្លេ & តំបន់សេដ្ឋកិច្ច',
+                zoneAF1: 'ជាប់សួនច្បារមាត់ទន្លេ ខ្យល់អាកាសបរិសុទ្ធ', zoneAF2: 'ផ្លូវបេតុងមុខដីទំហំ ១៥ម៉ែត្រ', zoneAF3: 'ស័ក្តិសមសម្រាប់វីឡាទោល ឬផ្ទះលំហែ',
+                viewZoneA: 'មើលឡូត៍ក្នុងតំបន់ A',
+                zoneBBadge: 'គម្រោង B • ជាប់ផ្លូវមេ 15m', zoneBPop: 'សម្រាប់អាជីវកម្ម',
+                zoneBName: 'ដីឡូត៍អាជីវកម្ម & ផ្ទះល្វែង',
+                zoneBF1: 'ជាប់ផ្លូវបេតុងធំ ១៥ម៉ែត្រ តភ្ជាប់ផ្លូវជាតិ', zoneBF2: 'ងាយស្រួលបើកហាង ផ្សារម៉ាត ឬសង់ផ្ទះជួល', zoneBF3: 'បង្គោលភ្លើងបំភ្លឺផ្លូវ និងប្រព័ន្ធលូរួចរាល់',
+                viewZoneB: 'មើលឡូត៍ក្នុងតំបន់ B',
+                zoneCBadge: 'គម្រោង C • លំនៅឋានស្តង់ដារ', zoneCPop: 'តម្លៃសមរម្យ',
+                zoneCName: 'ដីឡូត៍លំនៅឋានបង់រំលស់',
+                zoneCF1: 'ផ្លូវបេតុងក្នុងគម្រោងទំហំ ១០ម៉ែត្រ', zoneCF2: 'បង់មុនត្រឹម $1,500 រំលស់ $180/ខែ', zoneCF3: 'មានប្រជាជនរស់នៅកុះករជុំវិញគម្រោង',
+                viewZoneC: 'មើលឡូត៍ក្នុងតំបន់ C',
+                specialPrice: 'តម្លៃពិសេស៖',
+                planTag: '📐 ផែនទីប្លង់មេគម្រោង & តារាងតម្លៃ', planTitle: 'ប្លង់ដីឡូត៍ តម្លៃ និងស្ថានភាពជាក់ស្តែង',
+                planDesc: 'សូមចុចលើ <strong>លេខឡូត៍នីមួយៗ</strong> នៅលើប្លង់ខាងក្រោម ដើម្បីពិនិត្យមើល <strong>ទំហំដី តម្លៃលម្អិត ជម្រើសបង់ប្រាក់</strong> និងចុចកក់ដីភ្លាមៗ។',
+                filterLabel: 'តម្រង៖', filterAll: 'ទាំងអស់', filterAvail: '🟢 ទំនេរ (Available)', filterRes: '🟡 បានកក់ (Reserved)', filterSold: '🔴 លក់រួច (Sold)',
+                legAvail: 'ទំនេរ (អាចកក់បាន)', legRes: 'បានកក់ប្រាក់', legSold: 'លក់រួចរាល់',
+                statusAvailShort: 'ទំនេរ', statusResShort: 'បានកក់', statusSoldShort: 'លក់រួច',
+                riverBanner: 'មាត់ទន្លេធម្មជាតិ & សួនច្បារលំហែកាយមាត់ទន្លេ (Riverfront Park)', eastLabel: 'ទិសខាងកើត 🧭',
+                gridZoneATitle: 'តំបន់ A៖ ដីឡូត៍មាត់ទន្លេ (ទំហំ 10m × 20m = 200m²)',
+                road15Label: 'ផ្លូវបេតុងមេទំហំ ១៥ ម៉ែត្រ (តភ្ជាប់ទៅផ្លូវជាតិ)', road15Sub: 'ប្រព័ន្ធលូ & បង្គោលភ្លើងរដ្ឋ',
+                gridZoneBTitle: 'តំបន់ B៖ ដីឡូត៍អាជីវកម្មជាប់ផ្លូវមេ (ទំហំ 5m × 20m = 100m²)',
+                road10Label: 'ផ្លូវបេតុងក្នុងគម្រោងទំហំ ១០ ម៉ែត្រ', road10Sub: 'ផ្លូវភ្លោះងាយស្រួលចេញចូល',
+                gridZoneCTitle: 'តំបន់ C៖ ដីឡូត៍លំនៅឋាន (ទំហំ 5m × 20m = 100m²)',
+                detailHeader: 'ព័ត៌មានលម្អិតឡូត៍ដី', plotPrefix: 'ឡូត៍លេខ',
+                lblZone: 'ប្រភេទតំបន់៖', lblSize: 'ទំហំដី (ក្បាល×បណ្តោយ)៖', lblFacing: 'បែរមុខទៅទិស៖',
+                lblTitleType: 'ប្រភេទប្លង់៖', valTitleType: 'ប្លង់រឹងស្របច្បាប់ ១០០%',
+                lblTotalPrice: '💰 តម្លៃសរុប៖', lblMonthly: 'បង់រំលស់ប្រចាំខែ (0% ការប្រាក់)៖', perMonth: '/ ខែ',
+                badgeAvail: '🟢 ទំនេរ (អាចកក់បាន)', badgeRes: '🟡 បានកក់ប្រាក់', badgeSold: '🔴 លក់រួចរាល់',
+                btnBookPlot: 'ស្នើសុំកក់ឡូត៍ {id} ឥឡូវនេះ', btnWaitlistPlot: 'ចុះឈ្មោះបម្រុងសម្រាប់ឡូត៍ {id}', btnSoldPlot: 'ឡូត៍នេះត្រូវបានលក់រួចហើយ',
+                askTelegramBtn: 'សួរព័ត៌មានបន្ថែមតាម Telegram',
+                galTag: '📸 ទិដ្ឋភាពជាក់ស្តែង & វីដេអូ', galTitle: 'រូបភាព និងវីដេអូគម្រោង',
+                galTabAll: 'ទាំងអស់', galTabSite: 'ការដ្ឋានជាក់ស្តែង', galTabVideo: 'វីដេអូគម្រោង',
+                droneBadge: '🎬 វីដេអូ Drone 4K', droneTitle: 'ទិដ្ឋភាពពីលើអាកាសនៃគម្រោងដីឡូត៍ ស្កាយវើលដ៏',
+                droneDesc: 'បង្ហាញផ្លូវបេតុង ១៥ម៉ែត្រ ប្រព័ន្ធទឹកភ្លើង និងបរិយាកាសជុំវិញ', droneDuration: 'រយៈពេល 02:45',
+                galCatSite: 'ការដ្ឋានជាក់ស្តែង', galP1Title: 'ការចាក់ផ្លូវបេតុងមេទំហំ ១៥ម៉ែត្រ', galP1Desc: 'សម្រេចបាន ១០០% ព្រមទាំងដាក់ប្រព័ន្ធលូរំដោះទឹករួចរាល់',
+                galCatRiver: 'ទេសភាពមាត់ទន្លេ', galP2Title: 'សួនច្បារ និងទេសភាពធម្មជាតិ', galP2Desc: 'បរិយាកាសស្រស់ស្រាយ ល្អបំផុតសម្រាប់ការរស់នៅបែបធម្មជាតិ',
+                galCatInfra: 'ហេដ្ឋារចនាសម្ព័ន្ធ', galP3Title: 'បោះបង្គោលព្រំដី និងបណ្តាញទឹកភ្លើងរដ្ឋ', galP3Desc: 'ឡូត៍នីមួយៗមានបោះបង្គោលព្រំច្បាស់លាស់ និងអាចសាងសង់បានភ្លាម',
+                galCatModel: 'គំរូលំនៅឋាន', galP4Title: 'គំរូវីឡាទោល និងផ្ទះអាជីវកម្ម', galP4Desc: 'អតិថិជនអាចសាងសង់តាមម៉ូតដែលពេញចិត្តដោយសេរី',
+                locTag: '🗺️ ផែនទីទីតាំងគម្រោង & Google Maps', locTitle: 'ទីតាំងភូមិសាស្ត្រអំណោយផលខ្លាំង',
+                locDesc: 'ស្ថិតនៅតំបន់កំពុងអភិវឌ្ឍន៍ខ្លាំង ត្រឹមតែ ១៥នាទី ពីរាជធានីភ្នំពេញ ជិតស្ពានឆ្លងទន្លេ ផ្សារទំនើប សាលារៀន និងមន្ទីរពេទ្យ។',
+                locSubTitle: 'ចម្ងាយពីទីតាំងសំខាន់ៗជុំវិញគម្រោង',
+                lm1Title: 'ស្ពានមិត្តភាព & ផ្លូវជាតិលេខ ៦A', lm1Desc: 'ចម្ងាយត្រឹមតែ ៣.៥ គីឡូម៉ែត្រ (៥ នាទី)',
+                lm2Title: 'ផ្សារទំនើប និងមជ្ឈមណ្ឌលពាណិជ្ជកម្ម', lm2Desc: 'ចម្ងាយ ២ គីឡូម៉ែត្រ (៣ នាទី)',
+                lm3Title: 'សាលារៀនអន្តរជាតិ និងមន្ទីរពេទ្យបង្អែក', lm3Desc: 'ចម្ងាយ ១.៨ គីឡូម៉ែត្រ (៣ នាទី)',
+                lm4Title: 'មាត់ទន្លេចតុមុខ & ព្រះបរមរាជវាំង', lm4Desc: 'ធ្វើដំណើរតាមផ្លូវមាត់ទន្លេត្រឹម ១៥ នាទី',
+                openMapsBtn: 'បើកនាំផ្លូវក្នុង Google Maps',
+                mapPinTitle: '📍 គម្រោងដីឡូត៍ ស្កាយវើលដ៏ រេស៊ីដេន (Phnom Penh Riverside Zone)',
+                mapPinDesc: 'មានរថយន្តក្រុមហ៊ុនជូនភ្ញៀវទៅមើលដីផ្ទាល់ដោយឥតគិតថ្លៃរៀងរាល់ថ្ងៃ!',
+                formBadge: '📝 មិនចាំបាច់ Login • កក់ទុកមុនបានភ្លាម', formTitle: 'បែបបទស្នើសុំកក់ដីឡូត៍ ឬណាត់មើលដីផ្ទាល់',
+                formDesc: 'សូមបំពេញព័ត៌មានខាងក្រោម ក្រុមការងារផ្នែកលក់របស់យើងនឹងទាក់ទងបញ្ជាក់ជូនលោកអ្នកភ្លាមៗ។',
+                lblFullName: 'ឈ្មោះពេញរបស់លោកអ្នក', phName: 'ឧ. សុខ ចាន់ដារ៉ា',
+                lblPhone: 'លេខទូរស័ព្ទ / Telegram', phPhone: 'ឧ. 012 345 678',
+                lblSelectPlot: 'ជ្រើសរើសលេខឡូត៍ដី', lblPayMethod: 'ជម្រើសការទូទាត់ប្រាក់',
+                payOpt1: 'បង់រំលស់គ្មានការប្រាក់ 0% (រយៈពេល 36 ខែ)',
+                payOpt2: 'បង់ផ្តាច់ 100% (បញ្ចុះតម្លៃពិសេស $1,000)',
+                payOpt3: 'កក់ប្រាក់បិទឡូត៍ទុកមុន ($500)',
+                lblVisitDate: 'ថ្ងៃណាត់ជួបមើលដីផ្ទាល់', lblPurpose: 'គោលបំណងស្នើសុំ',
+                purpOpt1: 'ស្នើសុំកក់ឡូត៍ដីទុកមុន', purpOpt2: 'ណាត់ជួបទៅមើលទីតាំងដីផ្ទាល់', purpOpt3: 'ស្នើសុំតារាងបង់រំលស់លម្អិត',
+                lblNotes: 'សំណូមពរ ឬកំណត់ចំណាំបន្ថែម', phNotes: 'ឧ. ចង់ទិញ ២ឡូត៍ជាប់គ្នា ឬត្រូវការរថយន្តទទួលទៅមើលដី...',
+                submitBtn: 'បញ្ជូនសំណើកក់ដីឥឡូវនេះ',
+                contactTag: '📞 ព័ត៌មានទំនាក់ទំនងក្រុមហ៊ុន', companyTitle: 'ក្រុមហ៊ុន អភិវឌ្ឍន៍ដីឡូត៍ ស្កាយវើលដ៏',
+                contactIntro: 'យើងខ្ញុំរីករាយស្វាគមន៍ និងផ្តល់ប្រឹក្សាយោបល់ជូនអតិថិជនដោយឥតគិតថ្លៃ រៀងរាល់ថ្ងៃច័ន្ទ ដល់ថ្ងៃអាទិត្យ។',
+                hotlineLabel: 'លេខទូរស័ព្ទប្រឹក្សាផ្នែកលក់ (24/7)', hotlineSub: 'មានប្រើប្រាស់ Telegram & WhatsApp គ្រប់ខ្សែ',
+                tgLabel: 'ឆាតសួរព័ត៌មានរហ័សតាម Telegram', tgChatBtn: 'ចុចផ្ញើសារ Telegram ភ្លាម',
+                addrLabel: 'អាសយដ្ឋានការិយាល័យកណ្តាល', addrVal: 'អគារលេខ ១៦៨ មហាវិថីព្រះនរោត្តម សង្កាត់ទន្លេបាសាក់ ខណ្ឌចំការមន រាជធានីភ្នំពេញ។',
+                hoursLabel: 'ម៉ោងធ្វើការ', hoursVal: 'ថ្ងៃច័ន្ទ - ថ្ងៃអាទិត្យ៖ ម៉ោង ៧:៣០ ព្រឹក ដល់ ៥:០០ ល្ងាច',
+                footerCopy: '© 2026 <strong>គម្រោងដីឡូត៍ ស្កាយវើលដ៏ រេស៊ីដេន</strong>. រក្សាសិទ្ធិគ្រប់យ៉ាង។',
+                footerPlan: 'ប្លង់ដីឡូត៍', footerLoc: 'ទីតាំង', footerBook: 'កក់ដី',
+                floatCall: 'តេសួរព័ត៌មាន', floatBook: 'កក់ដីឥឡូវនេះ',
+                modalCloseBtn: 'យល់ព្រម / បិទ',
+                zoneNameMap: { A: 'តំបន់ A (មាត់ទន្លេ)', B: 'តំបន់ B (ជាប់ផ្លូវមេ 15m)', C: 'តំបន់ C (លំនៅឋាន)' }
+            },
+            en: {
+                pageTitle: 'Skyworld Residence Land Project | Riverside View & Hard Title',
+                brandTitle: 'Skyworld Residence',
+                brandSubtitle: 'Special Economic Zone Land Development',
+                navHome: 'Home', navProjects: 'Projects', navPlan: 'Master Plan & Price',
+                navGallery: 'Gallery & Video', navLocation: 'Location', navContact: 'Contact',
+                navBookBtn: 'Book Now',
+                mobHome: '🏠 Home', mobProjects: '🏘️ Land Projects', mobPlan: '📐 Master Plan, Price & Size',
+                mobGallery: '📸 Photos & Videos', mobLocation: '📍 Google Maps Location', mobContact: '📞 Contact Information',
+                mobBookBtn: '📝 Book a Plot Now',
+                videoBadge: 'Aerial Project Scenery Video 🌾',
+                soundOn: 'Sound On', soundOff: 'Muted',
+                heroBadge: '🇰🇭 New Phase Open • No Login Required',
+                heroTitleMain: 'Land Project', heroTitleGold: 'Skyworld Residence',
+                heroDesc: 'Prime riverside location along a 30m state road with scenic views, modern concrete roads, 100% state water & electricity, and legal hard titles.',
+                pillPrice: 'Starting from', pillSize: 'Sizes', pillInstallment: 'Installment', pillZero: '0% Interest',
+                heroBtnPlan: 'View Master Plan & Prices', heroBtnBook: 'Request Land Booking',
+                statTotalUnit: 'Plots', statTotalSub: 'Standard Master Development',
+                statAvailUnit: 'Available', statAvailSub: 'Ready to reserve immediately',
+                statRoad: '15 Meters', statRoadSub: 'Main Concrete Road',
+                statTitle: '100% Hard Title', statTitleSub: 'Full Legal Ownership Guarantee',
+                projTag: '🏠 Our Development Zones', projTitle: 'High-Potential Land Plot Selections',
+                projDesc: 'Fully developed infrastructure ready for residential homes, commercial shophouses, or high-return land investment.',
+                zoneABadge: 'Zone A • Riverside View', zoneAPop: 'Popular',
+                zoneAName: 'Riverfront & Economic Zone Plots',
+                zoneAF1: 'Adjacent to riverside park with fresh breeze', zoneAF2: '15-meter concrete road frontage', zoneAF3: 'Ideal for private villas or vacation homes',
+                viewZoneA: 'View Zone A Plots',
+                zoneBBadge: 'Zone B • 15m Main Road', zoneBPop: 'Commercial',
+                zoneBName: 'Commercial & Shophouse Plots',
+                zoneBF1: 'Along 15m concrete road connecting to highway', zoneBF2: 'Ideal for shops, minimarts, or rental units', zoneBF3: 'Street lighting and drainage completed',
+                viewZoneB: 'View Zone B Plots',
+                zoneCBadge: 'Zone C • Standard Residential', zoneCPop: 'Best Value',
+                zoneCName: 'Installment Residential Plots',
+                zoneCF1: '10-meter internal concrete roads', zoneCF2: 'Down payment from $1,500, $180/month', zoneCF3: 'Surrounded by growing residential community',
+                viewZoneC: 'View Zone C Plots',
+                specialPrice: 'Special Price:',
+                planTag: '📐 Project Master Plan & Price List', planTitle: 'Interactive Plot Map, Pricing & Live Status',
+                planDesc: 'Click on <strong>any plot number</strong> on the map below to inspect <strong>dimensions, pricing, payment terms</strong>, and reserve instantly.',
+                filterLabel: 'Filter:', filterAll: 'All', filterAvail: '🟢 Available', filterRes: '🟡 Reserved', filterSold: '🔴 Sold',
+                legAvail: 'Available to Book', legRes: 'Reserved', legSold: 'Sold Out',
+                statusAvailShort: 'Avail', statusResShort: 'Reserved', statusSoldShort: 'Sold',
+                riverBanner: 'Natural Riverfront & Riverside Park', eastLabel: 'East Direction 🧭',
+                gridZoneATitle: 'Zone A: Riverfront Plots (10m × 20m = 200m²)',
+                road15Label: '15-Meter Main Concrete Road (Connected to National Highway)', road15Sub: 'Drainage & State Power',
+                gridZoneBTitle: 'Zone B: Commercial Main Road Plots (5m × 20m = 100m²)',
+                road10Label: '10-Meter Internal Concrete Road', road10Sub: 'Wide Twin-Lane Access',
+                gridZoneCTitle: 'Zone C: Residential Plots (5m × 20m = 100m²)',
+                detailHeader: 'Selected Plot Details', plotPrefix: 'Plot',
+                lblZone: 'Zone:', lblSize: 'Dimensions:', lblFacing: 'Facing:',
+                lblTitleType: 'Land Title:', valTitleType: '100% Legal Hard Title',
+                lblTotalPrice: '💰 Total Price:', lblMonthly: 'Monthly Installment (0% Interest):', perMonth: '/ mo',
+                badgeAvail: '🟢 Available', badgeRes: '🟡 Reserved', badgeSold: '🔴 Sold Out',
+                btnBookPlot: 'Book Plot {id} Now', btnWaitlistPlot: 'Join Waitlist for Plot {id}', btnSoldPlot: 'This Plot Is Sold Out',
+                askTelegramBtn: 'Ask Details on Telegram',
+                galTag: '📸 Real Site Progress & Video', galTitle: 'Project Photos & Videos',
+                galTabAll: 'All Media', galTabSite: 'Site Progress', galTabVideo: 'Project Videos',
+                droneBadge: '🎬 4K Drone Video', droneTitle: 'Aerial View of Skyworld Residence Land Project',
+                droneDesc: 'Showcasing 15m concrete roads, utilities, and surrounding environment', droneDuration: 'Duration 02:45',
+                galCatSite: 'Site Progress', galP1Title: '15-Meter Main Concrete Road Construction', galP1Desc: '100% completed with full underground drainage system',
+                galCatRiver: 'Riverfront View', galP2Title: 'Riverside Park & Natural Scenery', galP2Desc: 'Refreshing atmosphere ideal for peaceful living',
+                galCatInfra: 'Infrastructure', galP3Title: 'Boundary Markers & State Utilities', galP3Desc: 'Every plot is clearly demarcated and ready for immediate construction',
+                galCatModel: 'Home Concepts', galP4Title: 'Detached Villa & Shophouse Concepts', galP4Desc: 'Build freely according to your preferred architectural design',
+                locTag: '🗺️ Project Location & Google Maps', locTitle: 'Prime Strategic Location',
+                locDesc: 'Located in a rapidly growing corridor just 15 minutes from Phnom Penh, near river bridges, malls, schools, and hospitals.',
+                locSubTitle: 'Distances to Key Landmarks',
+                lm1Title: 'Friendship Bridge & National Road 6A', lm1Desc: 'Only 3.5 km away (5 mins drive)',
+                lm2Title: 'Shopping Malls & Commercial Hubs', lm2Desc: '2 km away (3 mins drive)',
+                lm3Title: 'International Schools & Referral Hospital', lm3Desc: '1.8 km away (3 mins drive)',
+                lm4Title: 'Chaktomuk Riverside & Royal Palace', lm4Desc: '15 minutes via scenic riverside road',
+                openMapsBtn: 'Open Directions in Google Maps',
+                mapPinTitle: '📍 Skyworld Residence Land Project (Phnom Penh Riverside Zone)',
+                mapPinDesc: 'Free daily company shuttle service for on-site land visits!',
+                formBadge: '📝 No Login Required • Instant Reservation', formTitle: 'Land Booking & Site Visit Request Form',
+                formDesc: 'Complete the form below and our sales consultants will contact you promptly to confirm.',
+                lblFullName: 'Your Full Name', phName: 'e.g. Sok Chandara',
+                lblPhone: 'Phone Number / Telegram', phPhone: 'e.g. 012 345 678',
+                lblSelectPlot: 'Select Plot Number', lblPayMethod: 'Payment Option',
+                payOpt1: '0% Interest Installment (36 Months)',
+                payOpt2: '100% Full Payment ($1,000 Special Discount)',
+                payOpt3: 'Plot Hold Deposit ($500)',
+                lblVisitDate: 'Preferred Site Visit Date', lblPurpose: 'Request Purpose',
+                purpOpt1: 'Reserve Land Plot in Advance', purpOpt2: 'Schedule On-Site Land Visit', purpOpt3: 'Request Detailed Installment Schedule',
+                lblNotes: 'Additional Requests or Notes', phNotes: 'e.g. Looking for 2 adjacent plots or need shuttle pickup...',
+                submitBtn: 'Submit Booking Request Now',
+                contactTag: '📞 Company Contact Information', companyTitle: 'Skyworld Land Development Co., Ltd.',
+                contactIntro: 'We welcome your inquiries and provide free consultation every Monday through Sunday.',
+                hotlineLabel: 'Sales Consultation Hotline (24/7)', hotlineSub: 'Available on Telegram & WhatsApp',
+                tgLabel: 'Quick Chat via Telegram', tgChatBtn: 'Message on Telegram Now',
+                addrLabel: 'Head Office Address', addrVal: 'Building 168, Preah Norodom Blvd, Sangkat Tonle Bassac, Khan Chamkarmon, Phnom Penh.',
+                hoursLabel: 'Working Hours', hoursVal: 'Monday - Sunday: 7:30 AM – 5:00 PM',
+                footerCopy: '© 2026 <strong>Skyworld Residence Land Project</strong>. All rights reserved.',
+                footerPlan: 'Master Plan', footerLoc: 'Location', footerBook: 'Book Now',
+                floatCall: 'Call Sales', floatBook: 'Book Now',
+                modalCloseBtn: 'OK / Close',
+                zoneNameMap: { A: 'Zone A (Riverfront)', B: 'Zone B (15m Main Road)', C: 'Zone C (Residential)' }
+            },
+            zh: {
+                pageTitle: '天际豪庭花园土地项目 | 河畔景观与合法硬卡产权',
+                brandTitle: '天际豪庭花园',
+                brandSubtitle: '经济特区土地开发项目',
+                navHome: '首页', navProjects: '土地项目', navPlan: '规划图与价格',
+                navGallery: '实景与视频', navLocation: '项目位置', navContact: '联系我们',
+                navBookBtn: '立即预订',
+                mobHome: '🏠 首页', mobProjects: '🏘️ 土地项目', mobPlan: '📐 规划图、价格与面积',
+                mobGallery: '📸 项目图片与视频', mobLocation: '📍 Google 地图位置', mobContact: '📞 联系方式',
+                mobBookBtn: '📝 立即申请预订',
+                videoBadge: '项目航拍风光视频 🌾',
+                soundOn: '已开声音', soundOff: '声音',
+                heroBadge: '🇰🇭 新期热销 • 无需登录即可在线选地',
+                heroTitleMain: '精品土地项目', heroTitleGold: '天际豪庭花园',
+                heroDesc: '黄金河畔地段，紧邻30米主干道，风景秀丽，配备硬化混凝土道路、100%市政水电，办理合法硬卡地契。',
+                pillPrice: '起售价', pillSize: '面积规格', pillInstallment: '分期付款', pillZero: '0% 利息',
+                heroBtnPlan: '查看规划图与价格', heroBtnBook: '立即申请预订',
+                statTotalUnit: '块土地', statTotalSub: '标准化总体规划',
+                statAvailUnit: '块可售', statAvailSub: '可立即选择预订',
+                statRoad: '15 米宽', statRoadSub: '项目主干混凝土大道',
+                statTitle: '100% 硬卡地契', statTitleSub: '合法产权全面保障',
+                projTag: '🏠 我们的开发分区', projTitle: '高潜力土地地块选择',
+                projDesc: '基础设施全面竣工，适合建造私人住宅、商业商铺或长期土地投资增值。',
+                zoneABadge: 'A区 • 一线河景', zoneAPop: '热门推荐',
+                zoneAName: '河畔别墅与经济特区地块',
+                zoneAF1: '紧邻河畔休闲公园，空气清新', zoneAF2: '门前15米宽混凝土大道', zoneAF3: '适合建造独栋别墅或度假屋',
+                viewZoneA: '查看 A区 地块',
+                zoneBBadge: 'B区 • 15米主干道', zoneBPop: '商业旺铺',
+                zoneBName: '商业街与排屋地块',
+                zoneBF1: '紧邻15米主干道，直通国道', zoneBF2: '适合开设商铺、超市或出租公寓', zoneBF3: '路灯照明及排水系统已完工',
+                viewZoneB: '查看 B区 地块',
+                zoneCBadge: 'C区 • 品质住宅', zoneCPop: '超高性价比',
+                zoneCName: '免息分期住宅地块',
+                zoneCF1: '区内10米宽混凝土道路', zoneCF2: '首付仅 $1,500 起，月供 $180', zoneCF3: '周边成熟社区，居住氛围浓厚',
+                viewZoneC: '查看 C区 地块',
+                specialPrice: '特惠价格：',
+                planTag: '📐 项目总规划图与价格表', planTitle: '互动地块平面图、价格与实时状态',
+                planDesc: '点击下方平面图中的<strong>任意地块编号</strong>，即可查看<strong>面积尺寸、详细价格、付款方案</strong>并在线预订。',
+                filterLabel: '状态筛选：', filterAll: '全部', filterAvail: '🟢 可售 (Available)', filterRes: '🟡 已预订 (Reserved)', filterSold: '🔴 已售出 (Sold)',
+                legAvail: '可售（可立即预订）', legRes: '已付定金预订', legSold: '已售出',
+                statusAvailShort: '可售', statusResShort: '已预订', statusSoldShort: '已售',
+                riverBanner: '天然河岸景观与河畔公园 (Riverfront Park)', eastLabel: '朝东 🧭',
+                gridZoneATitle: 'A区：一线河畔地块 (面积 10m × 20m = 200m²)',
+                road15Label: '15米主干混凝土大道（连接国道）', road15Sub: '地下排水与市政供电',
+                gridZoneBTitle: 'B区：15米主干道商业地块 (面积 5m × 20m = 100m²)',
+                road10Label: '10米区内混凝土道路', road10Sub: '双车道出入便捷',
+                gridZoneCTitle: 'C区：品质住宅地块 (面积 5m × 20m = 100m²)',
+                detailHeader: '地块详细信息', plotPrefix: '地块编号',
+                lblZone: '所属分区：', lblSize: '地块面积 (宽×深)：', lblFacing: '朝向：',
+                lblTitleType: '产权类型：', valTitleType: '100% 合法硬卡地契',
+                lblTotalPrice: '💰 土地总价：', lblMonthly: '分期月供 (0% 利息)：', perMonth: '/ 月',
+                badgeAvail: '🟢 可售（可预订）', badgeRes: '🟡 已预订', badgeSold: '🔴 已售出',
+                btnBookPlot: '立即预订 {id} 号地块', btnWaitlistPlot: '登记 {id} 号地块候补', btnSoldPlot: '该地块已售出',
+                askTelegramBtn: '通过 Telegram 咨询详情',
+                galTag: '📸 工程实景与航拍视频', galTitle: '项目实景图片与视频',
+                galTabAll: '全部展示', galTabSite: '施工实景', galTabVideo: '项目视频',
+                droneBadge: '🎬 4K 无人机航拍', droneTitle: '天际豪庭花园土地项目高空俯瞰',
+                droneDesc: '实景展示15米混凝土道路、水电设施及周边生态环境', droneDuration: '时长 02:45',
+                galCatSite: '施工实景', galP1Title: '15米主干混凝土道路施工', galP1Desc: '100% 铺设完成，地下排水系统全面贯通',
+                galCatRiver: '河畔景观', galP2Title: '河畔公园与自然风光', galP2Desc: '环境优美宜人，打造生态宜居生活圈',
+                galCatInfra: '基础设施', galP3Title: '界桩测绘与市政水电网', galP3Desc: '每块土地界线清晰，购买后即可动工建设',
+                galCatModel: '住宅概念', galP4Title: '独栋别墅与商铺建筑参考', galP4Desc: '客户可根据个人喜好自由设计建造',
+                locTag: '🗺️ 项目区位与 Google 地图', locTitle: '优越的黄金地理位置',
+                locDesc: '地处高速发展核心区，距离金边市中心仅15分钟车程，紧邻跨河大桥、购物中心、学校与医院。',
+                locSubTitle: '周边主要地标距离',
+                lm1Title: '友谊大桥与 6A 号国道', lm1Desc: '仅距 3.5 公里（车程 5 分钟）',
+                lm2Title: '大型购物中心与商业广场', lm2Desc: '距离 2 公里（车程 3 分钟）',
+                lm3Title: '国际学校与综合医院', lm3Desc: '距离 1.8 公里（车程 3 分钟）',
+                lm4Title: '四臂湾河畔与金边皇宫', lm4Desc: '沿河畔大道行驶仅需 15 分钟',
+                openMapsBtn: '在 Google 地图中打开导航',
+                mapPinTitle: '📍 天际豪庭花园土地项目 (Phnom Penh Riverside Zone)',
+                mapPinDesc: '公司每日提供免费专车接送客户实地看地！',
+                formBadge: '📝 无需登录 • 快速在线锁地', formTitle: '土地预订与预约看地申请表',
+                formDesc: '请填写以下信息，我们的专业销售顾问将立即与您联系确认。',
+                lblFullName: '您的真实姓名', phName: '例如：王先生 / 张女士',
+                lblPhone: '联系电话 / Telegram', phPhone: '例如：012 345 678',
+                lblSelectPlot: '选择地块编号', lblPayMethod: '付款方式选择',
+                payOpt1: '0% 利息分期付款（36个月）',
+                payOpt2: '100% 全款付清（立减 $1,000 特惠）',
+                payOpt3: '支付定金锁定地块（$500）',
+                lblVisitDate: '预约实地看地日期', lblPurpose: '申请目的',
+                purpOpt1: '提前预订锁定地块', purpOpt2: '预约专车实地考察看地', purpOpt3: '索取详细分期付款计划表',
+                lblNotes: '其他需求或备注说明', phNotes: '例如：希望购买两块相邻地块，或需要专车接送...',
+                submitBtn: '立即提交预订申请',
+                contactTag: '📞 公司官方联系方式', companyTitle: '天际豪庭土地开发有限公司',
+                contactIntro: '竭诚欢迎您的垂询，周一至周日全天候为您提供免费置业咨询服务。',
+                hotlineLabel: '24/7 销售咨询热线', hotlineSub: '支持 Telegram 与 WhatsApp 在线沟通',
+                tgLabel: 'Telegram 快速在线客服', tgChatBtn: '立即发送 Telegram 消息',
+                addrLabel: '总部办公地址', addrVal: '金边市桑园区百色河分区诺罗敦大道 168 号大厦',
+                hoursLabel: '营业时间', hoursVal: '周一至周日：上午 7:30 – 下午 5:00',
+                footerCopy: '© 2026 <strong>天际豪庭花园土地项目</strong>. 版权所有。',
+                footerPlan: '规划图', footerLoc: '项目位置', footerBook: '立即预订',
+                floatCall: '致电咨询', floatBook: '立即预订',
+                modalCloseBtn: '确认 / 关闭',
+                zoneNameMap: { A: 'A区 (一线河畔)', B: 'B区 (15米主干道)', C: 'C区 (品质住宅)' }
+            }
+        };
+
+        function t(key) {
+            return (translations[currentLang] && translations[currentLang][key]) || translations.km[key] || key;
+        }
+
+        function setLanguage(lang) {
+            if (!translations[lang]) return;
+            currentLang = lang;
+            localStorage.setItem('skyworld_lang', lang);
+            document.documentElement.lang = lang;
+            document.title = t('pageTitle');
+
+            document.querySelectorAll('.lang-pill').forEach(btn => {
+                btn.classList.toggle('active', btn.dataset.lang === lang);
+            });
+
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.dataset.i18n;
+                const val = t(key);
+                if (['planDesc', 'footerCopy'].includes(key)) {
+                    el.innerHTML = val;
+                } else {
+                    el.textContent = val;
+                }
+            });
+
+            const nameInp = document.getElementById('guestName');
+            const phoneInp = document.getElementById('guestPhone');
+            const noteInp = document.getElementById('guestNotes');
+            if (nameInp) nameInp.placeholder = t('phName');
+            if (phoneInp) phoneInp.placeholder = t('phPhone');
+            if (noteInp) noteInp.placeholder = t('phNotes');
+
+            const hv = document.getElementById('heroVideo');
+            const muteBtn = document.getElementById('toggleVideoMute');
+            if (hv && muteBtn) {
+                muteBtn.innerHTML = hv.muted
+                    ? `<i class="fa-solid fa-volume-xmark"></i> <span>${t('soundOff')}</span>`
+                    : `<i class="fa-solid fa-volume-high"></i> <span>${t('soundOn')}</span>`;
+            }
+
+            renderMasterPlan();
+            if (selectedPlot) inspectPlot(selectedPlot.id);
+        }
+
         /* =========================================================================
-           1. HERO BACKGROUND VIDEO CONTROLS (video_1.mp4)
+           1. HERO BACKGROUND VIDEO CONTROLS
            ========================================================================= */
         const heroVideo = document.getElementById('heroVideo');
         const toggleVideoMuteBtn = document.getElementById('toggleVideoMute');
@@ -903,8 +1252,8 @@
             toggleVideoMuteBtn.addEventListener('click', () => {
                 heroVideo.muted = !heroVideo.muted;
                 toggleVideoMuteBtn.innerHTML = heroVideo.muted
-                    ? '<i class="fa-solid fa-volume-xmark"></i> សំឡេង'
-                    : '<i class="fa-solid fa-volume-high"></i> មានសំឡេង';
+                    ? `<i class="fa-solid fa-volume-xmark"></i> <span>${t('soundOff')}</span>`
+                    : `<i class="fa-solid fa-volume-high"></i> <span>${t('soundOn')}</span>`;
             });
         }
 
@@ -912,7 +1261,6 @@
            2. LAND PLOTS DATA & INTERACTIVE MASTER PLAN LOGIC
            ========================================================================= */
         let landPlots = [
-            // Zone A: 12 Riverfront Plots (10m x 20m = 200m²)
             { id: 'A01', zone: 'A', zoneLabel: 'តំបន់ A (មាត់ទន្លេ)', size: '10m × 20m (200 m²)', price: 19500, monthly: 325, facing: 'ទិសខាងកើត (មាត់ទន្លេ)', status: 'available' },
             { id: 'A02', zone: 'A', zoneLabel: 'តំបន់ A (មាត់ទន្លេ)', size: '10m × 20m (200 m²)', price: 19500, monthly: 325, facing: 'ទិសខាងកើត (មាត់ទន្លេ)', status: 'available' },
             { id: 'A03', zone: 'A', zoneLabel: 'តំបន់ A (មាត់ទន្លេ)', size: '10m × 20m (200 m²)', price: 19000, monthly: 316, facing: 'ទិសខាងកើត (មាត់ទន្លេ)', status: 'reserved' },
@@ -926,7 +1274,6 @@
             { id: 'A11', zone: 'A', zoneLabel: 'តំបន់ A (មាត់ទន្លេ)', size: '10m × 20m (200 m²)', price: 19000, monthly: 316, facing: 'ទិសខាងកើត (មាត់ទន្លេ)', status: 'available' },
             { id: 'A12', zone: 'A', zoneLabel: 'តំបន់ A (មាត់ទន្លេ)', size: '10m × 20m (200 m²)', price: 22000, monthly: 366, facing: 'ឡូត៍កែងពិសេសមាត់ទន្លេ', status: 'available' },
 
-            // Zone B: 12 Commercial Main Road Plots (5m x 20m = 100m²)
             { id: 'B01', zone: 'B', zoneLabel: 'តំបន់ B (ជាប់ផ្លូវមេ 15m)', size: '5m × 20m (100 m²)', price: 13800, monthly: 230, facing: 'ទិសខាងជើង (ផ្លូវ 15m)', status: 'sold' },
             { id: 'B02', zone: 'B', zoneLabel: 'តំបន់ B (ជាប់ផ្លូវមេ 15m)', size: '5m × 20m (100 m²)', price: 12800, monthly: 213, facing: 'ទិសខាងជើង (ផ្លូវ 15m)', status: 'available' },
             { id: 'B03', zone: 'B', zoneLabel: 'តំបន់ B (ជាប់ផ្លូវមេ 15m)', size: '5m × 20m (100 m²)', price: 12800, monthly: 213, facing: 'ទិសខាងជើង (ផ្លូវ 15m)', status: 'available' },
@@ -940,7 +1287,6 @@
             { id: 'B11', zone: 'B', zoneLabel: 'តំបន់ B (ជាប់ផ្លូវមេ 15m)', size: '5m × 20m (100 m²)', price: 12800, monthly: 213, facing: 'ទិសខាងត្បូង (ផ្លូវ 10m)', status: 'reserved' },
             { id: 'B12', zone: 'B', zoneLabel: 'តំបន់ B (ជាប់ផ្លូវមេ 15m)', size: '5m × 20m (100 m²)', price: 13500, monthly: 225, facing: 'ឡូត៍កែងផ្លូវ 10m', status: 'available' },
 
-            // Zone C: 12 Residential Plots (5m x 20m = 100m²)
             { id: 'C01', zone: 'C', zoneLabel: 'តំបន់ C (លំនៅឋាន)', size: '5m × 20m (100 m²)', price: 10800, monthly: 180, facing: 'ឡូត៍កែងផ្លូវ 10m', status: 'available' },
             { id: 'C02', zone: 'C', zoneLabel: 'តំបន់ C (លំនៅឋាន)', size: '5m × 20m (100 m²)', price: 9800, monthly: 163, facing: 'ទិសខាងជើង (ផ្លូវ 10m)', status: 'available' },
             { id: 'C03', zone: 'C', zoneLabel: 'តំបន់ C (លំនៅឋាន)', size: '5m × 20m (100 m²)', price: 9800, monthly: 163, facing: 'ទិសខាងជើង (ផ្លូវ 10m)', status: 'available' },
@@ -972,19 +1318,19 @@
                     let statusText = '';
                     if (plot.status === 'available') {
                         statusClasses = 'bg-emerald-50 border-emerald-500 text-emerald-950 hover:bg-emerald-100 plot-available';
-                        statusText = 'ទំនេរ';
+                        statusText = t('statusAvailShort');
                     } else if (plot.status === 'reserved') {
                         statusClasses = 'bg-amber-50 border-amber-400 text-amber-950 hover:bg-amber-100';
-                        statusText = 'បានកក់';
+                        statusText = t('statusResShort');
                     } else {
                         statusClasses = 'bg-rose-50 border-rose-400 text-rose-950 opacity-85';
-                        statusText = 'លក់រួច';
+                        statusText = t('statusSoldShort');
                     }
 
                     const btn = document.createElement('button');
                     btn.type = 'button';
                     btn.onclick = () => inspectPlot(plot.id);
-                    btn.className = `p-2.5 rounded-xl border-2 text-center transition flex flex-col items-center justify-center relative ${statusClasses} ${isDimmed ? 'opacity-25 scale-95' : ''} ${isSelected ? 'ring-4 ring-royal-navy scale-[1.03] z-10' : ''}`;
+                    btn.className = `p-2.5 rounded-xl border-2 text-center transition flex flex-col items-center justify-center relative cursor-pointer ${statusClasses} ${isDimmed ? 'opacity-25 scale-95' : ''} ${isSelected ? 'ring-4 ring-royal-navy scale-[1.03] z-10' : ''}`;
 
                     btn.innerHTML = `
                         <span class="text-xs font-extrabold tracking-tight">${plot.id}</span>
@@ -1004,14 +1350,14 @@
 
         function updateSummaryStats() {
             const avail = landPlots.filter(p => p.status === 'available').length;
-            document.getElementById('stat-available-count').textContent = `${avail} ឡូត៍ទំនេរ`;
+            document.getElementById('stat-available-count').textContent = `${avail} ${t('statAvailUnit')}`;
             if (typeof updateAuto === 'function') updateAuto();
         }
 
         function setPlotFilter(status) {
             activeFilter = status;
             document.querySelectorAll('.filter-btn').forEach(b => {
-                b.classList.remove('ring-2', 'ring-royal-gold', 'bg-royal-navy', 'text-white');
+                b.classList.remove('ring-2', 'ring-royal-gold');
             });
             const activeBtn = document.getElementById(`filter-${status}`);
             if (activeBtn) {
@@ -1032,34 +1378,35 @@
             if (!plot) return;
             selectedPlot = plot;
 
-            document.getElementById('detail-plot-title').textContent = `ឡូត៍លេខ ${plot.id}`;
-            document.getElementById('detail-plot-zone').textContent = plot.zoneLabel;
+            const zMap = t('zoneNameMap');
+            document.getElementById('detail-plot-title').textContent = `${t('plotPrefix')} ${plot.id}`;
+            document.getElementById('detail-plot-zone').textContent = (zMap && zMap[plot.zone]) ? zMap[plot.zone] : plot.zoneLabel;
             document.getElementById('detail-plot-size').textContent = plot.size;
             document.getElementById('detail-plot-facing').textContent = plot.facing;
             document.getElementById('detail-plot-price').textContent = `$${plot.price.toLocaleString()}`;
-            document.getElementById('detail-plot-installment').textContent = `$${plot.monthly} / ខែ`;
+            document.getElementById('detail-plot-installment').textContent = `$${plot.monthly} ${t('perMonth')}`;
 
             const badge = document.getElementById('detail-plot-badge');
             const bookBtn = document.getElementById('detail-book-btn');
 
             if (plot.status === 'available') {
                 badge.className = 'px-3.5 py-1.5 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800';
-                badge.textContent = '🟢 ទំនេរ (អាចកក់បាន)';
+                badge.textContent = t('badgeAvail');
                 bookBtn.disabled = false;
-                bookBtn.className = 'w-full py-3.5 rounded-xl bg-gradient-to-r from-royal-gold to-amber-500 text-royal-navy font-bold text-sm sm:text-base shadow-md hover:brightness-105 transition flex items-center justify-center gap-2';
-                bookBtn.innerHTML = `<i class="fa-solid fa-file-signature"></i><span>ស្នើសុំកក់ឡូត៍ ${plot.id} ឥឡូវនេះ</span>`;
+                bookBtn.className = 'w-full py-3.5 rounded-full btn-gold text-sm sm:text-base flex items-center justify-center gap-2 cursor-pointer';
+                bookBtn.innerHTML = `<i class="fa-solid fa-file-signature"></i><span>${t('btnBookPlot').replace('{id}', plot.id)}</span>`;
             } else if (plot.status === 'reserved') {
                 badge.className = 'px-3.5 py-1.5 rounded-full text-xs font-bold bg-amber-100 text-amber-800';
-                badge.textContent = '🟡 បានកក់ប្រាក់';
+                badge.textContent = t('badgeRes');
                 bookBtn.disabled = false;
-                bookBtn.className = 'w-full py-3.5 rounded-xl bg-amber-500 text-royal-navy font-bold text-sm sm:text-base shadow-md hover:bg-amber-400 transition flex items-center justify-center gap-2';
-                bookBtn.innerHTML = `<i class="fa-solid fa-clock"></i><span>ចុះឈ្មោះបម្រុងសម្រាប់ឡូត៍ ${plot.id}</span>`;
+                bookBtn.className = 'w-full py-3.5 rounded-full bg-amber-500 text-royal-navy font-bold text-sm sm:text-base shadow-md hover:bg-amber-400 transition flex items-center justify-center gap-2 cursor-pointer';
+                bookBtn.innerHTML = `<i class="fa-solid fa-clock"></i><span>${t('btnWaitlistPlot').replace('{id}', plot.id)}</span>`;
             } else {
                 badge.className = 'px-3.5 py-1.5 rounded-full text-xs font-bold bg-rose-100 text-rose-800';
-                badge.textContent = '🔴 លក់រួចរាល់';
+                badge.textContent = t('badgeSold');
                 bookBtn.disabled = true;
-                bookBtn.className = 'w-full py-3.5 rounded-xl bg-slate-300 text-slate-500 font-bold text-sm cursor-not-allowed flex items-center justify-center gap-2';
-                bookBtn.innerHTML = `<i class="fa-solid fa-lock"></i><span>ឡូត៍នេះត្រូវបានលក់រួចហើយ</span>`;
+                bookBtn.className = 'w-full py-3.5 rounded-full bg-slate-300 text-slate-500 font-bold text-sm cursor-not-allowed flex items-center justify-center gap-2';
+                bookBtn.innerHTML = `<i class="fa-solid fa-lock"></i><span>${t('btnSoldPlot')}</span>`;
             }
 
             renderMasterPlan();
@@ -1074,8 +1421,8 @@
                 if (plot.status !== 'sold') {
                     const opt = document.createElement('option');
                     opt.value = plot.id;
-                    const tag = plot.status === 'reserved' ? '[បានកក់]' : '[ទំនេរ]';
-                    opt.textContent = `ឡូត៍ ${plot.id} • ${plot.size} • $${plot.price.toLocaleString()} ${tag}`;
+                    const tag = plot.status === 'reserved' ? `[${t('statusResShort')}]` : `[${t('statusAvailShort')}]`;
+                    opt.textContent = `${t('plotPrefix')} ${plot.id} • ${plot.size} • $${plot.price.toLocaleString()} ${tag}`;
                     select.appendChild(opt);
                 }
             });
@@ -1097,16 +1444,15 @@
             }, 600);
         }
 
-
         /* =========================================================================
            3. GALLERY TABS, LIGHTBOX & BOOKING FORM SUBMISSION
            ========================================================================= */
         function switchGalleryTab(category) {
             document.querySelectorAll('.gal-tab').forEach(btn => {
                 if (btn.dataset.tab === category) {
-                    btn.className = 'gal-tab px-4 py-2 rounded-xl text-sm font-bold bg-royal-navy text-white transition';
+                    btn.className = 'gal-tab px-4 py-2 rounded-full text-sm font-bold bg-royal-navy text-white shadow-sm transition cursor-pointer';
                 } else {
-                    btn.className = 'gal-tab px-4 py-2 rounded-xl text-sm font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition';
+                    btn.className = 'gal-tab px-4 py-2 rounded-full text-sm font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition cursor-pointer';
                 }
             });
 
@@ -1120,23 +1466,18 @@
         }
 
         function openVideoModal() {
-            document.getElementById('modalTitle').textContent = '🎬 វីដេអូបង្ហាញគម្រោងដីឡូត៍ ស្កាយវើលដ៏';
+            document.getElementById('modalTitle').textContent = t('droneTitle');
             document.getElementById('modalBody').innerHTML = `
                 <div class="rounded-xl overflow-hidden bg-black mb-4 border border-royal-gold/40">
                     <video src="${document.getElementById('heroVideo').getAttribute('src')}" controls autoplay playsinline class="w-full max-h-72 object-cover"></video>
                 </div>
-                <div class="rounded-xl overflow-hidden bg-royal-navy text-white p-6 text-center space-y-4 border border-royal-gold/40">
-                    <div class="w-16 h-16 rounded-full bg-royal-gold/20 text-royal-gold flex items-center justify-center mx-auto text-3xl animate-pulse">
-                        <i class="fa-solid fa-film"></i>
-                    </div>
-                    <h4 class="font-bold text-lg text-royal-gold">ទិដ្ឋភាពការដ្ឋានជាក់ស្តែង ៣៦០ ដឺក្រេ</h4>
-                    <p class="text-slate-300 text-xs sm:text-sm leading-relaxed">
-                        គម្រោងដីឡូត៍ ស្កាយវ បានបញ្ចប់ការចាក់ផ្លូវបេតុង ១៥ម៉ែត្រ ការដាក់ប្រព័ន្ធលូ បង្គោលភ្លើង និងការបោះបង្គោលព្រំដីគ្រប់ឡូត៍រួចរាល់។ លោកអ្នកអាចណាត់ជួបក្រុមការងារដើម្បីជិះរថយន្តទៅទស្សនាទីតាំងផ្ទាល់ដោយឥតគិតថ្លៃ!
-                    </p>
-                    <div class="grid grid-cols-3 gap-2 pt-2 text-xs">
-                        <div class="bg-white/10 p-2.5 rounded-lg">✅ ផ្លូវបេតុង 100%</div>
-                        <div class="bg-white/10 p-2.5 rounded-lg">✅ ទឹកភ្លើងរដ្ឋ 100%</div>
-                        <div class="bg-white/10 p-2.5 rounded-lg">✅ ប្លង់រឹង 100%</div>
+                <div class="rounded-xl overflow-hidden bg-royal-navy text-white p-5 text-center space-y-3 border border-royal-gold/40">
+                    <h4 class="font-bold text-base text-royal-gold">${t('droneTitle')}</h4>
+                    <p class="text-slate-300 text-xs sm:text-sm leading-relaxed">${t('droneDesc')}</p>
+                    <div class="grid grid-cols-3 gap-2 pt-1 text-xs">
+                        <div class="bg-white/10 p-2 rounded-lg">✅ 15m Road</div>
+                        <div class="bg-white/10 p-2 rounded-lg">✅ Utilities</div>
+                        <div class="bg-white/10 p-2 rounded-lg">✅ Hard Title</div>
                     </div>
                 </div>
             `;
@@ -1160,7 +1501,6 @@
             document.getElementById('customModal').classList.add('hidden');
         }
 
-        // Handle Booking Form Submission (No alert() used!)
         document.getElementById('landBookingForm').addEventListener('submit', async function (e) {
             e.preventDefault();
 
@@ -1213,7 +1553,6 @@
             populateBookingSelect();
         });
 
-        // Mobile navigation toggle
         document.getElementById('mobile-menu-btn').addEventListener('click', () => {
             document.getElementById('mobile-menu').classList.toggle('hidden');
         });
@@ -1228,7 +1567,8 @@
 
         function updateAuto() {
             const set = (id, t) => { const e = document.getElementById(id); if (e) e.textContent = t; };
-            set('auto-total', landPlots.length); set('stat-total-count', landPlots.length + ' ឡូត៍');
+            set('auto-total', landPlots.length);
+            set('stat-total-count', `${landPlots.length} ${t('statTotalUnit')}`);
             if (landPlots.length) set('auto-minprice', fmt(Math.min(...landPlots.map(p => p.price))));
             ['A', 'B', 'C'].forEach(z => {
                 const ps = landPlots.filter(p => p.zone === z); if (!ps.length) return;
@@ -1264,7 +1604,7 @@
                 feat.querySelector('h3').textContent = v.title;
                 feat.querySelector('p').textContent = v.desc;
                 const badge = feat.querySelector('span.bg-rose-600'); if (badge) badge.textContent = '🎬 ' + v.badge;
-                const dur = feat.querySelector('span.bg-black\\/50'); if (dur) dur.remove();
+                const dur = feat.querySelector('span.bg-black\/50'); if (dur) dur.remove();
                 feat.querySelector('button').onclick = () => openUploadedVideo(v);
             } else if (feat) feat.remove();
             grid.querySelectorAll('.gallery-item[data-category="site"]').forEach(e => e.remove());
@@ -1279,6 +1619,9 @@
                 grid.appendChild(d);
             });
         }
+
+        // Apply saved language immediately on page load
+        setLanguage(currentLang);
 
         (async () => {
             const [p, g, s] = await Promise.all(['/api/plots', '/api/gallery', '/api/settings'].map(u => apiGet(u).catch(() => null)));
@@ -1321,7 +1664,7 @@
                     setText('contact-address', savedSettings.address);
                     setText('contact-hours', savedSettings.hours);
                     if (savedSettings.telegramUrl) {
-                        document.querySelectorAll('a[href="https://t.me/" data-cms-href="telegramUrl"]').forEach(a => a.href = savedSettings.telegramUrl);
+                        document.querySelectorAll('a[data-cms-href="telegramUrl"]').forEach(a => a.href = savedSettings.telegramUrl);
                     }
                     if (savedSettings.mapsUrl) {
                         document.querySelectorAll('a[href*="maps.app.goo.gl"]').forEach(a => a.href = savedSettings.mapsUrl);
