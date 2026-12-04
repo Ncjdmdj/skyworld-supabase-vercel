@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>គម្រោងដីឡូត៍ ស្កាយវើលដ៏ រេស៊ីដេន | ទេសភាពមាត់ទន្លេ &amp; ប្លង់រឹងស្របច្បាប់</title>
+    <title>គម្រោងដីឡូត៍ ស្កាយវើលដ៏ រេស៊ីដេន |  &amp; ប្លង់រឹងស្របច្បាប់</title>
     <link rel="icon" type="image/gif" href="Gemini_Generated_Gif_vdurstvdurstvdur.gif">
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
@@ -66,6 +66,29 @@
             font-weight: 800;
             line-height: 1.3;
         }
+
+       /* ===== Hero title: ស្រៈខ្មែរមិនជាន់គ្នា ===== */
+h1.hero-title {
+    line-height: 2.2 !important;
+    padding-top: 0.5rem;
+}
+h1.hero-title span {
+    display: block;
+    line-height: 2.2 !important;
+}
+@media (min-width: 1024px) {
+    h1.hero-title,
+    h1.hero-title span {
+        line-height: 2.4 !important;   /* computer: ទូលាយជាងទៀត */
+    }
+}
+html[lang="en"] h1.hero-title,
+html[lang="zh"] h1.hero-title,
+html[lang="en"] h1.hero-title span,
+html[lang="zh"] h1.hero-title span {
+    line-height: 1.25 !important;
+}
+
         /* Custom subtle Khmer pattern overlay */
         .khmer-pattern {
             background-image: radial-gradient(#D4AF37 1px, transparent 1px);
@@ -130,15 +153,16 @@
     <!-- ==================== TOP NAVIGATION BAR ==================== -->
     <header class="sticky top-0 z-50 bg-royal-navy/95 backdrop-blur-md border-b border-royal-gold/30 text-white shadow-xl">
         <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
-            <div class="flex justify-between items-center h-20 gap-2">
-                <!-- Brand Logo -->
-                <a href="#home" class="flex items-center space-x-2.5 sm:space-x-3 group min-w-0">
-                    <div class="h-11 sm:h-13 w-auto rounded-xl overflow-hidden border border-royal-gold/50 shadow-md group-hover:scale-105 transition bg-[#152036] shrink-0">
-                        <img src="Gemini_Generated_Gif_vdurstvdurstvdur.gif" alt="Skyworld Residence Logo" class="h-11 sm:h-12 w-auto object-cover block">
+            <div class="flex justify-between items-center h-16 sm:h-20 gap-2">
+
+                <!-- Brand -->
+                <a href="#home" class="flex items-center gap-2 sm:gap-3 group min-w-0 flex-1">
+                    <div class="h-10 sm:h-12 rounded-xl overflow-hidden border border-royal-gold/50 shadow-md group-hover:scale-105 transition bg-[#152036] shrink-0">
+                        <img src="Gemini_Generated_Gif_vdurstvdurstvdur.gif" alt="Skyworld Residence Logo" class="h-full w-auto object-cover block">
                     </div>
                     <div class="min-w-0">
-                        <span data-i18n="brandTitle" class="font-koulen text-sm sm:text-lg text-royal-gold block tracking-wide truncate">ស្កាយវើលដ៏ រេស៊ីដេន</span>
-                        <span data-i18n="brandSubtitle" class="text-[11px] sm:text-xs text-slate-300 block -mt-0.5 truncate">គម្រោងអភិវឌ្ឍន៍ដីឡូត៍តំបន់សេដ្ឋកិច្ចពិសេស</span>
+                        <span data-i18n="brandTitle" class="font-koulen text-[15px] sm:text-lg text-royal-gold block tracking-wide leading-tight">ស្កាយវើលដ៏ រេស៊ីដេន</span>
+                        <span data-i18n="brandSubtitle" class="hidden sm:block text-xs text-slate-300 -mt-0.5 truncate">គម្រោងអភិវឌ្ឍន៍ដីឡូត៍តំបន់សេដ្ឋកិច្ចពិសេស</span>
                     </div>
                 </a>
 
@@ -152,19 +176,29 @@
                     <a href="#contact" data-i18n="navContact" class="text-slate-200 hover:text-royal-gold transition py-2">ទំនាក់ទំនង</a>
                 </nav>
 
-                <!-- Language Switcher + Action Buttons -->
-                <div class="flex items-center gap-2 sm:gap-2.5 shrink-0">
-                    <!-- Polished 3-Language Switcher (Visible on Mobile & Desktop) -->
-                    <div class="inline-flex items-center bg-white/10 border border-royal-gold/40 rounded-full p-1 backdrop-blur-md shadow-inner" role="group" aria-label="Language Switcher">
-                        <button type="button" onclick="setLanguage('km')" data-lang="km" class="lang-pill active px-2 sm:px-2.5 py-1 rounded-full text-[11px] sm:text-xs text-slate-200 hover:text-white flex items-center gap-1 cursor-pointer">
-                            <span>🇰🇭</span><span class="hidden sm:inline">ខ្មែរ</span><span class="sm:hidden">KM</span>
+                <!-- Actions -->
+                <div class="flex items-center gap-2 shrink-0">
+
+                    <!-- Language Dropdown -->
+                    <div class="relative" id="langDropdown">
+                       <button type="button" id="langToggle" onclick="toggleLangMenu(event)" aria-haspopup="true" aria-expanded="false"
+        class="flex items-center gap-1.5 h-10 sm:h-11 px-3 rounded-full bg-white/10 border border-royal-gold/40 text-white text-xs sm:text-sm font-semibold hover:bg-white/15 transition cursor-pointer">
+                            <span id="langFlag" class="text-base leading-none">🇰🇭</span>
+                            <span id="langCode">KM</span>
+                            <i class="fa-solid fa-chevron-down text-[10px] text-royal-gold transition-transform" id="langChevron"></i>
                         </button>
-                        <button type="button" onclick="setLanguage('en')" data-lang="en" class="lang-pill px-2 sm:px-2.5 py-1 rounded-full text-[11px] sm:text-xs text-slate-200 hover:text-white flex items-center gap-1 cursor-pointer">
-                            <span>🇬🇧</span><span>EN</span>
-                        </button>
-                        <button type="button" onclick="setLanguage('zh')" data-lang="zh" class="lang-pill px-2 sm:px-2.5 py-1 rounded-full text-[11px] sm:text-xs text-slate-200 hover:text-white flex items-center gap-1 cursor-pointer">
-                            <span>🇨🇳</span><span>中文</span>
-                        </button>
+
+                        <div id="langMenu" class="hidden absolute right-0 mt-2 w-40 rounded-2xl bg-royal-navy border border-royal-gold/40 shadow-2xl overflow-hidden z-50">
+                            <button type="button" onclick="setLanguage('km')" data-lang="km" class="lang-opt w-full flex items-center gap-2.5 px-4 py-3 text-sm text-slate-200 hover:bg-white/10 cursor-pointer">
+                                <span class="text-base">🇰🇭</span><span class="flex-1 text-left">ខ្មែរ</span><i class="fa-solid fa-check text-royal-gold text-xs opacity-0"></i>
+                            </button>
+                            <button type="button" onclick="setLanguage('en')" data-lang="en" class="lang-opt w-full flex items-center gap-2.5 px-4 py-3 text-sm text-slate-200 hover:bg-white/10 border-t border-white/10 cursor-pointer">
+                                <span class="text-base">🇬🇧</span><span class="flex-1 text-left">English</span><i class="fa-solid fa-check text-royal-gold text-xs opacity-0"></i>
+                            </button>
+                            <button type="button" onclick="setLanguage('zh')" data-lang="zh" class="lang-opt w-full flex items-center gap-2.5 px-4 py-3 text-sm text-slate-200 hover:bg-white/10 border-t border-white/10 cursor-pointer">
+                                <span class="text-base">🇨🇳</span><span class="flex-1 text-left">中文</span><i class="fa-solid fa-check text-royal-gold text-xs opacity-0"></i>
+                            </button>
+                        </div>
                     </div>
 
                     <a href="tel:012888999" data-cms-tel="" class="hidden md:flex px-3.5 py-2 rounded-full border border-royal-gold/50 text-royal-gold hover:bg-royal-gold/15 text-xs lg:text-sm font-semibold transition items-center gap-2">
@@ -178,8 +212,8 @@
                     </a>
 
                     <!-- Mobile Menu Button -->
-                    <button id="mobile-menu-btn" type="button" class="xl:hidden p-2 rounded-xl text-royal-gold hover:bg-white/10 border border-royal-gold/30 focus:outline-none" aria-label="បើកម៉ឺនុយ">
-                        <i class="fa-solid fa-bars text-xl"></i>
+                    <button id="mobile-menu-btn" type="button" class="xl:hidden w-10 h-10 sm:w-11 sm:h-11 rounded-xl text-royal-gold hover:bg-white/10 border border-royal-gold/30 focus:outline-none flex items-center justify-center" aria-label="បើកម៉ឺនុយ">
+                        <i class="fa-solid fa-bars text-lg"></i>
                     </button>
                 </div>
             </div>
@@ -226,9 +260,10 @@
                             <span data-i18n="heroBadge" data-cms="heroBadge">🇰🇭 បើកលក់គម្រោងថ្មី • មិនចាំបាច់ Login ចូលមើលបានភ្លាម</span>
                         </div>
 
-                        <h1 class="font-moul text-2xl sm:text-4xl lg:text-[42px] text-white drop-shadow-md leading-relaxed">
-                            <span data-i18n="heroTitleMain">គម្រោងដីឡូត៍</span> <span data-i18n="heroTitleGold" class="text-royal-gold">ស្កាយវើលដ៏ រេស៊ីដេន</span>
-                        </h1>
+                       <h1 class="font-moul text-[20px] sm:text-3xl lg:text-4xl text-white drop-shadow-md hero-title">
+    <span data-i18n="heroTitleMain" class="block">គម្រោងដីឡូត៍</span>
+    <span data-i18n="heroTitleGold" class="block text-royal-gold">ស្កាយវើលដ៏ រេស៊ីដេន</span>
+</h1>
 
                         <p data-i18n="heroDesc" data-cms="heroDesc" class="text-slate-100 text-sm sm:text-lg leading-relaxed drop-shadow font-normal">
                             ទីតាំងមាសជាប់មាត់ទន្លេ និងផ្លូវរដ្ឋ ៣០ម៉ែត្រ ទេសភាពស្រស់ត្រកាល ហ៊ុមព័ទ្ធដោយហេដ្ឋារចនាសម្ព័ន្ធទំនើប ផ្លូវបេតុង ប្រព័ន្ធទឹកភ្លើងរដ្ឋ ១០០% និងកាត់ប្លង់រឹងជូនស្របច្បាប់។
@@ -1204,16 +1239,27 @@
             return (translations[currentLang] && translations[currentLang][key]) || translations.km[key] || key;
         }
 
-        function setLanguage(lang) {
+                function setLanguage(lang) {
             if (!translations[lang]) return;
             currentLang = lang;
             localStorage.setItem('skyworld_lang', lang);
             document.documentElement.lang = lang;
             document.title = t('pageTitle');
 
-            document.querySelectorAll('.lang-pill').forEach(btn => {
-                btn.classList.toggle('active', btn.dataset.lang === lang);
+            const flags = { km: '🇰🇭', en: '🇬🇧', zh: '🇨🇳' };
+            const codes = { km: 'KM', en: 'EN', zh: '中文' };
+            const flagEl = document.getElementById('langFlag');
+            const codeEl = document.getElementById('langCode');
+            if (flagEl) flagEl.textContent = flags[lang];
+            if (codeEl) codeEl.textContent = codes[lang];
+            document.querySelectorAll('.lang-opt').forEach(btn => {
+                const on = btn.dataset.lang === lang;
+                btn.classList.toggle('bg-white/10', on);
+                btn.classList.toggle('text-royal-gold', on);
+                const check = btn.querySelector('.fa-check');
+                if (check) check.style.opacity = on ? '1' : '0';
             });
+            if (typeof closeLangMenu === 'function') closeLangMenu();
 
             document.querySelectorAll('[data-i18n]').forEach(el => {
                 const key = el.dataset.i18n;
@@ -1624,7 +1670,36 @@
             });
             if (!grid.children.length) grid.innerHTML = '<p class="gallery-empty col-span-full text-center text-slate-400 py-10">មិនទាន់មានរូបភាព ឬវីដេអូ</p>';
         }
+                /* language dropdown*/
+        function closeLangMenu() {
+            const menu = document.getElementById('langMenu');
+            const toggle = document.getElementById('langToggle');
+            const chevron = document.getElementById('langChevron');
+            if (menu) menu.classList.add('hidden');
+            if (toggle) toggle.setAttribute('aria-expanded', 'false');
+            if (chevron) chevron.style.transform = '';
+        }
 
+        function toggleLangMenu(e) {
+            if (e) e.stopPropagation();
+            const menu = document.getElementById('langMenu');
+            const toggle = document.getElementById('langToggle');
+            const chevron = document.getElementById('langChevron');
+            if (!menu) return;
+            const isOpen = menu.classList.toggle('hidden') === false;
+            if (toggle) toggle.setAttribute('aria-expanded', isOpen);
+            if (chevron) chevron.style.transform = isOpen ? 'rotate(180deg)' : '';
+        }
+
+        document.addEventListener('click', (e) => {
+            const dd = document.getElementById('langDropdown');
+            if (dd && !dd.contains(e.target)) closeLangMenu();
+        });
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') closeLangMenu();
+        });
+
+       
         // Apply saved language immediately on page load
         setLanguage(currentLang);
 
