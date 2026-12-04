@@ -122,6 +122,7 @@
         }
         input[type="date"]::-webkit-date-and-time-value { text-align: left; min-width: 0; }
         input, select, textarea { max-width: 100%; box-sizing: border-box; }
+            #gallery-grid:not([data-ready]) { visibility: hidden; min-height: 240px; }
     </style>
 </head>
 <body class="antialiased selection:bg-royal-gold selection:text-royal-navy">
@@ -1241,6 +1242,7 @@
 
             renderMasterPlan();
             if (selectedPlot) inspectPlot(selectedPlot.id);
+            if (cmsSettings && currentLang === 'km') applySettings(cmsSettings);
         }
 
         /* =========================================================================
@@ -1579,8 +1581,10 @@
             });
         }
 
+        let cmsSettings = null;
         function applySettings(s) {
-            document.querySelectorAll('[data-cms]').forEach(e => { const v = s[e.dataset.cms]; if (v) e.textContent = v; });
+            cmsSettings = s;
+            document.querySelectorAll('[data-cms]').forEach(e => { if (currentLang !== 'km' && e.hasAttribute('data-i18n')) return; const v = s[e.dataset.cms]; if (v) e.textContent = v; });
             document.querySelectorAll('[data-cms-href]').forEach(e => { const v = s[e.dataset.cmsHref]; if (v && safeUrl(v)) e.href = v; });
             if (s.phoneTel) document.querySelectorAll('[data-cms-tel]').forEach(e => e.href = 'tel:' + s.phoneTel.replace(/[^\d+]/g, ''));
             if (s.mapEmbed && /^https:\/\/www\.google\.com\/maps\/embed/.test(s.mapEmbed)) document.getElementById('mapFrame').src = s.mapEmbed;
@@ -1594,17 +1598,17 @@
         }
 
         function renderGallery(items) {
-            if (!items.length) return;
             const grid = document.getElementById('gallery-grid');
             const feat = document.getElementById('featured-video'), vids = items.filter(i => i.type === 'video');
             if (feat && vids.length) {
                 const v = vids[0]; items = items.filter(i => i !== v);
+                feat.querySelectorAll('[data-i18n]').forEach(e => e.removeAttribute('data-i18n'));
                 const img = feat.querySelector('img');
                 if (img) img.outerHTML = `<video src="${esc(v.src)}#t=0.5" muted preload="metadata" class="w-full h-full object-cover opacity-75"></video>`;
                 feat.querySelector('h3').textContent = v.title;
                 feat.querySelector('p').textContent = v.desc;
                 const badge = feat.querySelector('span.bg-rose-600'); if (badge) badge.textContent = '🎬 ' + v.badge;
-                const dur = feat.querySelector('span.bg-black\/50'); if (dur) dur.remove();
+                const dur = feat.querySelector('[class*="bg-black/50"]'); if (dur) dur.remove();
                 feat.querySelector('button').onclick = () => openUploadedVideo(v);
             } else if (feat) feat.remove();
             grid.querySelectorAll('.gallery-item[data-category="site"]').forEach(e => e.remove());
@@ -1618,6 +1622,7 @@
                 d.onclick = () => isV ? openUploadedVideo(it) : openImageModal(d);
                 grid.appendChild(d);
             });
+            if (!grid.children.length) grid.innerHTML = '<p class="gallery-empty col-span-full text-center text-slate-400 py-10">មិនទាន់មានរូបភាព ឬវីដេអូ</p>';
         }
 
         // Apply saved language immediately on page load
@@ -1627,126 +1632,12 @@
             const [p, g, s] = await Promise.all(['/api/plots', '/api/gallery', '/api/settings'].map(u => apiGet(u).catch(() => null)));
             if (Array.isArray(p)) landPlots = p.map(normPlot);
             if (Array.isArray(g)) renderGallery(g);
+            document.getElementById('gallery-grid').dataset.ready = '1';
             if (s && typeof s === 'object') applySettings(s);
             if (landPlots.length) { selectedPlot = landPlots[0]; inspectPlot(selectedPlot.id); } else renderMasterPlan();
             setInterval(async () => {
                 try { const q = await apiGet('/api/plots'); landPlots = q.map(normPlot); selectedPlot = landPlots.find(x => selectedPlot && x.id === selectedPlot.id) || landPlots[0]; if (selectedPlot) inspectPlot(selectedPlot.id); } catch (_) {}
             }, 30000);
-        })();
-    </script>
-
-    <script>
-        (function silentBackgroundSync() {
-            const PLOTS_KEY = 'skyworld_plots_v1';
-            const GALLERY_KEY = 'skyworld_gallery_v1';
-            const BOOKINGS_KEY = 'skyworld_bookings_v1';
-            const SETTINGS_KEY = 'skyworld_settings_v1';
-
-            try {
-                const savedSettings = JSON.parse(localStorage.getItem(SETTINGS_KEY) || 'null');
-                if (savedSettings) {
-                    const setText = (id, val) => { const el = document.getElementById(id); if (el && val) el.textContent = val; };
-                    setText('site-brand-title', savedSettings.brandTitle);
-                    setText('site-brand-subtitle', savedSettings.brandSubtitle);
-                    setText('hero-badge-text', savedSettings.heroBadge);
-                    if (savedSettings.heroTitle) {
-                        const h1 = document.getElementById('hero-main-title');
-                        if (h1) h1.innerHTML = savedSettings.heroTitle;
-                    }
-                    setText('hero-description', savedSettings.heroDesc);
-                    setText('hero-start-price', savedSettings.startPrice);
-                    setText('hero-sizes', savedSettings.heroSizes);
-                    setText('hero-installment', savedSettings.installmentText);
-                    setText('stat-road-width', savedSettings.roadWidth);
-                    setText('stat-title-deed', savedSettings.titleDeed);
-                    setText('contact-phones', savedSettings.phones);
-                    setText('contact-telegram-handle', savedSettings.telegramHandle);
-                    setText('contact-address', savedSettings.address);
-                    setText('contact-hours', savedSettings.hours);
-                    if (savedSettings.telegramUrl) {
-                        document.querySelectorAll('a[data-cms-href="telegramUrl"]').forEach(a => a.href = savedSettings.telegramUrl);
-                    }
-                    if (savedSettings.mapsUrl) {
-                        document.querySelectorAll('a[href*="maps.app.goo.gl"]').forEach(a => a.href = savedSettings.mapsUrl);
-                    }
-                    if (savedSettings.showFlowers === false) {
-                        const ov = document.getElementById('rumduol-overlay');
-                        if (ov) ov.style.display = 'none';
-                    }
-                }
-
-                if (typeof landPlots !== 'undefined') {
-                    const savedPlots = localStorage.getItem(PLOTS_KEY);
-                    if (savedPlots) {
-                        const parsed = JSON.parse(savedPlots);
-                        if (Array.isArray(parsed) && parsed.length > 0) {
-                            landPlots.length = 0;
-                            parsed.forEach(p => landPlots.push(p));
-                            if (typeof inspectPlot === 'function') inspectPlot(landPlots[0].id);
-                        }
-                    } else {
-                        localStorage.setItem(PLOTS_KEY, JSON.stringify(landPlots));
-                    }
-                    const origInspect = window.inspectPlot;
-                    if (typeof origInspect === 'function') {
-                        window.inspectPlot = function(id) {
-                            origInspect(id);
-                            localStorage.setItem(PLOTS_KEY, JSON.stringify(landPlots));
-                        };
-                    }
-                }
-
-                const galGrid = document.querySelector('#gallery .grid');
-                const savedGallery = JSON.parse(localStorage.getItem(GALLERY_KEY) || '[]');
-                if (galGrid && Array.isArray(savedGallery) && savedGallery.length > 0) {
-                    savedGallery.forEach(item => {
-                        const card = document.createElement('div');
-                        card.className = 'gallery-item rounded-2xl overflow-hidden bg-white shadow-md border border-slate-200 group cursor-pointer';
-                        card.dataset.category = item.category || 'site';
-                        card.onclick = function() { if (typeof openImageModal === 'function') openImageModal(this); };
-                        card.innerHTML = `
-                            <div class="relative h-56 overflow-hidden">
-                                <img src="${item.src}" alt="${item.title}" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
-                                <span class="absolute top-3 left-3 px-2.5 py-1 rounded-lg bg-royal-navy/85 text-royal-gold text-xs font-semibold backdrop-blur-sm">${item.badge || 'រូបភាពថ្មី'}</span>
-                            </div>
-                            <div class="p-4">
-                                <h4 class="font-bold text-royal-navy">${item.title}</h4>
-                                <p class="text-xs text-slate-500 mt-1">${item.desc || ''}</p>
-                            </div>
-                        `;
-                        galGrid.appendChild(card);
-                    });
-                }
-
-                const form = document.getElementById('landBookingForm');
-                if (form) {
-                    form.addEventListener('submit', function() {
-                        setTimeout(() => {
-                            const bookings = JSON.parse(localStorage.getItem(BOOKINGS_KEY) || '[]');
-                            const nameEl = document.getElementById('guestName');
-                            const phoneEl = document.getElementById('guestPhone');
-                            const plotEl = document.getElementById('selectedPlotInput');
-                            const payEl = document.getElementById('paymentMethod');
-                            const dateEl = document.getElementById('visitDate');
-                            if (nameEl && phoneEl && plotEl) {
-                                bookings.unshift({
-                                    id: 'BK-' + Math.floor(1000 + Math.random() * 9000),
-                                    name: nameEl.value,
-                                    phone: phoneEl.value,
-                                    plotId: plotEl.value,
-                                    payment: payEl ? payEl.value : '',
-                                    date: dateEl ? dateEl.value : '',
-                                    time: new Date().toLocaleString('km-KH')
-                                });
-                                localStorage.setItem(BOOKINGS_KEY, JSON.stringify(bookings));
-                            }
-                            if (typeof landPlots !== 'undefined') {
-                                localStorage.setItem(PLOTS_KEY, JSON.stringify(landPlots));
-                            }
-                        }, 50);
-                    }, true);
-                }
-            } catch (err) {}
         })();
     </script>
 
