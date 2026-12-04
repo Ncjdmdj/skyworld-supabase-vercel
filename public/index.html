@@ -5,6 +5,11 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <script>try{var th=localStorage.getItem("skyworld_theme");if(th==="dark"||(!th&&matchMedia("(prefers-color-scheme: dark)").matches))document.documentElement.classList.add("dark")}catch(e){}</script>
     <title>គម្រោងដីឡូត៍ ស្កាយវើលដ៏ រេស៊ីដេន |  &amp; ប្លង់រឹងស្របច្បាប់</title>
+    <meta name="description" content="គម្រោងដីឡូត៍ ស្កាយវើលដ៏ រេស៊ីដេន ទេសភាពមាត់ទន្លេ ប្លង់រឹង ១០០% បង់រំលស់ 0% ការប្រាក់">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="គម្រោងដីឡូត៍ ស្កាយវើលដ៏ រេស៊ីដេន">
+    <meta property="og:description" content="ដីមាត់ទន្លេ ប្លង់រឹង ១០០% បង់រំលស់ 0% ការប្រាក់ ណាត់មើលដីផ្ទាល់ឥតគិតថ្លៃ">
+    <meta name="theme-color" content="#0B192C">
     <link rel="icon" type="image/gif" href="Gemini_Generated_Gif_vdurstvdurstvdur.gif">
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
@@ -150,6 +155,8 @@ html[lang="zh"] h1.hero-title span {
     </style>
 
 <style id="ux-extra">
+html,body{overflow-x:clip;max-width:100%}
+body{overscroll-behavior-x:none}
 /* ---------- Dark mode ---------- */
 html.dark body{background:#0a1322;color:#e2e8f0}
 html.dark .bg-white{background-color:#101d33!important}
@@ -172,7 +179,7 @@ body,header,.bg-white{transition:background-color .3s,color .3s}
 .skel,.grid-loading::after{position:relative;overflow:hidden;background:#e2e8f0;border-radius:1rem}
 html.dark .skel,html.dark .grid-loading::after{background:#1b2a44}
 .skel::after,.grid-loading::before{content:"";position:absolute;inset:0;transform:translateX(-100%);background:linear-gradient(90deg,transparent,rgba(255,255,255,.55),transparent);animation:shimmer 1.3s infinite;z-index:2}
-.grid-loading{position:relative;min-height:90px}
+.grid-loading{position:relative;min-height:90px;overflow:hidden}
 .grid-loading>*{visibility:hidden}
 .grid-loading::after{content:"";position:absolute;inset:0;z-index:1}
 @keyframes shimmer{to{transform:translateX(100%)}}
@@ -606,6 +613,14 @@ html.dark .chat-act,html.dark .chip{background:#1b2a44;color:#F3E5AB}
                         </div>
                     </div>
 
+                    <div id="calc" class="mt-6 p-4 rounded-xl border border-royal-gold/40 bg-slate-50">
+                        <div class="font-bold text-sm text-royal-navy mb-3"><i class="fa-solid fa-calculator text-royal-goldDark"></i> គណនាបង់រំលស់ (0% ការប្រាក់)</div>
+                        <div class="flex justify-between text-xs text-slate-600"><span>ប្រាក់បង់មុន</span><strong id="calc-down-lbl"></strong></div>
+                        <input id="calc-down" type="range" min="0" max="70" step="5" value="15" class="w-full accent-amber-600" aria-label="ប្រាក់បង់មុន">
+                        <div class="flex justify-between items-center text-xs text-slate-600 mt-2"><span>រយៈពេល</span>
+                            <select id="calc-months" class="px-2 py-1 rounded-lg border border-slate-300 text-xs bg-white"><option value="12">12 ខែ</option><option value="24">24 ខែ</option><option value="36" selected>36 ខែ</option><option value="48">48 ខែ</option><option value="60">60 ខែ</option></select></div>
+                        <div class="mt-3 pt-3 border-t border-slate-200 flex justify-between items-end"><span class="text-xs text-slate-500">បង់ក្នុងមួយខែ</span><span id="calc-out" class="text-xl font-extrabold text-royal-goldDark"></span></div>
+                    </div>
                     <div class="mt-6 space-y-2.5">
                         <button id="detail-book-btn" type="button" onclick="selectPlotForBooking()" class="w-full py-3.5 rounded-full btn-gold text-sm sm:text-base flex items-center justify-center gap-2 cursor-pointer">
                             <i class="fa-solid fa-file-signature"></i>
@@ -615,6 +630,7 @@ html.dark .chat-act,html.dark .chip{background:#1b2a44;color:#F3E5AB}
                             <i class="fa-brands fa-telegram text-lg"></i>
                             <span data-i18n="askTelegramBtn">សួរព័ត៌មានបន្ថែមតាម Telegram</span>
                         </a>
+                        <button type="button" id="share-plot" class="w-full py-3 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-300 font-semibold text-sm flex items-center justify-center gap-2 transition cursor-pointer"><i class="fa-solid fa-share-nodes"></i><span>ចែករំលែកឡូត៍នេះ</span></button>
                     </div>
                 </div>
             </div>
@@ -811,6 +827,13 @@ html.dark .chat-act,html.dark .chip{background:#1b2a44;color:#F3E5AB}
                     </div>
                 </div>
             </div>
+        </div>
+    </section>
+
+    <section id="faq" class="py-16 bg-white border-t border-slate-200">
+        <div class="max-w-3xl mx-auto px-4 sm:px-6">
+            <div class="text-center mb-8"><span class="text-royal-goldDark font-bold text-sm">❓ សំណួរសួរញឹកញាប់</span><h2 class="font-moul text-2xl sm:text-3xl text-royal-navy mt-2">ចម្លើយរហ័សសម្រាប់អតិថិជន</h2></div>
+            <div class="space-y-3"><details class="group bg-white rounded-xl border border-slate-200 p-4 shadow-sm"><summary class="cursor-pointer list-none flex justify-between items-center gap-3 font-bold text-royal-navy">ប្លង់ដីជាប្រភេទអ្វី?<i class="fa-solid fa-chevron-down text-royal-goldDark text-xs transition group-open:rotate-180"></i></summary><p class="mt-3 text-sm text-slate-600 leading-relaxed">ឡូត៍ទាំងអស់មានប្លង់រឹងស្របច្បាប់ ១០០% ។</p></details><details class="group bg-white rounded-xl border border-slate-200 p-4 shadow-sm"><summary class="cursor-pointer list-none flex justify-between items-center gap-3 font-bold text-royal-navy">តើអាចបង់រំលស់បានទេ?<i class="fa-solid fa-chevron-down text-royal-goldDark text-xs transition group-open:rotate-180"></i></summary><p class="mt-3 text-sm text-slate-600 leading-relaxed">បាន! មានជម្រើសបង់រំលស់ 0% ការប្រាក់ ការកក់ប្រាក់ទុកមុន $500 ឬបង់ផ្តាច់ទទួលបានការបញ្ចុះតម្លៃពិសេស $1,000 ។ អាចគណនាក្នុងប្លង់ឡូត៍ខាងលើ។</p></details><details class="group bg-white rounded-xl border border-slate-200 p-4 shadow-sm"><summary class="cursor-pointer list-none flex justify-between items-center gap-3 font-bold text-royal-navy">ហេដ្ឋារចនាសម្ព័ន្ធមានអ្វីខ្លះ?<i class="fa-solid fa-chevron-down text-royal-goldDark text-xs transition group-open:rotate-180"></i></summary><p class="mt-3 text-sm text-slate-600 leading-relaxed">ផ្លូវបេតុងមេទំហំ ១៥ម៉ែត្រ ផ្លូវក្នុងគម្រោង ១០ម៉ែត្រ ប្រព័ន្ធលូ បង្គោលភ្លើងបំភ្លឺផ្លូវ និងទឹកភ្លើងរដ្ឋ។</p></details><details class="group bg-white rounded-xl border border-slate-200 p-4 shadow-sm"><summary class="cursor-pointer list-none flex justify-between items-center gap-3 font-bold text-royal-navy">តើអាចទៅមើលដីផ្ទាល់បានទេ?<i class="fa-solid fa-chevron-down text-royal-goldDark text-xs transition group-open:rotate-180"></i></summary><p class="mt-3 text-sm text-slate-600 leading-relaxed">បាន រៀងរាល់ថ្ងៃ ហើយមានរថយន្តក្រុមហ៊ុនជូនទៅមើលដីដោយឥតគិតថ្លៃ។ សូមជ្រើសថ្ងៃក្នុងបែបបទកក់ដី។</p></details><details class="group bg-white rounded-xl border border-slate-200 p-4 shadow-sm"><summary class="cursor-pointer list-none flex justify-between items-center gap-3 font-bold text-royal-navy">កក់ដីយ៉ាងដូចម្តេច?<i class="fa-solid fa-chevron-down text-royal-goldDark text-xs transition group-open:rotate-180"></i></summary><p class="mt-3 text-sm text-slate-600 leading-relaxed">បំពេញបែបបទកក់ដី តេទៅក្រុមការងារ ឬផ្ញើសារ Telegram។ ក្រុមលក់នឹងទាក់ទងបញ្ជាក់ជូនឆាប់ៗ។</p></details></div>
         </div>
     </section>
 
@@ -1821,7 +1844,8 @@ const spy = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersectin
 /* ===== Scroll animation ===== */
 const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .12 });
 function reveal() {
-  $$('section h2,#projects .grid>div,#masterplan .bg-white.rounded-2xl,#gallery .gallery-item,#location .grid>div,#booking .grid>div').forEach((el, i) => {
+  $$('#gallery-grid img:not([loading])').forEach(i => i.loading = 'lazy');
+  $$('section h2,#projects .grid>div,#masterplan .bg-white.rounded-2xl,#gallery .gallery-item,#location .grid>div,#booking .grid>div,#faq details').forEach((el, i) => {
     if (el.dataset.rv) return; el.dataset.rv = 1; el.classList.add('reveal'); el.style.transitionDelay = (i % 3) * 90 + 'ms'; io.observe(el);
   });
 }
@@ -1831,7 +1855,7 @@ new MutationObserver(reveal).observe($('#gallery-grid'), { childList: true });
 /* ===== Skeleton loading ===== */
 const grids = $$('[id^="grid-zone-"]'); grids.forEach(g => g.classList.add('grid-loading'));
 const gg = $('#gallery-grid');
-const loaded = () => { grids.forEach(g => g.classList.remove('grid-loading')); const k = $('#gallery-skel'); if (k) k.remove(); };
+const loaded = () => { setTimeout(openFromHash, 0); grids.forEach(g => g.classList.remove('grid-loading')); const k = $('#gallery-skel'); if (k) k.remove(); };
 if (gg.dataset.ready) loaded();
 else {
   new MutationObserver((m, o) => { if (gg.dataset.ready) { loaded(); o.disconnect(); } }).observe(gg, { attributes: true, attributeFilter: ['data-ready'] });
@@ -1878,7 +1902,7 @@ const shut = () => panel.classList.add('hidden');
 const goBook = type => () => { if (type) $('#bookingType').value = type; shut(); $('#booking').scrollIntoView({ behavior: 'smooth' }); };
 const goPlan = zone => () => { shut(); if (zone) filterPlotsByZone(zone); $('#masterplan').scrollIntoView({ behavior: 'smooth' }); };
 const goLoc = () => { shut(); $('#location').scrollIntoView({ behavior: 'smooth' }); };
-const contactActs = () => [['📞 តេទៅ', tel()], ['✈️ Telegram', tg()]];
+const contactActs = () => [['📞 តេទៅ', tel()], ['✈️ Telegram', tg()], ['📲 ឲ្យយើងទាក់ទងវិញ', () => startLead()]];
 
 function add(who, html, acts = []) {
   const d = document.createElement('div');
@@ -1938,6 +1962,7 @@ function answer(q0) {
 function send(text) {
   text = text.trim(); if (!text) return;
   add('u', esc(text));
+  if (lead) return leadStep(text);
   const ty = document.createElement('div'); ty.className = 'typing px-2'; ty.innerHTML = '<span></span><span></span><span></span>';
   log.appendChild(ty); log.scrollTop = log.scrollHeight;
   setTimeout(() => { ty.remove(); const [m, a] = answer(text); add('b', fmtMsg(m), a); }, 450);
@@ -1955,6 +1980,51 @@ document.addEventListener('keydown', e => {
   if (lb.classList.contains('open')) { if (e.key === 'Escape') closeLb(); else if (e.key === 'ArrowLeft') show(idx - 1); else if (e.key === 'ArrowRight') show(idx + 1); }
   else if (e.key === 'Escape') shut();
 });
+
+/* ===== Installment calculator ===== */
+const cd = $('#calc-down'), cm = $('#calc-months');
+function calc() {
+  const p = selectedPlot; if (!p) return;
+  const d = +cd.value, down = Math.round(p.price * d / 100), n = +cm.value;
+  $('#calc-down-lbl').textContent = d + '% = ' + money(down);
+  $('#calc-out').textContent = money(Math.round((p.price - down) / n)) + '/ខែ';
+}
+cd.oninput = cm.onchange = calc;
+const _ip = window.inspectPlot; window.inspectPlot = id => { _ip(id); calc(); };
+calc();
+
+/* ===== Share plot + deep link (#plot=A05) ===== */
+$('#share-plot').onclick = async () => {
+  const p = selectedPlot, u = location.origin + location.pathname + '#plot=' + p.id;
+  try {
+    if (navigator.share) { await navigator.share({ title: 'ឡូត៍ ' + p.id + ' – ស្កាយវើលដ៏', text: 'ឡូត៍ ' + p.id + ' តម្លៃ ' + money(p.price), url: u }); return; }
+    await navigator.clipboard.writeText(u);
+    const b = $('#share-plot'), o = b.innerHTML; b.innerHTML = '✅ បានចម្លងតំណ'; setTimeout(() => b.innerHTML = o, 1800);
+  } catch (e) {}
+};
+function openFromHash() {
+  const m = location.hash.match(/^#plot=([A-C]\d{2})$/i); if (!m) return;
+  const id = m[1].toUpperCase(); if (!landPlots.some(p => p.id === id)) return;
+  inspectPlot(id); $('#masterplan').scrollIntoView({ behavior: 'smooth' });
+}
+addEventListener('hashchange', openFromHash);
+
+/* ===== Chatbot lead capture ===== */
+let lead = null;
+function startLead() { lead = { step: 'name' }; add('b', fmtMsg('បាទ/ចាស! សូមវាយ **ឈ្មោះ** របស់លោកអ្នក')); }
+async function leadStep(v) {
+  if (lead.step === 'name') { lead.name = v.slice(0, 60); lead.step = 'phone'; return add('b', fmtMsg('សូមវាយ **លេខទូរស័ព្ទ / Telegram** របស់លោកអ្នក')); }
+  const ph = kh(v).replace(/[^\d+]/g, '');
+  if (ph.replace(/\D/g, '').length < 8) return add('b', fmtMsg('លេខទូរស័ព្ទមិនត្រឹមត្រូវ សូមវាយម្តងទៀត (ឧ. 012 345 678)'));
+  const l = lead; lead = null;
+  const p = selectedPlot && selectedPlot.status !== 'sold' ? selectedPlot : landPlots.find(x => x.status === 'available');
+  try {
+    const r = await fetch('/api/bookings', { method: 'POST', credentials: 'same-origin', headers: { 'Content-Type': 'application/json', 'X-Requested-With': 'skyworld' },
+      body: JSON.stringify({ name: l.name, phone: ph, plotId: p ? p.id : '', payment: $('#paymentMethod').value, visitDate: '', type: 'ណាត់មើលទីតាំងដីផ្ទាល់', notes: 'Lead ពី Chatbot' }) });
+    if (!r.ok) throw 0;
+    add('b', fmtMsg('✅ អរគុណ ' + l.name + '! ក្រុមការងារនឹងទាក់ទងទៅលេខ **' + ph + '** ឆាប់ៗនេះ។'));
+  } catch (e) { add('b', fmtMsg('សូមអភ័យទោស មិនអាចផ្ញើបានទេ។ សូមទាក់ទងដោយផ្ទាល់៖'), contactActs()); }
+}
 })();
 </script>
 </body>
