@@ -15,7 +15,7 @@ const COOKIE = 'sw_admin';
 const BUCKET = 'gallery';
 const MAX_IMAGE = 5 * 1024 * 1024;
 const sb = createClient(SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY, { auth: { persistSession: false } });
-const DUMMY_HASH = '$2b$12$TGIwLPl9MzLo29PHNg/bl.zkeMv8taVsWBvbcSgHn/mAq1XzjWQAm';
+const DUMMY_HASH = '';
 
 /* ---------- helpers ---------- */
 const ok = (r) => { if (r.error) throw r.error; return r.data; };
