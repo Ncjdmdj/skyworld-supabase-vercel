@@ -133,8 +133,8 @@ html[lang="zh"] h1.hero-title span {
         }
 
         /* Mobile safeguards */
-        html, body { overscroll-behavior: none; max-width: 100%; overflow-x: hidden; overflow-x: clip; }
-        body { touch-action: pan-y pinch-zoom; -webkit-text-size-adjust: 100%; }
+        html { overflow-x: hidden; overflow-x: clip; overscroll-behavior-x: none; }
+        body { max-width: 100%; position: relative; }
         input, select, textarea, button, a { touch-action: manipulation; }
         img, video, iframe { max-width: 100%; }
         input[type="date"] {
@@ -478,7 +478,7 @@ html[lang="zh"] h1.hero-title span {
                             <span data-i18n="gridZoneATitle">តំបន់ A៖ ដីឡូត៍មាត់ទន្លេ (ទំហំ 10m × 20m = 200m²)</span>
                             <span data-idrange="A" class="text-royal-goldDark">A01 - A12</span>
                         </div>
-                        <div id="grid-zone-A" class="grid grid-cols-6 gap-2.5 mb-4"></div>
+                        <div id="grid-zone-A"class="grid grid-cols-3 sm:grid-cols-6 gap-2 sm:gap-2.5 mb-4"></div>
 
                         <div class="my-4 py-2.5 px-4 rounded-xl bg-slate-700 text-white flex items-center justify-between border-y-2 border-dashed border-amber-300/70">
                             <span class="text-xs font-bold tracking-wide"><i class="fa-solid fa-road text-amber-300 mr-1.5"></i> <span data-i18n="road15Label">ផ្លូវបេតុងមេទំហំ ១៥ ម៉ែត្រ (តភ្ជាប់ទៅផ្លូវជាតិ)</span></span>
