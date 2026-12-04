@@ -2,7 +2,8 @@
 <html lang="km" class="scroll-smooth">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <script>try{var th=localStorage.getItem("skyworld_theme");if(th==="dark"||(!th&&matchMedia("(prefers-color-scheme: dark)").matches))document.documentElement.classList.add("dark")}catch(e){}</script>
     <title>គម្រោងដីឡូត៍ ស្កាយវើលដ៏ រេស៊ីដេន |  &amp; ប្លង់រឹងស្របច្បាប់</title>
     <link rel="icon" type="image/gif" href="Gemini_Generated_Gif_vdurstvdurstvdur.gif">
     <!-- Tailwind CSS -->
@@ -147,6 +148,65 @@ html[lang="zh"] h1.hero-title span {
         input, select, textarea { max-width: 100%; box-sizing: border-box; }
             #gallery-grid:not([data-ready]) { visibility: hidden; min-height: 240px; }
     </style>
+
+<style id="ux-extra">
+/* ---------- Dark mode ---------- */
+html.dark body{background:#0a1322;color:#e2e8f0}
+html.dark .bg-white{background-color:#101d33!important}
+html.dark .bg-slate-50,html.dark .bg-slate-50\/60{background-color:#0d1a2e!important}
+html.dark .bg-slate-100,html.dark .khmer-pattern{background-color:#0a1322!important}
+html.dark .bg-slate-200{background-color:#1b2a44!important}
+html.dark .text-royal-navy:not([class*="bg-"]){color:#F3E5AB!important}
+html.dark .text-slate-800,html.dark .text-slate-700,html.dark .text-slate-600{color:#cbd5e1!important}
+html.dark .text-slate-500{color:#94a3b8!important}
+html.dark .border-slate-100,html.dark .border-slate-200,html.dark .border-slate-300{border-color:#243652!important}
+html.dark input,html.dark select,html.dark textarea{background-color:#0d1a2e!important;color:#e2e8f0!important;border-color:#2a3d5e!important}
+html.dark .ring-royal-navy{--tw-ring-color:#D4AF37!important}
+html.dark ::-webkit-scrollbar-track{background:#060F1C}
+body,header,.bg-white{transition:background-color .3s,color .3s}
+/* ---------- Scroll animation ---------- */
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
+.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}}
+/* ---------- Skeleton ---------- */
+.skel,.grid-loading::after{position:relative;overflow:hidden;background:#e2e8f0;border-radius:1rem}
+html.dark .skel,html.dark .grid-loading::after{background:#1b2a44}
+.skel::after,.grid-loading::before{content:"";position:absolute;inset:0;transform:translateX(-100%);background:linear-gradient(90deg,transparent,rgba(255,255,255,.55),transparent);animation:shimmer 1.3s infinite;z-index:2}
+.grid-loading{position:relative;min-height:90px}
+.grid-loading>*{visibility:hidden}
+.grid-loading::after{content:"";position:absolute;inset:0;z-index:1}
+@keyframes shimmer{to{transform:translateX(100%)}}
+#gallery-grid:not([data-ready]){display:none!important}
+/* ---------- Floating buttons / bottom nav ---------- */
+.fab{width:52px;height:52px;border-radius:9999px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:22px;box-shadow:0 8px 20px -4px rgba(0,0,0,.4);transition:transform .2s;position:relative}
+.fab:hover{transform:scale(1.08)}
+#fab-stack{bottom:calc(1rem + env(safe-area-inset-bottom,0px))}
+#back-top{position:fixed;left:1rem;bottom:calc(1rem + env(safe-area-inset-bottom,0px));z-index:40;width:46px;height:46px;border-radius:9999px;background:#0B192C;color:#D4AF37;border:1px solid #D4AF37;opacity:0;transform:translateY(12px);pointer-events:none;transition:.3s;box-shadow:0 6px 16px rgba(0,0,0,.35)}
+#back-top.show{opacity:1;transform:none;pointer-events:auto}
+.bn-item{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:11px;color:#cbd5e1;transition:color .2s}
+.bn-item i{font-size:18px}
+.bn-item.active{color:#D4AF37}
+@media(max-width:767px){
+ #fab-stack{bottom:calc(5.5rem + env(safe-area-inset-bottom,0px))}
+ #back-top{bottom:calc(5.5rem + env(safe-area-inset-bottom,0px))}
+ body{padding-bottom:calc(4rem + env(safe-area-inset-bottom,0px))}
+}
+/* ---------- Chatbot ---------- */
+.chat-act,.chip{font-size:12px;padding:.4rem .8rem;border-radius:9999px;border:1px solid #D4AF37;color:#AA820A;background:#fffbeb;font-weight:600;cursor:pointer;white-space:nowrap;flex-shrink:0;display:inline-block}
+html.dark .chat-act,html.dark .chip{background:#1b2a44;color:#F3E5AB}
+.typing span{width:6px;height:6px;border-radius:50%;background:#94a3b8;display:inline-block;margin:0 2px;animation:blink 1s infinite}
+.typing span:nth-child(2){animation-delay:.15s}.typing span:nth-child(3){animation-delay:.3s}
+@keyframes blink{0%,80%,100%{opacity:.25}40%{opacity:1}}
+#chat-panel input{font-size:16px}
+/* ---------- Fullscreen lightbox ---------- */
+#lightbox{position:fixed;inset:0;z-index:80;background:rgba(2,6,16,.96);display:none;align-items:center;justify-content:center;touch-action:pan-y}
+#lightbox.open{display:flex}
+#lightbox img{max-width:100vw;max-height:84vh;max-height:84dvh;object-fit:contain}
+.lb-btn{position:absolute;z-index:2;color:#fff;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);width:44px;height:44px;border-radius:9999px;font-size:22px;display:flex;align-items:center;justify-content:center;cursor:pointer}
+.lb-x{top:calc(12px + env(safe-area-inset-top,0px));right:12px}.lb-fs{top:calc(12px + env(safe-area-inset-top,0px));right:64px;font-size:16px}
+.lb-prev,.lb-next{top:50%;transform:translateY(-50%)}.lb-prev{left:10px}.lb-next{right:10px}
+.lb-cap{position:absolute;left:0;right:0;bottom:0;padding:14px 16px calc(14px + env(safe-area-inset-bottom,0px));color:#fff;background:linear-gradient(transparent,rgba(0,0,0,.8));display:flex;justify-content:space-between;gap:12px;font-size:14px}
+</style>
 </head>
 <body class="antialiased selection:bg-royal-gold selection:text-royal-navy">
 
@@ -179,6 +239,7 @@ html[lang="zh"] h1.hero-title span {
                 <!-- Actions -->
                 <div class="flex items-center gap-2 shrink-0">
 
+                    <button type="button" id="themeToggle" aria-label="Dark / Light mode" class="w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-white/10 border border-royal-gold/40 text-royal-gold hover:bg-white/15 flex items-center justify-center transition cursor-pointer"><i class="fa-solid fa-moon" id="themeIcon"></i></button>
                     <!-- Language Dropdown -->
                     <div class="relative" id="langDropdown">
                        <button type="button" id="langToggle" onclick="toggleLangMenu(event)" aria-haspopup="true" aria-expanded="false"
@@ -575,6 +636,7 @@ html[lang="zh"] h1.hero-title span {
                 </div>
             </div>
 
+            <div id="gallery-skel" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" aria-hidden="true"><div class="skel h-56 lg:col-span-2"></div><div class="skel h-56"></div><div class="skel h-56"></div><div class="skel h-56"></div></div>
             <div id="gallery-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                 <div id="featured-video" class="gallery-item lg:col-span-2 rounded-2xl overflow-hidden bg-royal-navy shadow-lg border border-slate-200 group relative" data-category="video">
                     <div class="relative aspect-video bg-slate-900 flex items-center justify-center overflow-hidden">
@@ -910,16 +972,38 @@ html[lang="zh"] h1.hero-title span {
         </div>
     </footer>
 
-    <!-- ==================== FLOATING QUICK CONTACT & BOOKING BAR ==================== -->
-    <div class="fixed bottom-4 right-4 z-40 flex flex-col sm:flex-row items-end sm:items-center gap-2.5">
-        <a href="tel:012888999" data-cms-tel class="px-4 py-3 rounded-full bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs sm:text-sm shadow-xl flex items-center gap-2 transition">
-            <i class="fa-solid fa-phone"></i>
-            <span data-i18n="floatCall">តេសួរព័ត៌មាន</span>
-        </a>
-        <a href="#booking" class="btn-gold px-4 py-3 rounded-full text-xs sm:text-sm flex items-center gap-2">
-            <i class="fa-solid fa-file-signature"></i>
-            <span data-i18n="floatBook">កក់ដីឥឡូវនេះ</span>
-        </a>
+    <!-- ==================== FLOATING BUTTONS ==================== -->
+    <div id="fab-stack" class="fixed right-4 z-40 flex flex-col items-end gap-3">
+        <button type="button" data-chat-open class="fab btn-gold hidden md:flex" aria-label="Chatbot" style="color:#0B192C"><i class="fa-solid fa-comments"></i><span class="absolute top-0 right-0 w-3 h-3 rounded-full bg-emerald-400 border-2 border-white animate-pulse"></span></button>
+        <a href="https://t.me/Suppor_server" data-cms-href="telegramUrl" target="_blank" rel="noopener" class="fab bg-sky-500 hover:bg-sky-400" aria-label="Telegram"><i class="fa-brands fa-telegram"></i></a>
+        <a href="tel:012888999" data-cms-tel class="fab bg-emerald-600 hover:bg-emerald-500" aria-label="Call"><i class="fa-solid fa-phone"></i></a>
+    </div>
+    <button type="button" id="back-top" aria-label="Back to top"><i class="fa-solid fa-arrow-up"></i></button>
+
+    <!-- ==================== STICKY BOTTOM NAV (MOBILE) ==================== -->
+    <nav id="bottom-nav" class="md:hidden fixed bottom-0 inset-x-0 z-40 bg-royal-navy/95 backdrop-blur-md border-t border-royal-gold/30" style="padding-bottom:env(safe-area-inset-bottom,0px)">
+        <div class="grid grid-cols-5 h-16 items-center">
+            <a href="#home" class="bn-item" data-sec="home"><i class="fa-solid fa-house"></i><span data-i18n="navHome">ទំព័រដើម</span></a>
+            <a href="#masterplan" class="bn-item" data-sec="masterplan"><i class="fa-solid fa-map-location-dot"></i><span data-i18n="footerPlan">ប្លង់ដីឡូត៍</span></a>
+            <button type="button" data-chat-open class="bn-item" aria-label="Chatbot"><span class="-mt-6 w-14 h-14 rounded-full btn-gold flex items-center justify-center shadow-xl border-4 border-royal-navy"><i class="fa-solid fa-comments text-xl"></i></span></button>
+            <a href="#location" class="bn-item" data-sec="location"><i class="fa-solid fa-location-dot"></i><span data-i18n="footerLoc">ទីតាំង</span></a>
+            <a href="#booking" class="bn-item" data-sec="booking"><i class="fa-solid fa-file-signature"></i><span data-i18n="footerBook">កក់ដី</span></a>
+        </div>
+    </nav>
+
+    <!-- ==================== CHATBOT ==================== -->
+    <div id="chat-panel" class="hidden fixed z-[60] inset-0 sm:inset-auto sm:right-5 sm:bottom-5 sm:w-[390px] sm:h-[600px] sm:max-h-[calc(100dvh-2.5rem)] flex flex-col bg-slate-50 sm:rounded-2xl shadow-2xl border border-royal-gold/50 overflow-hidden" role="dialog" aria-label="Chatbot">
+        <div class="bg-royal-navy text-white px-4 pb-3 flex items-center gap-3 border-b border-royal-gold/40" style="padding-top:calc(.75rem + env(safe-area-inset-top,0px))">
+            <div class="w-10 h-10 rounded-full btn-gold flex items-center justify-center"><i class="fa-solid fa-robot"></i></div>
+            <div class="flex-1 min-w-0"><div class="font-bold text-royal-gold text-sm truncate">ជំនួយការ ស្កាយវើលដ៏</div><div class="text-[11px] text-emerald-300 flex items-center gap-1"><span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>Online 24/7</div></div>
+            <button type="button" id="chat-close" aria-label="Close" class="w-10 h-10 rounded-full hover:bg-white/10 text-slate-300 cursor-pointer"><i class="fa-solid fa-xmark text-lg"></i></button>
+        </div>
+        <div id="chat-log" class="flex-1 overflow-y-auto p-4 space-y-3 text-sm"></div>
+        <div id="chat-chips" class="flex gap-2 overflow-x-auto px-3 py-2 border-t border-slate-200 bg-white"></div>
+        <form id="chat-form" class="flex items-center gap-2 p-3 bg-white border-t border-slate-200" style="padding-bottom:calc(.75rem + env(safe-area-inset-bottom,0px))">
+            <input id="chat-input" type="text" autocomplete="off" placeholder="សួរអំពីតម្លៃ ឡូត៍ទំនេរ បង់រំលស់..." class="flex-1 min-w-0 px-4 py-2.5 rounded-full border border-slate-300 focus:border-royal-gold outline-none">
+            <button type="submit" aria-label="Send" class="w-11 h-11 shrink-0 rounded-full btn-gold flex items-center justify-center cursor-pointer"><i class="fa-solid fa-paper-plane"></i></button>
+        </form>
     </div>
 
     <!-- ==================== CUSTOM MODAL ==================== -->
@@ -1716,5 +1800,162 @@ html[lang="zh"] h1.hero-title span {
         })();
     </script>
 
+
+<script>
+(() => {
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+
+/* ===== Dark / Light ===== */
+const root = document.documentElement, ti = $('#themeIcon');
+const syncT = () => { ti.className = 'fa-solid ' + (root.classList.contains('dark') ? 'fa-sun' : 'fa-moon'); };
+syncT();
+$('#themeToggle').onclick = () => { root.classList.toggle('dark'); try { localStorage.setItem('skyworld_theme', root.classList.contains('dark') ? 'dark' : 'light'); } catch (e) {} syncT(); };
+
+/* ===== Back to top + bottom-nav scrollspy ===== */
+const btt = $('#back-top');
+addEventListener('scroll', () => btt.classList.toggle('show', scrollY > 600), { passive: true });
+btt.onclick = () => scrollTo({ top: 0, behavior: 'smooth' });
+const spy = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) $$('.bn-item[data-sec]').forEach(a => a.classList.toggle('active', a.dataset.sec === e.target.id)); }), { rootMargin: '-45% 0px -50% 0px' });
+['home', 'masterplan', 'location', 'booking'].forEach(id => { const el = document.getElementById(id); if (el) spy.observe(el); });
+
+/* ===== Scroll animation ===== */
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .12 });
+function reveal() {
+  $$('section h2,#projects .grid>div,#masterplan .bg-white.rounded-2xl,#gallery .gallery-item,#location .grid>div,#booking .grid>div').forEach((el, i) => {
+    if (el.dataset.rv) return; el.dataset.rv = 1; el.classList.add('reveal'); el.style.transitionDelay = (i % 3) * 90 + 'ms'; io.observe(el);
+  });
+}
+reveal();
+new MutationObserver(reveal).observe($('#gallery-grid'), { childList: true });
+
+/* ===== Skeleton loading ===== */
+const grids = $$('[id^="grid-zone-"]'); grids.forEach(g => g.classList.add('grid-loading'));
+const gg = $('#gallery-grid');
+const loaded = () => { grids.forEach(g => g.classList.remove('grid-loading')); const k = $('#gallery-skel'); if (k) k.remove(); };
+if (gg.dataset.ready) loaded();
+else {
+  new MutationObserver((m, o) => { if (gg.dataset.ready) { loaded(); o.disconnect(); } }).observe(gg, { attributes: true, attributeFilter: ['data-ready'] });
+  setTimeout(() => { gg.dataset.ready = '1'; loaded(); }, 7000);
+}
+
+/* ===== Fullscreen image gallery ===== */
+let items = [], idx = 0;
+const lb = document.createElement('div'); lb.id = 'lightbox';
+lb.innerHTML = '<button class="lb-btn lb-x" aria-label="Close">✕</button><button class="lb-btn lb-fs" aria-label="Fullscreen"><i class="fa-solid fa-expand"></i></button><button class="lb-btn lb-prev" aria-label="Previous">‹</button><img alt=""><button class="lb-btn lb-next" aria-label="Next">›</button><div class="lb-cap"></div>';
+document.body.appendChild(lb);
+const lbImg = lb.querySelector('img'), lbCap = lb.querySelector('.lb-cap');
+function show(i) {
+  idx = (i + items.length) % items.length; const c = items[idx], im = c.querySelector('img');
+  lbImg.src = im.currentSrc || im.src;
+  lbCap.innerHTML = '<b>' + esc(c.querySelector('h4')?.textContent) + '</b><span>' + (idx + 1) + ' / ' + items.length + '</span>';
+}
+window.openImageModal = card => {
+  items = $$('#gallery-grid .gallery-item[data-category="site"]:not(.hidden)').filter(c => c.querySelector('img'));
+  let i = items.indexOf(card); if (i < 0) { items = [card]; i = 0; }
+  show(i); lb.classList.add('open'); document.body.style.overflow = 'hidden';
+};
+const closeLb = () => { lb.classList.remove('open'); document.body.style.overflow = ''; if (document.fullscreenElement) document.exitFullscreen(); };
+lb.onclick = e => {
+  const b = e.target.closest('.lb-btn');
+  if (!b) { if (e.target === lb) closeLb(); return; }
+  if (b.classList.contains('lb-x')) closeLb();
+  else if (b.classList.contains('lb-prev')) show(idx - 1);
+  else if (b.classList.contains('lb-next')) show(idx + 1);
+  else if (lb.requestFullscreen) { document.fullscreenElement ? document.exitFullscreen() : lb.requestFullscreen().catch(() => {}); }
+};
+let tx = 0;
+lb.addEventListener('touchstart', e => { tx = e.touches[0].clientX; }, { passive: true });
+lb.addEventListener('touchend', e => { const dx = e.changedTouches[0].clientX - tx; if (Math.abs(dx) > 50) show(idx + (dx < 0 ? 1 : -1)); }, { passive: true });
+
+/* ===== Chatbot ===== */
+const panel = $('#chat-panel'), log = $('#chat-log'), inp = $('#chat-input');
+const kh = s => s.replace(/[០-៩]/g, d => '០១២៣៤៥៦៧៨៩'.indexOf(d));
+const money = n => '$' + Number(n).toLocaleString();
+const fmtMsg = s => esc(s).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>').replace(/\n/g, '<br>');
+const tel = () => $('[data-cms-tel]')?.getAttribute('href') || 'tel:012888999';
+const tg = () => $('a[data-cms-href="telegramUrl"]')?.href || 'https://t.me/Suppor_server';
+const shut = () => panel.classList.add('hidden');
+const goBook = type => () => { if (type) $('#bookingType').value = type; shut(); $('#booking').scrollIntoView({ behavior: 'smooth' }); };
+const goPlan = zone => () => { shut(); if (zone) filterPlotsByZone(zone); $('#masterplan').scrollIntoView({ behavior: 'smooth' }); };
+const goLoc = () => { shut(); $('#location').scrollIntoView({ behavior: 'smooth' }); };
+const contactActs = () => [['📞 តេទៅ', tel()], ['✈️ Telegram', tg()]];
+
+function add(who, html, acts = []) {
+  const d = document.createElement('div');
+  d.className = who === 'u' ? 'flex justify-end' : 'flex gap-2';
+  d.innerHTML = who === 'u'
+    ? '<div class="btn-gold rounded-2xl rounded-br-sm px-3.5 py-2 max-w-[85%] break-words">' + html + '</div>'
+    : '<div class="w-8 h-8 shrink-0 rounded-full bg-royal-navy text-royal-gold flex items-center justify-center text-xs"><i class="fa-solid fa-robot"></i></div><div class="max-w-[85%]"><div class="bg-white border border-slate-200 text-slate-700 rounded-2xl rounded-tl-sm px-3.5 py-2.5 leading-relaxed shadow-sm">' + html + '</div><div class="acts flex flex-wrap gap-2 mt-2"></div></div>';
+  const a = d.querySelector('.acts');
+  acts.forEach(([label, go]) => {
+    const e = document.createElement(typeof go === 'string' ? 'a' : 'button');
+    e.className = 'chat-act'; e.textContent = label;
+    if (typeof go === 'string') { e.href = go; if (/^http/.test(go)) { e.target = '_blank'; e.rel = 'noopener'; } } else e.onclick = go;
+    a.appendChild(e);
+  });
+  log.appendChild(d); log.scrollTop = log.scrollHeight;
+}
+
+function answer(q0) {
+  const q = kh(q0).toLowerCase(), has = r => r.test(q);
+  const pm = q.match(/\b([abc])\s?0?(\d{1,2})\b/), zm = q.match(/(?:តំបន់|zone)\s*([abc])\b/);
+  const plot = pm && landPlots.find(p => p.id === pm[1].toUpperCase() + pm[2].padStart(2, '0'));
+  const zone = plot ? plot.zone : zm ? zm[1].toUpperCase() : null;
+  const Zs = zone ? [zone] : ['A', 'B', 'C'];
+  const ZN = { A: 'តំបន់ A មាត់ទន្លេ (10×20m)', B: 'តំបន់ B ជាប់ផ្លូវមេ 15m (5×20m)', C: 'តំបន់ C លំនៅឋាន (5×20m)' };
+  const st = { available: '🟢 ទំនេរ', reserved: '🟡 បានកក់ប្រាក់', sold: '🔴 លក់រួចរាល់' };
+  const info = z => { const ps = landPlots.filter(p => p.zone === z), pr = ps.map(p => p.price), mo = ps.map(p => p.monthly);
+    return { ps, a: ps.filter(p => p.status === 'available'), lo: Math.min(...pr), hi: Math.max(...pr), ml: Math.min(...mo), mh: Math.max(...mo) }; };
+  const R = (a, b, s = '') => (a === b ? money(a) : money(a) + ' – ' + money(b)) + s;
+  const lines = f => Zs.map(z => { const i = info(z); return i.ps.length ? '• ' + ZN[z] + '៖ ' + f(i) : ''; }).filter(Boolean).join('\n');
+  const planActs = [['📐 មើលលើប្លង់', goPlan(zone)], ['📝 កក់ឡូត៍', goBook('កក់ឡូត៍ដីទុកមុន')]];
+
+  if (has(/ណាត់|មើលដី|ពេលណា|ម៉ោង|visit|appointment|schedule|when|hours|open/)) {
+    const hrs = $('[data-cms="hours"]')?.textContent.trim() || '';
+    return ['📅 លោកអ្នកអាចណាត់មើលដីផ្ទាល់បាន **រៀងរាល់ថ្ងៃ**\n🕖 ម៉ោងធ្វើការ៖ ' + hrs + '\n🚐 មានរថយន្តក្រុមហ៊ុនជូនទៅមើលដីដោយឥតគិតថ្លៃ។\nសូមជ្រើសរើសថ្ងៃក្នុងបែបបទ ក្រុមការងារនឹងទាក់ទងបញ្ជាក់ជូន។', [['📝 ណាត់មើលដីឥឡូវនេះ', goBook('ណាត់មើលទីតាំងដីផ្ទាល់')], ...contactActs()]];
+  }
+  if (has(/រំលស់|ប្រចាំខែ|មួយខែ|បង់មុន|installment|monthly|per month|down ?payment/)) {
+    if (plot) return ['**ឡូត៍ ' + plot.id + '** តម្លៃ ' + money(plot.price) + '\n💳 បង់រំលស់ប្រហែល **' + money(plot.monthly) + '/ខែ** (0% ការប្រាក់)', planActs];
+    return ['💳 បង់រំលស់ **0% ការប្រាក់** (តាមតារាងតម្លៃលើគេហទំព័រ)៖\n' + lines(i => R(i.ml, i.mh, '/ខែ')) + (Zs.includes('C') ? '\n\nឧទាហរណ៍ តំបន់ C៖ បង់មុនត្រឹម $1,500 រំលស់ $180/ខែ។' : '') + '\nវាយលេខឡូត៍ (ឧ. A05) ដើម្បីដឹងតម្លៃរំលស់ជាក់លាក់។', [['📄 ស្នើសុំតារាងលម្អិត', goBook('ស្នើសុំតារាងបង់រំលស់លម្អិត')], ...contactActs()]];
+  }
+  if (has(/ទីតាំង|នៅឯណា|នៅណា|ទីណា|អាសយដ្ឋាន|ចម្ងាយ|ផែនទី|where|location|address|map|direction/)) {
+    const addr = $('[data-cms="address"]')?.textContent.trim() || '';
+    const maps = $('a[data-cms-href="mapsUrl"]')?.href;
+    return ['📍 គម្រោងស្ថិតនៅជាប់មាត់ទន្លេ ត្រឹមតែ **១៥នាទី** ពីរាជធានីភ្នំពេញ៖\n• ស្ពានមិត្តភាព & ផ្លូវជាតិលេខ ៦A ≈ ៣.៥គម\n• ផ្សារទំនើប ≈ ២គម\n• សាលារៀន & មន្ទីរពេទ្យ ≈ ១.៨គម\n\n🏢 ការិយាល័យ៖ ' + addr, [...(maps ? [['🧭 បើក Google Maps', maps]] : []), ['🗺️ មើលផែនទី', goLoc], ['📝 ណាត់មើលដី', goBook('ណាត់មើលទីតាំងដីផ្ទាល់')]]];
+  }
+  if (!plot && has(/ទំនេរ|សល់|available|left|remain|how many|ប៉ុន្មានឡូត៍|ចំនួន/)) {
+    const tot = landPlots.filter(p => p.status === 'available').length;
+    return ['🟢 បច្ចុប្បន្នមានដីទំនេរ **' + tot + ' ឡូត៍** ក្នុងចំណោម ' + landPlots.length + '៖\n' + lines(i => i.a.length + '/' + i.ps.length + ' ឡូត៍ (' + (i.a.map(p => p.id).join(', ') || 'អស់') + ')'), planActs];
+  }
+  if (plot) return ['**ឡូត៍ ' + plot.id + '** · ' + ZN[plot.zone] + '\n📏 ' + plot.size + '\n💰 តម្លៃ **' + money(plot.price) + '**\n💳 រំលស់ ≈ ' + money(plot.monthly) + '/ខែ\n📄 ប្លង់រឹងស្របច្បាប់ ១០០%\nស្ថានភាព៖ ' + st[plot.status], plot.status === 'sold' ? [['📐 មើលឡូត៍ផ្សេង', goPlan(plot.zone)]] : planActs];
+  if (has(/តម្លៃ|ថ្លៃ|លក់|price|cost|how much|\$|ឡូត៍|lot|plot|ដី/)) {
+    const min = landPlots.length ? Math.min(...landPlots.map(p => p.price)) : 0;
+    return ['💰 តម្លៃដីមួយឡូត៍ (ប្លង់រឹង ១០០%)៖\n' + lines(i => R(i.lo, i.hi)) + '\n\nចាប់ផ្តើមពី **' + money(min) + '**។ វាយលេខឡូត៍ (ឧ. B06) ដើម្បីដឹងតម្លៃជាក់លាក់។', planActs];
+  }
+  return ['សូមអរគុណ! 😊 ខ្ញុំអាចឆ្លើយអំពី **តម្លៃដី ឡូត៍ទំនេរ បង់រំលស់ ទីតាំង** និង **ការណាត់មើលដី**។ សូមជ្រើសរើសសំណួរខាងក្រោម ឬទាក់ទងក្រុមការងារដោយផ្ទាល់។', contactActs()];
+}
+
+function send(text) {
+  text = text.trim(); if (!text) return;
+  add('u', esc(text));
+  const ty = document.createElement('div'); ty.className = 'typing px-2'; ty.innerHTML = '<span></span><span></span><span></span>';
+  log.appendChild(ty); log.scrollTop = log.scrollHeight;
+  setTimeout(() => { ty.remove(); const [m, a] = answer(text); add('b', fmtMsg(m), a); }, 450);
+}
+const QS = ['ដីមួយឡូត៍តម្លៃប៉ុន្មាន?', 'មានដីទំនេរប៉ុន្មាន?', 'បង់រំលស់ប៉ុន្មានក្នុងមួយខែ?', 'តើដីនៅទីតាំងណា?', 'តើអាចណាត់មើលដីបានពេលណា?'];
+QS.forEach(q => { const b = document.createElement('button'); b.type = 'button'; b.className = 'chip'; b.textContent = q; b.onclick = () => send(q); $('#chat-chips').appendChild(b); });
+$('#chat-form').onsubmit = e => { e.preventDefault(); const v = inp.value; inp.value = ''; send(v); };
+$$('[data-chat-open]').forEach(b => b.onclick = () => {
+  panel.classList.remove('hidden');
+  if (!log.children.length) add('b', fmtMsg('សួស្តី! 👋 ខ្ញុំជាជំនួយការ ស្កាយវើលដ៏ រេស៊ីដេន។\nសួរខ្ញុំបានអំពី **តម្លៃដី ឡូត៍ទំនេរ បង់រំលស់ ទីតាំង** និងការណាត់មើលដី។ ឬវាយលេខឡូត៍ (ឧ. A05) ដើម្បីមើលព័ត៌មានលម្អិត។'));
+  setTimeout(() => inp.focus({ preventScroll: true }), 80);
+});
+$('#chat-close').onclick = shut;
+document.addEventListener('keydown', e => {
+  if (lb.classList.contains('open')) { if (e.key === 'Escape') closeLb(); else if (e.key === 'ArrowLeft') show(idx - 1); else if (e.key === 'ArrowRight') show(idx + 1); }
+  else if (e.key === 'Escape') shut();
+});
+})();
+</script>
 </body>
 </html>
