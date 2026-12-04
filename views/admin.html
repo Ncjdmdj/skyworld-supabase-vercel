@@ -4,9 +4,9 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Admin Panel | ស្កាយវើលដ៏ រេសុីដេន</title>
-    <link rel="icon" type="image/gif" href="/Gemini_Generated_Gif_vdurstvdurstvdur.gif">
+    <link rel="icon" type="image/gif" href="Gemini_Generated_Gif_vdurstvdurstvdur.gif">
     <script src="https://cdn.tailwindcss.com"></script>
-    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
     <link href="https://fonts.googleapis.com/css2?family=Battambang:wght@400;700&family=Kantumruy+Pro:wght@400;600;700&family=Moul&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
     <script>
@@ -34,7 +34,7 @@
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
             <div class="flex items-center gap-3">
                 <div class="h-12 w-auto rounded-xl overflow-hidden border border-royal-gold/50 bg-[#152036]">
-                    <img src="/Gemini_Generated_Gif_vdurstvdurstvdur.gif" alt="Skyworld Residence Logo" class="h-full w-auto object-cover block">
+                    <img src="Gemini_Generated_Gif_vdurstvdurstvdur.gif" alt="Skyworld Residence Logo" class="h-full w-auto object-cover block">
                 </div>
                 <div>
                     <span class="font-moul text-base sm:text-lg text-royal-gold block">Admin Panel • ស្កាយវើលដ៏</span>
@@ -105,7 +105,7 @@
 
                 <div class="pt-3 border-t border-slate-100">
                     <div class="text-xs font-bold text-slate-600 mb-2">រូបភាពដែលបានបញ្ចូល (<span id="uploaded-count">0</span>)</div>
-                    <div id="uploaded-list" class="space-y-2 max-h-48 overflow-y-auto"></div>
+                    <div id="uploaded-list" class="space-y-2 max-h-96 overflow-y-auto"></div>
                 </div>
             </div>
 
@@ -134,7 +134,11 @@
                         </div>
                         <div>
                             <label class="block text-[11px] font-bold text-slate-600 mb-1">តំបន់ (Zone) *</label>
-                            <input type="text" id="newPlotZone" required maxlength="20" value="A" placeholder="ឧ. A, B, C ឬឈ្មោះតំបន់" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-xs font-semibold bg-white">
+                            <select id="newPlotZone" class="w-full px-2.5 py-2 rounded-lg border border-slate-300 text-xs font-semibold bg-white">
+                                <option value="A">តំបន់ A (មាត់ទន្លេ)</option>
+                                <option value="B">តំបន់ B (ផ្លូវមេ 15m)</option>
+                                <option value="C">តំបន់ C (លំនៅឋាន)</option>
+                            </select>
                         </div>
                         <div>
                             <label class="block text-[11px] font-bold text-slate-600 mb-1">ទំហំដី *</label>
@@ -213,7 +217,11 @@
     </main>
     <script>
         const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-        const DEFAULT_SIZE = '5m × 20m (100 m²)';
+        const zoneMeta = {
+            A: { label: 'តំបន់ A (មាត់ទន្លេ)', defaultSize: '10m × 20m (200 m²)' },
+            B: { label: 'តំបន់ B (ជាប់ផ្លូវមេ 15m)', defaultSize: '5m × 20m (100 m²)' },
+            C: { label: 'តំបន់ C (លំនៅឋាន)', defaultSize: '5m × 20m (100 m²)' }
+        };
         let plots = [], gallery = [], bookings = [];
 
         function toast(msg, ok) {
@@ -221,7 +229,7 @@
             t.textContent = msg;
             t.className = 'fixed bottom-5 right-5 z-[200] px-4 py-3 rounded-xl ' + (ok ? 'bg-emerald-600' : 'bg-rose-600') + ' text-white text-sm font-bold shadow-xl';
             document.body.appendChild(t);
-            setTimeout(() => t.remove(), 3500);
+            setTimeout(() => t.remove(), ok ? 3500 : 9000);
         }
 
         async function api(path, opts = {}) {
@@ -278,6 +286,11 @@
             await reloadPlots();
         });
 
+        document.getElementById('newPlotZone').addEventListener('change', function () {
+            const meta = zoneMeta[this.value];
+            if (meta) document.getElementById('newPlotSize').value = meta.defaultSize;
+        });
+
         document.getElementById('addPlotForm').addEventListener('submit', function (e) {
             e.preventDefault();
             const form = this;
@@ -286,14 +299,14 @@
                 const monthlyInput = document.getElementById('newPlotMonthly').value;
                 await api('/api/admin/plots', send('POST', {
                     id: document.getElementById('newPlotId').value.trim().toUpperCase(),
-                    zone: document.getElementById('newPlotZone').value.trim(),
+                    zone: document.getElementById('newPlotZone').value,
                     size: document.getElementById('newPlotSize').value.trim(),
                     price,
                     monthly: monthlyInput ? Number(monthlyInput) : Math.max(1, Math.round(price / 60)),
                     facing: document.getElementById('newPlotFacing').value.trim() || 'ទិសខាងកើត'
                 }));
                 form.reset();
-                document.getElementById('newPlotSize').value = DEFAULT_SIZE;
+                document.getElementById('newPlotSize').value = zoneMeta[document.getElementById('newPlotZone').value].defaultSize;
                 await reloadPlots();
             });
         });
@@ -334,19 +347,51 @@
             });
         }
 
+        let isOwner = false;
         function renderUploadedPhotos() {
             document.getElementById('uploaded-count').textContent = gallery.length;
-            document.getElementById('uploaded-list').innerHTML = gallery.map(item => `
-                <div class="flex items-center justify-between gap-2 p-2 rounded-xl bg-slate-50 border border-slate-200 text-xs">
-                    <div class="flex items-center gap-2 overflow-hidden">
+            const firstVideo = gallery.findIndex(g => g.type === 'video');
+            const btn = 'px-2 py-1 rounded-lg bg-white border border-slate-300 text-[11px] font-bold disabled:opacity-30';
+            document.getElementById('uploaded-list').innerHTML = gallery.map((item, i) => `
+                <div class="p-2 rounded-xl bg-slate-50 border border-slate-200 text-xs space-y-2">
+                    <div class="flex items-center gap-2">
                         ${item.type === 'video'
-                            ? `<video src="${esc(item.src)}#t=0.5" muted preload="metadata" class="w-10 h-10 rounded-lg object-cover shrink-0 bg-black"></video>`
-                            : `<img src="${esc(item.src)}" class="w-10 h-10 rounded-lg object-cover shrink-0">`}
-                        <span class="font-bold truncate">${esc(item.title)}</span>
+                            ? `<video src="${esc(item.src)}#t=0.5" muted preload="metadata" class="w-12 h-12 rounded-lg object-cover shrink-0 bg-black"></video>`
+                            : `<img src="${esc(item.src)}" class="w-12 h-12 rounded-lg object-cover shrink-0">`}
+                        <div class="min-w-0 flex-1">
+                            <div class="font-bold truncate">${esc(item.title)}</div>
+                            <div class="text-[10px] text-slate-500 truncate">${item.type === 'video' ? '🎬' : '🖼'} ${esc(item.badge || '')}${i === firstVideo ? ' • ⭐ វីដេអូធំលើគេហទំព័រ' : ''}</div>
+                        </div>
                     </div>
-                    <button onclick="deletePhoto('${esc(item.id)}')" class="text-rose-600 hover:text-rose-800 px-2 py-1"><i class="fa-solid fa-trash"></i></button>
-                </div>`).join('');
+                    <div class="flex flex-wrap items-center gap-1.5">
+                        <button ${i === 0 ? 'disabled' : ''} onclick="moveMedia('${esc(item.id)}','up')" class="${btn}" title="ផ្លាស់ឡើង">↑</button>
+                        <button ${i === gallery.length - 1 ? 'disabled' : ''} onclick="moveMedia('${esc(item.id)}','down')" class="${btn}" title="ផ្លាស់ចុះ">↓</button>
+                        <button onclick="editMedia('${esc(item.id)}')" class="${btn}">✏️ កែអត្ថបទ</button>
+                        ${item.type === 'video' && isOwner ? `<button onclick="useAsHero('${esc(item.id)}')" class="${btn}">🎥 ដាក់ជា Hero</button>` : ''}
+                        <button onclick="deletePhoto('${esc(item.id)}')" class="ml-auto text-rose-600 hover:text-rose-800 px-2 py-1"><i class="fa-solid fa-trash"></i></button>
+                    </div>
+                </div>`).join('') || '<div class="text-slate-400 text-xs">មិនទាន់មានរូបភាព/វីដេអូ (គេហទំព័របង្ហាញរូបគំរូដើម)</div>';
         }
+
+        const moveMedia = (id, dir) => run(async () => {
+            await api(`/api/admin/gallery/${encodeURIComponent(id)}`, send('PATCH', { move: dir }));
+            gallery = await api('/api/gallery'); renderUploadedPhotos();
+        });
+        const editMedia = id => run(async () => {
+            const it = gallery.find(g => g.id === id); if (!it) return;
+            const title = prompt('ចំណងជើង:', it.title); if (title === null) return;
+            const badge = prompt('ផ្លាកសម្គាល់ (Badge):', it.badge || ''); if (badge === null) return;
+            const desc = prompt('ការពិពណ៌នា:', it.desc || ''); if (desc === null) return;
+            await api(`/api/admin/gallery/${encodeURIComponent(id)}`, send('PATCH', { title, badge, desc }));
+            gallery = await api('/api/gallery'); renderUploadedPhotos(); toast('បានកែ ✓', true);
+        });
+        const useAsHero = id => run(async () => {
+            const it = gallery.find(g => g.id === id); if (!it) return;
+            if (!confirm('ប្រើវីដេអូនេះជាវីដេអូខាងលើ (Hero) របស់គេហទំព័រ?')) return;
+            await api('/api/admin/settings', send('PUT', { heroVideo: it.src }));
+            toast('បានដាក់ជា Hero ✓ (ទុកប្រអប់ "វីដេអូ Hero" ទទេដើម្បីត្រឡប់ទៅដើម)', true);
+            loadSettings();
+        });
 
         const deletePhoto = id => run(async () => {
             if (!confirm('លុបរូបភាពនេះ?')) return;
@@ -360,6 +405,10 @@
             const form = this;
             const file = document.getElementById('photoFile').files[0];
             if (!file) return;
+            if (file.type.startsWith('video/') && file.size > 50 * 1024 * 1024) {
+                toast('វីដេអូធំពេក (' + Math.round(file.size / 1048576) + 'MB) អតិបរមា 50MB សូមបង្រួមវីដេអូមុន');
+                return;
+            }
             const btn = form.querySelector('button[type="submit"]');
             const oldHtml = btn.innerHTML;
             btn.disabled = true;
@@ -368,6 +417,7 @@
                 try {
                     const blob = await prepareImage(file);
                     const ct = blob.type || file.type;
+                    btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin mr-1.5"></i>កំពុង upload... សូមរង់ចាំ';
                     const up = await api('/api/admin/gallery/upload-url', send('POST', { contentType: ct }));
                     const client = supabase.createClient(up.url, up.anonKey);
                     const r = await client.storage.from('gallery').uploadToSignedUrl(up.path, up.token, blob, { contentType: ct });
@@ -441,10 +491,13 @@
             bookings = await api('/api/admin/bookings'); renderBookings();
         });
 
+
         const MAX_IMG = 5 * 1024 * 1024;
         // បង្រួមរូបភាពស្វ័យប្រវត្តិ ឱ្យតូចជាង 5MB មុន upload
         async function prepareImage(file) {
-            if (!file.type.startsWith('image/') || file.size <= 4.5 * 1024 * 1024) {
+            if (file.type === 'image/svg+xml') throw new Error('មិនគាំទ្រ SVG សូមប្រើ JPG ឬ PNG');
+            const needConvert = file.type.startsWith('image/') && !['image/jpeg', 'image/png', 'image/webp', 'image/gif'].includes(file.type); // e.g. iPhone HEIC
+            if (!file.type.startsWith('image/') || (file.size <= 4.5 * 1024 * 1024 && !needConvert)) {
                 if (file.type.startsWith('image/') && file.size > MAX_IMG) throw new Error('រូបភាពធំពេក (អតិបរមា 5MB)');
                 return file;
             }
@@ -496,6 +549,7 @@
             try {
                 const me = await api('/api/me');
                 if (me.role !== 'owner') return;
+                isOwner = true; renderUploadedPhotos();
                 document.getElementById('settingsCard').classList.remove('hidden');
                 document.getElementById('staffCard').classList.remove('hidden');
                 document.getElementById('logCard').classList.remove('hidden');
@@ -506,7 +560,7 @@
 
         const ACT_LABELS = { login: '🔑 ចូលប្រព័ន្ធ', login_failed: '⚠️ ចូលមិនជោគជ័យ', booking: '📝 អតិថិជនកក់', booking_delete: '🗑 លុបការកក់',
             plot_save: '➕ បន្ថែម/កែឡូត៍', plot_edit: '✏️ កែព័ត៌មានឡូត៍', plot_status: '🔄 ប្តូរស្ថានភាព', plot_price: '💲 ប្តូរតម្លៃ', plot_delete: '🗑 លុបឡូត៍', plots_reset: '♻️ Reset ឡូត៍',
-            gallery_add: '🖼 Upload', gallery_delete: '🗑 លុបរូប/វីដេអូ', settings_edit: '⚙️ កែព័ត៌មានគេហទំព័រ', user_add: '👤 បន្ថែមគណនី', user_delete: '👤 លុបគណនី', user_password: '🔒 ប្តូរ password' };
+            gallery_add: '🖼 Upload', gallery_delete: '🗑 លុបរូប/វីដេអូ', gallery_edit: '✏️ កែរូប/វីដេអូ', gallery_move: '↕️ ប្តូរលំដាប់រូប', settings_edit: '⚙️ កែព័ត៌មានគេហទំព័រ', user_add: '👤 បន្ថែមគណនី', user_delete: '👤 លុបគណនី', user_password: '🔒 ប្តូរ password' };
         const loadActivity = () => run(async () => {
             const rows = await api('/api/admin/activity');
             document.getElementById('logBody').innerHTML = rows.map(r => `
